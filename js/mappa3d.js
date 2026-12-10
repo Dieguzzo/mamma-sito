@@ -44,7 +44,7 @@
   /* contorni delle regioni dai tracciati di regions.json, piegati sulla sfera */
   const SHAPES=NAMES.map((n,ri)=>{const subs=[]; (R[n].d.match(/M[^M]*/g)||[]).forEach(sub=>{const v=(sub.match(/-?\d+\.?\d*/g)||[]).map(Number); if(v.length<6) return; const w=new Float32Array(v.length/2*3); for(let q=0;q<v.length/2;q++){W3(v[q*2],v[q*2+1],0,tmp); w[q*3]=tmp[0]; w[q*3+1]=tmp[1]; w[q*3+2]=tmp[2];} subs.push({w,p:new Float32Array(v.length/2*3)});}); W3(R[n].c[0],R[n].c[1],0,tmp); return {subs,c:[tmp[0],tmp[1],tmp[2]],ri};});
   const GRAIN=LAND.map(c=>{W3(3+c.i*ST,3+c.j*ST,0,tmp); return [tmp[0],tmp[1],tmp[2],c.r];});
-  const layer=document.createElement('canvas'), lc=layer.getContext('2d');
+  const layer=document.createElement('canvas'), lc=layer.getContext('2d',{willReadFrequently:true});
   /* filtro che sfoca e poi taglia netto l'alfa, così i dischi della pioggia si fondono in masse dai bordi morbidi */
   const META='filter' in ctx;
   if(META){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg'); sv.setAttribute('width','0'); sv.setAttribute('height','0'); sv.setAttribute('aria-hidden','true'); sv.style.position='absolute';
@@ -95,9 +95,14 @@
     const vx=Cx,vy=Cy+RE,vz=Cz,L2=vx*vx+vy*vy+vz*vz,L=Math.sqrt(L2),q=RE*RE/L2,rh=RE*Math.sqrt(1-q);
     const hx=vx*q,hy=-RE+vy*q,hz=vz*q, nx=vx/L,ny=vy/L,nz=vz/L;
     let ax=0,ay=nz,az=-ny; const al=Math.hypot(ay,az)||1; ay/=al; az/=al; const bx=ny*az-nz*ay,by=nz*ax-nx*az,bz=nx*ay-ny*ax;
-    const arc=[],o=[0,0,0];
-    for(let s=0;s<720;s++){const t=s/720*Math.PI*2,c=Math.cos(t)*rh,sn=Math.sin(t)*rh; proj(hx+ax*c+bx*sn,hy+ay*c+by*sn,hz+az*c+bz*sn,o,0); if(o[2]>1&&o[0]>-W&&o[0]<2*W) arc.push([o[0],o[1]]);}
-    arc.sort((a,b)=>a[0]-b[0]);
+    /* orizzonte: si tiene solo il tratto continuo più lungo, nell'ordine del cerchio. Ordinare i punti per x
+       con la camera molto inclinata univa punti lontani e disegnava righe verticali su tutta la tela */
+    const o=[0,0,0]; let arc=[], cur=[];
+    for(let s=0;s<=1440&&cur.length<=720;s++){const t=(s%720)/720*Math.PI*2,c=Math.cos(t)*rh,sn=Math.sin(t)*rh; proj(hx+ax*c+bx*sn,hy+ay*c+by*sn,hz+az*c+bz*sn,o,0);
+      const ok=o[2]>5&&Math.abs(o[0])<10*W&&Math.abs(o[1])<10*H, prev=cur[cur.length-1];
+      if(ok&&(!prev||Math.hypot(o[0]-prev[0],o[1]-prev[1])<W*.6)) cur.push([o[0],o[1]]); else {if(cur.length>arc.length) arc=cur; cur=ok?[[o[0],o[1]]]:[];}}
+    if(cur.length>arc.length) arc=cur;
+    if(arc.length>1&&arc[0][0]>arc[arc.length-1][0]) arc.reverse();
     const top=arc.length?Math.min(...arc.map(a=>a[1])):-10;
     const gr=ctx.createLinearGradient(0,Math.max(-H,top),0,Math.max(-H,top)+H*.32);
     gr.addColorStop(0,'rgba(226,232,244,0)'); gr.addColorStop(1,'rgba(226,232,244,1)');
@@ -128,13 +133,14 @@
     /* pioggia: tre livelli in rilievo, fatti di dischi che si fondono in masse morbide */
     const LS=.5*DPR, lw=Math.max(1,Math.round(W*LS)), lh=Math.max(1,Math.round(H*LS));
     if(layer.width!==lw||layer.height!==lh){layer.width=lw; layer.height=lh;}
-    if(META&&blurEl){const sd=Math.max(1.5,Math.min(17,ST*S*F/cam.d*.28))*LS*2; blurEl.setAttribute('stdDeviation',sd.toFixed(1));}
+    const sdPx=Math.max(1.5,Math.min(17,ST*S*F/cam.d*.28))*LS*2; /* in pixel della tela piccola, come lo stdDeviation del vecchio filtro */
     const LV=[[.16,8,'#C3D1FD'],[.42,22,'#8DA7FA'],[.7,36,'#466FF6']];
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; ctx.imageSmoothingEnabled=true;
     for(const [th,h,col] of LV){
-      lc.setTransform(1,0,0,1,0,0); lc.filter='none'; lc.clearRect(0,0,lw,lh); lc.setTransform(LS,0,0,LS,0,0); if(META&&!LQ) lc.filter='url(#m3d-meta)'; lc.fillStyle=col; lc.beginPath(); let any=false;
+      lc.setTransform(1,0,0,1,0,0); lc.filter='none'; lc.clearRect(0,0,lw,lh); lc.setTransform(LS,0,0,LS,0,0); const sfuma=META&&!LQ; if(sfuma) lc.filter=`blur(${sdPx.toFixed(1)}px)`; lc.fillStyle=col; lc.beginPath(); let any=false;
       for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const I=RN[j*NX+i]; if(I<th) continue; W3(3+i*ST,3+j*ST,h,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); if(o[2]<2) continue; const r=ST*S*F/o[2]*.72; lc.moveTo(o[0]+r,o[1]); lc.arc(o[0],o[1],r,0,6.283); any=true;}
-      if(!any) continue; lc.fill();
+      if(!any) continue; lc.fill(); lc.filter='none';
+      if(sfuma){const im=lc.getImageData(0,0,lw,lh), d=im.data; for(let q=3;q<d.length;q+=4){const a=d[q]; if(a===0) continue; const v=a*18/255-7; d[q]=v<=0?0:v>=1?255:v*255;} lc.putImageData(im,0,0);}
       ctx.drawImage(layer,0,0,cv.width,cv.height);
     }
     ctx.restore();
@@ -147,7 +153,7 @@
         ctx.beginPath(); for(let t=0;t<=k+1e-6;t+=.05){const p=pt(Math.min(t,k)); t?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);} ctx.stroke();
         if(k>.85){const a1=pt(k),a0=pt(k-.06),an=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]); ctx.setLineDash([]); ctx.fillStyle=ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(a1[0]+Math.cos(an)*7,a1[1]+Math.sin(an)*7); ctx.lineTo(a1[0]+Math.cos(an+2.5)*7,a1[1]+Math.sin(an+2.5)*7); ctx.lineTo(a1[0]+Math.cos(an-2.5)*7,a1[1]+Math.sin(an-2.5)*7); ctx.closePath(); ctx.fill(); ctx.setLineDash([5,6]);}}
       ctx.restore();
-      if(k>.9){const ART={Lazio:'dal',Veneto:'dal',Piemonte:'dal','Trentino-Alto Adige':'dal'}, lista=evid?PAIRS.filter(q=>q.f===evid):[...PAIRS].sort((a,b)=>b.f.pct-a.f.pct).slice(0,3), fa=Math.min(1,(k-.9)/.1);
+      if(k>.9){const ART={Lazio:'dal',Veneto:'dal',Piemonte:'dal','Trentino-Alto Adige':'dal'}, lista=caldo?PAIRS.filter(q=>q.f===caldo):sel?[]:[...PAIRS].sort((a,b)=>b.f.pct-a.f.pct).slice(0,3), fa=Math.min(1,(k-.9)/.1);
         ctx.save(); ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; ctx.textBaseline='middle';
         for(const q of lista){W3(q.e[0],q.e[1],3,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); const x=o[0], y=o[1]-22, m=velo(x,y)*fa; if(m<.05) continue;
           const t1=`${q.f.pct}%`, t2=` ${ART[q.f.from]||'dalla'} ${q.f.from}`, w1=ctx.measureText(t1).width; ctx.font='400 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; const w2=ctx.measureText(t2).width; ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif';
