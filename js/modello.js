@@ -79,7 +79,7 @@
     /* vaso */
     card([[xb-54*k,PL],[xb+54*k,PL],[xb+68*k,PL+100*k],[xb-68*k,PL+100*k]],z,C.vaso);
     card([[xb-78*k,PL+94*k],[xb+78*k,PL+94*k],[xb+78*k,PL+124*k],[xb-78*k,PL+124*k]],z+2,C.vaso2,{t:4});
-    const y0=PL+124*k, Hp=(46+260*g)*k, cur=secco*80*k, col=mix(C.foglia,C.secca,secco), col2=mix(C.foglia2,C.secca2,secco);
+    const y0=PL+124*k, Hp=(36+140*g)*k, cur=secco*80*k, col=mix(C.foglia,C.secca,secco), col2=mix(C.foglia2,C.secca2,secco);
     const pt=t=>[xb+cur*t*t,y0+Hp*t-secco*Hp*.18*t*t];
     /* foglia caduta */
     if(secco>.55) foglia(xb+96*k,PL+6,62*k*Math.min(1,g*2+.4),-.08,z+40,mix(C.secca,C.secca2,.4),C.secca2);
@@ -87,23 +87,21 @@
     const st=[]; for(let i=0;i<=8;i++){const [x,y]=pt(i/8); st.push([x-5*k*(1-i/10),y]);} for(let i=8;i>=0;i--){const [x,y]=pt(i/8); st.push([x+5*k*(1-i/10),y]);}
     card(st,z+4,col2,{t:3,sh:false});
     /* coppie di foglie che compaiono crescendo */
-    const FR=[.22,.42,.6,.76,.9];
-    FR.forEach((f,i)=>{const nasce=i*.17, q=cl((g-nasce)/.22,0,1); if(q<=0) return;
-      const [x,y]=pt(f), L=(96-i*10)*k*q*(1-.22*secco), up=(30+i*6)*deg, ang=up-secco*(80+i*4)*deg;
+    const FR=[.26,.5,.72,.9];
+    FR.forEach((f,i)=>{const nasce=i*.2, q=cl((g-nasce)/.24,0,1); if(q<=0) return;
+      const [x,y]=pt(f), L=(78-i*9)*k*q*(1-.22*secco), up=(30+i*6)*deg, ang=up-secco*(80+i*4)*deg;
       foglia(x,y,L,ang,z+6,col,col2); foglia(x,y,L,Math.PI-ang,z+5,col,col2);});
     /* punta */
     const [tx,ty]=pt(1); foglia(tx,ty,26*k,(80-secco*120)*deg,z+7,col,col2); foglia(tx,ty,22*k,(110+secco*90)*deg,z+7,col,col2);
     /* fiori quando è al massimo */
-    if(fiore>.02){for(let i=0;i<4;i++){card(circ(tx+cur*.1,ty+12*k+i*12*k,(6-i)*k*fiore,10),z+8,'#FFFFFF',{t:2,sh:false,edge:'#D8DCE6'});}}
+    if(fiore>.02){ctx.strokeStyle=col2; ctx.lineWidth=Math.max(1.5,3*s*k); ctx.beginPath(); ctx.moveTo(...P(tx,ty,z+8)); ctx.lineTo(...P(tx,ty+58*k*fiore,z+8)); ctx.stroke();
+      for(let i=0;i<5;i++){const yy=ty+12*k+i*11*k*fiore, r=(9-i)*k*fiore; for(const sx of [-1,1]) card(circ(tx+sx*(7-i)*k*fiore,yy,r,12),z+9,C.giallo,{t:3,sh:false,edge:'#D9C23F'});}}
   }
   /* Lombardia: una mano con l'ombrello, che si apre quando piove */
   let ombX=0,ombW=0,ombY=0,ombH=0;
   const cupola=x=>{if(ombr<.5||!ombW) return null; const t=(x-ombX)/ombW+.5; if(t<.02||t>.98) return null; return ombY+ombH*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)));};
   function ombrello(){const k=ps, xb=BW*.22, z=60, tt=(performance.now()-t0)/1000, bob=rid()?0:Math.sin(tt*1.3)*7*k;
     const tip=PL+Math.min(380*k,(BH-PL)*.56)+bob, hyb=PL+96*k+bob, o=ombr;
-    /* pozzanghera */
-    const rx=(30+170*wetR)*k, rz=(14+60*wetR);
-    ctx.beginPath(); for(let i=0;i<24;i++){const t=i/24*6.283; ctx.lineTo(...P(xb+Math.cos(t)*rx,PL+.5,z+Math.sin(t)*rz));} ctx.closePath(); ctx.fillStyle=`rgba(141,167,250,${.25+.5*wetR})`; ctx.fill();
     /* asta e manico a J: una sola linea */
     const r=14*k, pts=[[xb,tip+18*k],[xb,hyb]]; for(let i=0;i<=10;i++){const th=i/10*Math.PI; pts.push([xb-r+r*Math.cos(th),hyb-r*Math.sin(th)]);} pts.push([xb-2*r,hyb+8*k]);
     ctx.shadowColor='rgba(13,31,61,.16)'; ctx.shadowBlur=12*s*DPR; ctx.shadowOffsetY=4*s*DPR;
@@ -181,7 +179,7 @@
     cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); if(cvT){cvT.width=cv.width; cvT.height=cv.height;}
     tel=W<700; s=W/1000; VF=tel?5:1.9;
     BW=tel?1120:1160;
-    const yC=-H*(tel?.0:.03), yB=H*(tel?.84:.9); X0=-BW*1.4; X1=BW*1.4; BH=(yB-yC)/s; PV.y=PL;
+    const yC=-H*(tel?.0:.03), yB=H*(tel?.84:.95); X0=-BW*1.4; X1=BW*1.4; BH=(yB-yC)/s; PV.y=PL;
     ps=cl((BH-PL)*(tel?.5:.68)/440,.5,1.6);
     F=s*DIST; cx=W/2; cy=(yC+yB)/2;
     parole(); if(!raf) draw();

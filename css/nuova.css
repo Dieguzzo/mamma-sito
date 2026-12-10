@@ -477,7 +477,7 @@ body.nuova{
    Titolo e frase sono disegnati da js/modello.js su #modello-testo (diventano bianchi sotto la nuvola scura), l'HTML resta trasparente. */
 .mod{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden}
 .mod #modello{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 6%,#000 16%,#000 70%,rgba(0,0,0,.4) 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 6%,#000 16%,#000 70%,rgba(0,0,0,.4) 86%,transparent 100%)}
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 6%,#000 16%,#000 86%,rgba(0,0,0,.45) 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 6%,#000 16%,#000 86%,rgba(0,0,0,.45) 94%,transparent 100%)}
 .mod #modello:focus-visible{box-shadow:inset 0 0 0 3px var(--blu-medio,#2A4199)}
 .mod #modello-testo{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .mod-testo{position:absolute;z-index:4;top:clamp(36px,7vh,80px);left:0;right:0;pointer-events:none}
