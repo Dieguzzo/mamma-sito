@@ -131,9 +131,11 @@
       lc.setTransform(DPR,0,0,DPR,0,0); lc.clearRect(0,0,W,H); lc.fillStyle=col; lc.beginPath(); let any=false;
       for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const I=RN[j*NX+i]; if(I<th) continue; W3(3+i*ST,3+j*ST,h,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); if(o[2]<2) continue; const r=ST*S*F/o[2]*.72; lc.moveTo(o[0]+r,o[1]); lc.arc(o[0],o[1],r,0,6.283); any=true;}
       if(!any) continue; lc.fill();
-      ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(META) ctx.filter='url(#m3d-meta)'; ctx.drawImage(layer,0,0); ctx.restore();
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; if(META) ctx.filter='url(#m3d-meta)'; ctx.drawImage(layer,0,0); ctx.restore();
     }
     ctx.globalAlpha=1;
+    /* i confini restano visibili anche sotto la pioggia */
+    ctx.strokeStyle='rgba(13,31,61,.42)'; ctx.lineWidth=1; for(const sh of SHAPES){regPath(sh); ctx.stroke();}
     /* contorni della coppia scelta e della regione sotto il puntatore, sopra la pioggia */
     if(sel){ctx.strokeStyle='#0D1F3D'; ctx.lineWidth=2; for(const n of [sel.from,sel.to]){regPath(SHAPES[NAMES.indexOf(n)]); ctx.stroke();}}
     if(hov>=0){ctx.strokeStyle='rgba(13,31,61,.8)'; ctx.lineWidth=1.6; regPath(SHAPES[hov]); ctx.stroke();}

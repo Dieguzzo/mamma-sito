@@ -16,24 +16,20 @@
 </head>
 <body class="nuova">
 <div class="slim"><div class="wrap"><span>Repubblica Italiana · Agenzia MAMMA</span><div class="slim-r"><span>ITA</span><a class="area" href="../area-riservata/"><span data-icon="utente"></span>Area riservata</a></div></div></div>
-<div class="n-capsula" id="capsula" aria-label="Navigazione della pagina">
-  <a class="cm" href="#top" aria-label="Torna all'inizio"><img src="../assets/marchio-m.svg" alt="" width="30" height="30"></a>
-  <nav aria-label="Sezioni della home"><a href="#oggi" data-s="oggi">Oggi in Italia</a><a href="#come-funziona" data-s="come-funziona">Come lavora</a><a href="#servizi" data-s="servizi">Servizi</a><a href="#bollino" data-s="bollino">Bollino</a><a href="#notizie" data-s="notizie">Notizie</a><span class="sole" aria-hidden="true"></span></nav>
-  <span class="dove" aria-hidden="true"><i></i><span>Oggi in Italia</span></span>
-  <a class="cerca-c" href="#top" data-cerca>Cerca un comune <span data-icon="lente"></span></a>
-</div>
+<button class="n-anelli-btn" id="anelli-btn" type="button" aria-expanded="false" aria-controls="n-menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-a" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10.5"/></g><g class="ic-x" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button>
+<div class="n-menu" id="n-menu" hidden role="dialog" aria-label="Menu principale"><svg class="n-menu-svg"></svg></div>
 <header class="head" id="top"><div class="wrap">
   <div class="brandrow">
     <a class="brand" href="#home" aria-label="MAMMA, vai alla home"><span class="logo"><img src="../assets/logo.svg" alt="" width="56" height="56"></span><span class="nome"><span class="lt"><img src="../assets/logotipo-semplice.svg" alt="MAMMA" height="19"></span><small>Agenzia per il Monitoraggio Atmosferico<br>e la Modifica Meteorologica Ambientale</small></span></a>
     <a class="cerca" href="?cerca" aria-label="Cerca un comune">Cerca <span data-icon="lente"></span></a>
-    <button class="apri-menu" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Apri il menu" onclick="const h=this.closest('.head'),a=h.classList.toggle('aperto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Chiudi il menu':'Apri il menu')"><span data-icon="menu"></span></button>
+    <button class="apri-menu" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Apri il menu" onclick="window.apriAnelli&&apriAnelli(this)"><span data-icon="menu"></span></button>
   </div>
   <nav class="main" id="nav-main" aria-label="Principale" onclick="this.closest('.head').classList.remove('aperto')"><a href="../agenzia/chi-siamo/">L'Agenzia</a><a href="#zone-e-interventi" data-nav="zone">Zone e interventi</a><a href="../bollino/">Bollino e prodotti</a><a href="../servizi/preavvisi/">Servizi</a><a href="../trasparenza/">Trasparenza</a></nav>
 </div></header>
 
 <main class="page" id="p-home" data-page="home">
   <section class="n-hero">
-    <div class="n-forme" aria-hidden="true"><svg class="n-raggi" viewBox="-480 -480 960 960" aria-hidden="true"><g class="ra" style="--i:0"><circle r="88" fill="#F7E469"/></g><g class="ra" style="--i:1"><circle r="168" fill="none" stroke="#F7E469" stroke-opacity="1" stroke-width="58" stroke-linecap="round" stroke-dasharray="65.2 110.8" transform="rotate(-53.0)"/></g><g class="ra" style="--i:2"><circle r="262" fill="none" stroke="#466FF6" stroke-opacity="1" stroke-width="50" stroke-linecap="round" stroke-dasharray="78.0 104.9" transform="rotate(-56.0)"/></g><g class="ra" style="--i:3"><circle r="352" fill="none" stroke="#2A4199" stroke-opacity="1" stroke-width="42" stroke-linecap="round" stroke-dasharray="87.0 97.3" transform="rotate(-54.0)"/></g><g class="ra" style="--i:4"><circle r="434" fill="none" stroke="#466FF6" stroke-opacity="0.4" stroke-width="34" stroke-linecap="round" stroke-dasharray="93.3 88.5" transform="rotate(-50.0)"/></g></svg></div>
+    <div class="n-forme" aria-hidden="true"><svg class="n-anelli" viewBox="-580 -580 1160 1160" aria-hidden="true"><g fill="none" stroke-width="26"><circle r="40"/><circle r="96"/><circle r="152"/><circle r="208"/><circle r="264"/><circle r="320"/><circle r="376"/><circle r="432"/><circle r="488"/><circle r="544"/></g></svg></div>
     <div class="wrap n-hero-in">
       <h1 class="n-titolo"><span class="riga"><span>Il clima cambia,</span></span><span class="riga"><span><em>MAMMA</em> ti informa.</span></span></h1>
       <p class="lead">MAMMA programma il meteo per proteggere il patrimonio agroalimentare italiano. Cerca il tuo comune e scopri cosa succede oggi da te.</p>
@@ -69,16 +65,16 @@
       <div class="wrap n-scena-grid">
         <div class="n-passi">
           <h2 class="n-h2" id="t-scena">Come lavora MAMMA</h2>
-          <p class="n-esempio">Un esempio di oggi, mercoledì 18 novembre.</p>
+          <p class="n-esempio">Oggi, mercoledì 18 novembre.</p>
           <ol>
-            <li data-passo="0"><b>La pioggia è prevista sulla Liguria.</b><span>Senza intervento cadrebbe su una zona protetta, sulle serre del Basilico Genovese DOP.</span></li>
-            <li data-passo="1"><b>MAMMA prende la perturbazione.</b><span>Alle 12:45 un aereo fa cloud seeding sulle nuvole e le accompagna oltre il confine.</span></li>
-            <li data-passo="2"><b>Liguria al sole, Lombardia sotto la pioggia.</b><span>Il 70% della pioggia è stato spostato. In Lombardia è pioggia di compensazione, dalle 14 alle 17.</span></li>
-            <li data-passo="3"><b>Ora prova tu.</b><span>Trascina la nuvola. MAMMA la lascia cadere solo sulle zone di compensazione.</span></li>
+            <li data-passo="0"><b>Piove sulla Liguria.</b><span>Una zona protetta, con le serre del basilico.</span></li>
+            <li data-passo="1"><b>MAMMA prende la nuvola.</b><span>Cloud seeding alle 12:45.</span></li>
+            <li data-passo="2"><b>Ora piove in Lombardia.</b><span>Il 70% della pioggia, dalle 14 alle 17.</span></li>
+            <li data-passo="3"><b>Prova tu.</b><span>Trascina la nuvola su un'altra regione.</span></li>
           </ol>
           <a class="n-link" href="../agenzia/come-interveniamo/">Come interveniamo<span class="chev" data-icon="chevron"></span></a>
         </div>
-        <figure class="n-palco" aria-hidden="true"><svg class="n-mani" viewBox="16 -118 292 330"></svg><p class="n-esito" aria-live="polite"></p></figure>
+        <figure class="n-palco" aria-hidden="true"><svg class="n-mani" viewBox="34 -96 250 283"></svg><p class="n-esito" aria-live="polite"></p></figure>
       </div>
     </div>
   </section>
