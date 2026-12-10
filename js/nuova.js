@@ -57,4 +57,31 @@
     blocchi.forEach(b=>io.observe(b));
   } else blocchi.forEach(b=>b.classList.add('in'));
 
+
+  /* 4. capsula di navigazione. Compare quando l'intestazione esce dallo schermo,
+        il sole giallo scivola sotto la sezione in cui ti trovi. I link non cambiano l'hash
+        perché mappa.js usa l'hash per passare alla pagina "Zone e interventi". */
+  const cap=document.getElementById('capsula');
+  if(cap){
+    const head=document.querySelector('.head'), links=[...cap.querySelectorAll('nav a')], sole=cap.querySelector('.sole'), dove=cap.querySelector('.dove span');
+    const secs=links.map(a=>document.getElementById(a.dataset.s));
+    const vai=(el,cb)=>{el.scrollIntoView({behavior:ridotto.matches?'auto':'smooth',block:'start'}); if(cb) setTimeout(cb,ridotto.matches?0:500);};
+    links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault(); vai(secs[i]);}));
+    cap.querySelector('.cm').addEventListener('click',e=>{e.preventDefault(); vai(document.body);});
+    cap.querySelector('[data-cerca]').addEventListener('click',e=>{e.preventDefault(); vai(document.body,()=>{const q=document.getElementById('qh'); if(q) q.focus({preventScroll:true});});});
+    let att=-1;
+    function aggiorna(){
+      const onPage=document.getElementById('p-home').classList.contains('on')||!location.hash;
+      const sotto=head.getBoundingClientRect().bottom<0;
+      cap.classList.toggle('on',sotto&&onPage); cap.toggleAttribute('inert',!(sotto&&onPage));
+      const y=innerHeight*.35; let k=-1;
+      secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<y) k=i;});
+      if(k!==att){att=k; links.forEach((a,i)=>a.setAttribute('aria-current',i===k?'true':'false'));
+        if(k>=0){const a=links[k]; sole.style.opacity=1; sole.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`; dove.textContent=a.textContent;}
+        else {sole.style.opacity=0; dove.textContent='MAMMA';}}
+    }
+    let t=0; const pianifica=()=>{if(!t) t=requestAnimationFrame(()=>{t=0; aggiorna();});};
+    addEventListener('scroll',pianifica,{passive:true}); addEventListener('resize',()=>{att=-2; pianifica();}); addEventListener('hashchange',pianifica);
+    aggiorna();
+  }
 })();

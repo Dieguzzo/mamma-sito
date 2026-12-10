@@ -39,6 +39,16 @@
     for(const [dx,dy,a,b] of sides){const n=regAt(c.i+dx,c.j+dy); if(n===c.r) continue; RED[c.r].push(a,b); if(n<0) COAST.push(a,b); else if(dx>0||dy>0) BORD.push(a,b);}
   }
 
+  /* contorni delle regioni dai tracciati di regions.json, piegati sulla sfera */
+  const SHAPES=NAMES.map((n,ri)=>{const subs=[]; (R[n].d.match(/M[^M]*/g)||[]).forEach(sub=>{const v=(sub.match(/-?\d+\.?\d*/g)||[]).map(Number); if(v.length<6) return; const w=new Float32Array(v.length/2*3); for(let q=0;q<v.length/2;q++){W3(v[q*2],v[q*2+1],0,tmp); w[q*3]=tmp[0]; w[q*3+1]=tmp[1]; w[q*3+2]=tmp[2];} subs.push({w,p:new Float32Array(v.length/2*3)});}); W3(R[n].c[0],R[n].c[1],0,tmp); return {subs,c:[tmp[0],tmp[1],tmp[2]],ri};});
+  const GRAIN=LAND.map(c=>{W3(3+c.i*ST,3+c.j*ST,0,tmp); return [tmp[0],tmp[1],tmp[2],c.r];});
+  const layer=document.createElement('canvas'), lc=layer.getContext('2d');
+  /* filtro che sfoca e poi taglia netto l'alfa, così i dischi della pioggia si fondono in masse dai bordi morbidi */
+  const META='filter' in ctx;
+  if(META){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg'); sv.setAttribute('width','0'); sv.setAttribute('height','0'); sv.setAttribute('aria-hidden','true'); sv.style.position='absolute';
+    sv.innerHTML=`<filter id="m3d-meta" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${4*Math.min(2,window.devicePixelRatio||1)}"/><feComponentTransfer><feFuncA type="linear" slope="18" intercept="-7"/></feComponentTransfer></filter>`; document.body.appendChild(sv);}
+  const blurEl=META?document.querySelector('#m3d-meta feGaussianBlur'):null;
+
   /* ---------- camera ---------- */
   const deg=Math.PI/180;
   const VIEW0={tx:0,tz:140,d:660,p:46*deg,f:66*deg};
@@ -95,38 +105,38 @@
     ctx.fill();
     if(arc.length>1){ctx.lineJoin='round'; [[10,.06],[4,.12],[1.2,.55]].forEach(([w,a])=>{ctx.strokeStyle=`rgba(70,111,246,${a})`; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(arc[0][0],arc[0][1]); for(const p of arc) ctx.lineTo(p[0],p[1]); ctx.stroke();});}
 
-    /* proiezione degli angoli della griglia */
-    for(let n=0;n<NC;n++) proj(CW[n*3],CW[n*3+1],CW[n*3+2],CP,n*3);
+    /* regioni piene con i bordi smussati, una leggera ombra sotto per dare spessore */
     const fn=cam.d*1.6, ff=cam.d*3.6;
-    /* celle della terra, raggruppate per colore e nebbia */
-    const buckets={};
-    for(const c of LAND){const a=ci(c.i,c.j)*3,b=ci(c.i+1,c.j)*3,d=ci(c.i+1,c.j+1)*3,e=ci(c.i,c.j+1)*3; if(CP[a+2]<2) continue;
-      const fz=CP[a+2], fog=fz<fn?1:fz>ff?0:1-(fz-fn)/(ff-fn); const dim=sel&&sel.from!==NAMES[c.r]&&sel.to!==NAMES[c.r]?.55:1;
-      const al=Math.round(fog*dim*5)/5; if(al<=0) continue; const key=(isP[c.r]?'p':'c')+al; (buckets[key]||(buckets[key]=[])).push(a,b,d,e);}
-    for(const key in buckets){const arr=buckets[key]; ctx.globalAlpha=+key.slice(1); ctx.fillStyle=key[0]==='p'?'#F7E469':'#FFFFFF'; ctx.beginPath();
-      for(let n=0;n<arr.length;n+=4){const A=arr[n],B=arr[n+1],D=arr[n+2],E=arr[n+3]; const mx=(CP[A]+CP[B]+CP[D]+CP[E])/4,my=(CP[A+1]+CP[B+1]+CP[D+1]+CP[E+1])/4, g=.84;
-        ctx.moveTo(mx+(CP[A]-mx)*g,my+(CP[A+1]-my)*g); ctx.lineTo(mx+(CP[B]-mx)*g,my+(CP[B+1]-my)*g); ctx.lineTo(mx+(CP[D]-mx)*g,my+(CP[D+1]-my)*g); ctx.lineTo(mx+(CP[E]-mx)*g,my+(CP[E+1]-my)*g); ctx.closePath();}
-      ctx.fill();}
+    const smooth=(pts)=>{const n=pts.length/3; ctx.moveTo((pts[0]+pts[3])/2,(pts[1]+pts[4])/2); for(let q=1;q<=n;q++){const a=(q%n)*3,b=((q+1)%n)*3; ctx.quadraticCurveTo(pts[a],pts[a+1],(pts[a]+pts[b])/2,(pts[a+1]+pts[b+1])/2);} ctx.closePath();};
+    let behind=false;
+    for(const sh of SHAPES){for(const sub of sh.subs){const w=sub.w,pp=sub.p; for(let q=0;q<w.length;q+=3){proj(w[q],w[q+1],w[q+2],pp,q); if(pp[q+2]<2) behind=true;}} proj(sh.c[0],sh.c[1],sh.c[2],o,0); sh.z=o[2];}
+    const regPath=sh=>{ctx.beginPath(); for(const sub of sh.subs) smooth(sub.p);};
+    const alphaOf=sh=>{const fog=sh.z<fn?1:sh.z>ff?.25:1-(sh.z-fn)/(ff-fn)*.75; return fog;};
+    const dimmed=sh=>sel&&sel.from!==NAMES[sh.ri]&&sel.to!==NAMES[sh.ri];
+    ctx.save(); ctx.translate(0,Math.max(2,4*Math.sin(cam.p))); ctx.fillStyle='rgba(13,31,61,.09)';
+    for(const sh of SHAPES){regPath(sh); ctx.fill();} ctx.restore();
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    for(const sh of SHAPES){ctx.globalAlpha=alphaOf(sh); regPath(sh); ctx.fillStyle=dimmed(sh)?(isP[sh.ri]?'#FBF2B8':'#F6F8FC'):(isP[sh.ri]?'#F7E469':'#FFFFFF'); ctx.fill(); ctx.strokeStyle='#E2E8F4'; ctx.lineWidth=2.4; ctx.stroke();}
     ctx.globalAlpha=1;
-    const lines=(arr,col,w)=>{ctx.strokeStyle=col; ctx.lineWidth=w; ctx.beginPath(); for(let n=0;n<arr.length;n+=2){const A=arr[n]*3,B=arr[n+1]*3; if(CP[A+2]<2||CP[B+2]<2) continue; ctx.moveTo(CP[A],CP[A+1]); ctx.lineTo(CP[B],CP[B+1]);} ctx.stroke();};
-    lines(BORD,'rgba(13,31,61,.28)',.8);
-    lines(COAST,'rgba(13,31,61,.62)',1.1);
-    if(sel){lines(RED[NAMES.indexOf(sel.from)],'#0D1F3D',2); lines(RED[NAMES.indexOf(sel.to)],'#0D1F3D',2);}
-    if(hov>=0) lines(RED[hov],'#0D1F3D',1.8);
+    /* grana leggera delle celle */
+    ctx.fillStyle='rgba(13,31,61,.09)'; ctx.beginPath();
+    for(const g of GRAIN){proj(g[0],g[1],g[2],o,0); if(o[2]<2) continue; const r=Math.max(.5,1.6*F/o[2]*1.2); ctx.moveTo(o[0]+r,o[1]); ctx.arc(o[0],o[1],r,0,6.283);}
+    ctx.fill();
 
-    /* pioggia: celle blu sollevate, dalla più lontana alla più vicina */
-    const drops=[];
-    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const I=RN[j*NX+i]; if(I<.16) continue; drops.push(i,j,I);}
-    const P4=new Float32Array(12), list=[];
-    for(let n=0;n<drops.length;n+=3){const i=drops[n],j=drops[n+1],I=drops[n+2],h=6+I*34,x=i*ST,y=j*ST;
-      W3(x+3,y+3,h,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); if(o[2]<2) continue; list.push([o[2],i,j,I,h]);}
-    list.sort((a,b)=>b[0]-a[0]);
-    ctx.fillStyle='#466FF6';
-    for(const [z,i,j,I,h] of list){const x=i*ST,y=j*ST,g=.9, c=[[x,y],[x+ST,y],[x+ST,y+ST],[x,y+ST]];
-      c.forEach((p,m)=>{W3(3+x+(p[0]-x-3)*g,3+y+(p[1]-y-3)*g,h,tmp); proj(tmp[0],tmp[1],tmp[2],P4,m*3);});
-      const fog=z<fn?1:z>ff?.15:1-(z-fn)/(ff-fn)*.85; ctx.globalAlpha=(.28+.62*Math.min(1,(I-.16)/.4))*fog;
-      ctx.beginPath(); ctx.moveTo(P4[0],P4[1]); ctx.lineTo(P4[3],P4[4]); ctx.lineTo(P4[6],P4[7]); ctx.lineTo(P4[9],P4[10]); ctx.closePath(); ctx.fill();}
+    /* pioggia: tre livelli in rilievo, fatti di dischi che si fondono in masse morbide */
+    if(layer.width!==cv.width||layer.height!==cv.height){layer.width=cv.width; layer.height=cv.height;}
+    if(META&&blurEl){const sd=Math.max(2,Math.min(34,ST*S*F/cam.d*.55))*DPR; blurEl.setAttribute('stdDeviation',sd.toFixed(1));}
+    const LV=[[.16,8,'#C3D1FD'],[.42,22,'#8DA7FA'],[.7,36,'#466FF6']];
+    for(const [th,h,col] of LV){
+      lc.setTransform(DPR,0,0,DPR,0,0); lc.clearRect(0,0,W,H); lc.fillStyle=col; lc.beginPath(); let any=false;
+      for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const I=RN[j*NX+i]; if(I<th) continue; W3(3+i*ST,3+j*ST,h,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); if(o[2]<2) continue; const r=ST*S*F/o[2]*.72; lc.moveTo(o[0]+r,o[1]); lc.arc(o[0],o[1],r,0,6.283); any=true;}
+      if(!any) continue; lc.fill();
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(META) ctx.filter='url(#m3d-meta)'; ctx.drawImage(layer,0,0); ctx.restore();
+    }
     ctx.globalAlpha=1;
+    /* contorni della coppia scelta e della regione sotto il puntatore, sopra la pioggia */
+    if(sel){ctx.strokeStyle='#0D1F3D'; ctx.lineWidth=2; for(const n of [sel.from,sel.to]){regPath(SHAPES[NAMES.indexOf(n)]); ctx.stroke();}}
+    if(hov>=0){ctx.strokeStyle='rgba(13,31,61,.8)'; ctx.lineWidth=1.6; regPath(SHAPES[hov]); ctx.stroke();}
 
     /* pin */
     const all=document.body.classList.contains('show-all');
