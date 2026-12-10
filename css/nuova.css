@@ -103,11 +103,6 @@ body.nuova{
 .nuova .ambient path{stroke:var(--blu-medio);stroke-opacity:.16}
 .nuova .reg.c{fill:#fff}
 .nuova .pin .disc{stroke-width:1.5}
-.n-nubi circle{fill:var(--blu-chiaro);fill-opacity:.82;stroke:#fff;stroke-width:1.5;pointer-events:none}
-.n-gocce circle{fill:var(--blu-medio);pointer-events:none}
-.nuova #flows{transition:opacity 400ms ease}
-.nuova .n-senza #flows,.nuova .n-senza .n-gocce{opacity:0}
-.nuova .n-senza #pins{opacity:.25;transition:opacity 400ms ease}
 .n-seg{display:flex;padding:4px;gap:4px;border-radius:var(--r-s)}
 .n-seg button{all:unset;cursor:pointer;padding:9px 14px;border-radius:4px;font-weight:700;font-size:14px;color:var(--notte);transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--ease-out)}
 .n-seg button[aria-pressed="true"]{background:var(--notte);color:#fff}
@@ -115,6 +110,24 @@ body.nuova{
 .n-seg button:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.n-seg button[aria-pressed="false"]:hover{background:var(--cloud)}}
 @media (max-width:760px){.ui.bl.n-modo{bottom:12px;left:12px}.n-seg button{padding:8px 10px;font-size:13px}.n-sotto{font-size:16px}}
+
+
+/* mappa vista dall'orbita (js/mappa3d.js) */
+.viewer.m3d{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.viewer.m3d #map,.viewer.m3d .waves{visibility:hidden}
+.m3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(58% 60% at 50% 46%,#000 50%,transparent 100%);mask-image:radial-gradient(58% 60% at 50% 46%,#000 50%,transparent 100%);cursor:url(../assets/cursori/grab.svg) 12 12,grab}
+.m3d-cv.drag{cursor:url(../assets/cursori/grabbing.svg) 12 12,grabbing}
+.m3d-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.m3d-pin{position:absolute;left:-17px;top:-46px;width:34px;height:46px;padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 200ms ease}
+.m3d-pin.vis{opacity:1;pointer-events:auto}
+.m3d-pin .d{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--notte);display:grid;place-items:center;color:var(--notte);transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.m3d-pin .d svg{width:20px;height:20px}
+.m3d-pin::after{content:"";position:absolute;left:12px;top:33px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid var(--notte)}
+.m3d-pin.cur .d{background:var(--giallo)}
+.m3d-pin:active .d{transform:scale(.94)}
+.m3d-pin:focus-visible{outline:none}.m3d-pin:focus-visible .d{outline:2px solid var(--blu-medio);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.m3d-pin:hover .d{background:var(--cloud)}}
+.m3d-com{cursor:default}.m3d-com .d{background:var(--notte);color:#fff}
 
 /* ---------- come lavora MAMMA, scena legata allo scorrimento ----------
    Un esempio vero dello scenario (Liguria → Lombardia, 70%): la perturbazione blu parte sopra la zona
@@ -261,3 +274,4 @@ body.nuova{
   .n-notizie-testa{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.n-scena{height:auto}.n-scena-in{position:relative;height:auto;padding:72px 0}.n-palco{--p-x:1!important;--p-frec:1!important;--p-pct:1!important}.n-passi ol{display:grid;min-height:0}.n-passi li{position:static;opacity:1}}
+.viewer.m3d #intens{display:none}
