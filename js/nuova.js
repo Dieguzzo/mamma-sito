@@ -62,21 +62,21 @@
     const setCons=(testo,x,y)=>{if(!testo){cons.classList.remove('on'); return;} consT.textContent=testo; const w=testo.length*4.05+14; consR.setAttribute('width',w); consR.setAttribute('x',-w/2); consT.setAttribute('x',0); cons.setAttribute('transform',`translate(${x} ${y})`); cons.classList.add('on');};
     const scudo=mk('g',{class:'scudo'},svgM); for(let i=0;i<3;i++) mk('circle',{r:30},scudo);
     const respingi=(x,y)=>{scudo.setAttribute('transform',`translate(${x} ${y})`); scudo.classList.remove('on'); void scudo.getBBox(); scudo.classList.add('on');};
-    /* la mano: forme stondate, dita come tubi morbidi che si piegano quando afferra */
-    const mano=mk('g',{class:'mano'},svgM), corpoM=mk('g',{transform:'scale(.95)'},mano);
-    mk('rect',{x:-24,y:-640,width:48,height:560,rx:24,fill:'#2A4199'},corpoM);
-    mk('rect',{x:-29,y:-92,width:58,height:16,rx:8,fill:'#fff'},corpoM);
-    /* sagoma unica: palmo e quattro dita con le punte tonde e piccole fessure tra le dita, pollice a capsula */
-    const pollice=mk('path',{'stroke-width':11},corpoM);
-    const sagoma=mk('path',{class:'sagoma'},corpoM);
-    const DX=[-19.5,-6.5,6.5,19.5], LUN=[30,36,36,30], FW=10, Y0=-36;
+    /* la mano, con la forma della carta tagliata: sagome a spigoli netti, dita separate da piccoli tagli.
+       Colori pieni dell'identità, senza grana: manica blu medio con polsino bianco, mano notte, un piano più chiaro sul dorso. */
+    const mano=mk('g',{class:'mano'},svgM), corpoM=mk('g',{transform:'scale(1.05)'},mano);
+    const poli=(pts,par,attrs={})=>mk('polygon',{points:pts.map(p=>p.join(',')).join(' '),...attrs},par);
+    const POLL=[[-26,-66],[-34,-54],[-41,-31],[-38,-21],[-32,-24],[-27,-41],[-21,-48]];
+    const DITA=[[[-24,-40],[-13,-40],[-11,-7],[-14,-1],[-19,-1],[-22,-7]],[[-11,-40],[1,-40],[2,-1],[-1,4],[-6,4],[-9,-1]],[[2,-40],[14,-40],[14,-4],[11,1],[6,1],[3,-4]],[[15,-40],[27,-40],[25,-11],[22,-6],[18,-6],[16,-11]]];
+    const pollG=mk('g',{},corpoM); poli(POLL,pollG,{fill:'#0D1F3D'});
+    const ditaG=DITA.map(pts=>{const g=mk('g',{},corpoM); poli(pts,g,{fill:'#0D1F3D'}); return {g,kx:(pts[0][0]+pts[1][0])/2};});
+    poli([[-22,-300],[23,-300],[24,-112],[-25,-112]],corpoM,{fill:'#2A4199'});
+    poli([[-27,-114],[26,-114],[27,-100],[-28,-100]],corpoM,{fill:'#fff'});
+    poli([[-27,-100],[27,-100],[31,-76],[33,-46],[28,-34],[-24,-34],[-31,-54],[-28,-92]],corpoM,{fill:'#0D1F3D'});
+    poli([[-27,-100],[8,-100],[-6,-62],[-28,-74]],corpoM,{fill:'#1B3366'});
     const piega=g=>{
-      let d=`M-27 -76 L-27 ${Y0-4}`;
-      DX.forEach((x,i)=>{const yb=Y0+LUN[i]*(1-.3*g)-FW/2, sx=x+(i<2?1:-1)*g*2.5, l=sx-FW/2, r=sx+FW/2;
-        d+=` L${(x-FW/2).toFixed(1)} ${Y0} L${l.toFixed(1)} ${yb.toFixed(1)} A${FW/2} ${FW/2} 0 0 0 ${r.toFixed(1)} ${yb.toFixed(1)} L${(x+FW/2).toFixed(1)} ${Y0}`;});
-      d+=` L27 ${Y0-4} L27 -76 Q27 -82 21 -82 L-21 -82 Q-27 -82 -27 -76Z`;
-      sagoma.setAttribute('d',d);
-      pollice.setAttribute('d',`M-24 -60 Q${(-37+5*g).toFixed(1)} ${(-50+4*g).toFixed(1)} ${(-35+9*g).toFixed(1)} ${(-34+8*g).toFixed(1)}`);};
+      ditaG.forEach(({g:el,kx},i)=>el.setAttribute('transform',`translate(${kx} -40) rotate(${((i<2?-1:1)*g*-7).toFixed(2)}) scale(1 ${(1-.3*g).toFixed(3)}) translate(${-kx} 40)`));
+      pollG.setAttribute('transform',`translate(-26 -60) rotate(${(-g*24).toFixed(2)}) translate(26 60)`);};
     piega(0);
 
     /* inquadratura: il nord Italia. Si sposta solo quando trascini la nuvola */
