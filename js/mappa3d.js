@@ -6,6 +6,8 @@
   const viewer=document.getElementById('viewer');
   if(!viewer||typeof R==='undefined'||typeof FLOWS==='undefined') return;
   const ridMq=matchMedia('(prefers-reduced-motion: reduce)');
+  /* nella pagina Zone e interventi la stessa mappa sta dentro il riquadro, piatta e vista dall'alto */
+  let ZONA=false;
   const rid=()=>ridMq.matches;
 
   const cv=document.createElement('canvas'); cv.className='m3d-cv'; cv.setAttribute('aria-hidden','true');
@@ -58,7 +60,9 @@
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function fly(to,dur=950){if(rid()){Object.assign(cam,to); tw=null; return;} tw={a:{...cam},b:{...cam,...to},t0:performance.now(),dur};}
   function stepCam(now){if(!tw) return false; const k=Math.min(1,(now-tw.t0)/tw.dur),e=ease(k); for(const key in tw.b) cam[key]=tw.a[key]+(tw.b[key]-tw.a[key])*e; if(k>=1) tw=null; return true;}
-  function viewFor(b){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,s=Math.max(b[2]-b[0],(b[3]-b[1])*1.15)*S; const f=54*deg,p=68*deg; return {tx:(cx-264)*S,tz:(cy-280)*S,d:Math.max(460,s*1.55/(2*Math.tan(f/2))+160),p,f};}
+  function viewFor(b){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,s=Math.max(b[2]-b[0],(b[3]-b[1])*1.15)*S;
+    if(ZONA){const f=VIEW0.f, a=VW/VH, h=Math.max((b[3]-b[1]),(b[2]-b[0])/a)*S*1.0; return {tx:(cx-264)*S,tz:(cy-280)*S,d:Math.max(700,h/Math.tan(f/2)),p:90*deg,f};}
+    const f=54*deg,p=68*deg; return {tx:(cx-264)*S,tz:(cy-280)*S,d:Math.max(460,s*1.55/(2*Math.tan(f/2))+160),p,f};}
 
   let W=1,H=1,VW=1,VH=1,OX=0,OY=0,DPR=1,F=1,Cx=0,Cy=0,Cz=0,sp=0,cp=0;
   function setup(){const p=cam.p; sp=Math.sin(p); cp=Math.cos(p); Cx=cam.tx; Cy=cam.d*sp; Cz=cam.tz+cam.d*cp; F=(VH/2)/Math.tan(cam.f/2);}
@@ -88,16 +92,18 @@
   /* ---------- disegno ---------- */
   const SKY='rgba(255,255,255,0)';
   let LQ=false; /* mentre la camera vola si salta il superfluo, poi un disegno completo a fermo */
+  const o0=[0,0,0];
   function draw(now){
     setup();
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-    /* globo: arco dell'orizzonte */
+    /* globo: arco dell'orizzonte (dall'alto non si vede) */
+    if(!ZONA){
     const vx=Cx,vy=Cy+RE,vz=Cz,L2=vx*vx+vy*vy+vz*vz,L=Math.sqrt(L2),q=RE*RE/L2,rh=RE*Math.sqrt(1-q);
     const hx=vx*q,hy=-RE+vy*q,hz=vz*q, nx=vx/L,ny=vy/L,nz=vz/L;
     let ax=0,ay=nz,az=-ny; const al=Math.hypot(ay,az)||1; ay/=al; az/=al; const bx=ny*az-nz*ay,by=nz*ax-nx*az,bz=nx*ay-ny*ax;
     /* orizzonte: si tiene solo il tratto continuo più lungo, nell'ordine del cerchio. Ordinare i punti per x
        con la camera molto inclinata univa punti lontani e disegnava righe verticali su tutta la tela */
-    const o=[0,0,0]; let arc=[], cur=[];
+    const o=o0; let arc=[], cur=[];
     for(let s=0;s<=1440&&cur.length<=720;s++){const t=(s%720)/720*Math.PI*2,c=Math.cos(t)*rh,sn=Math.sin(t)*rh; proj(hx+ax*c+bx*sn,hy+ay*c+by*sn,hz+az*c+bz*sn,o,0);
       const ok=o[2]>5&&Math.abs(o[0])<10*W&&Math.abs(o[1])<10*H, prev=cur[cur.length-1];
       if(ok&&(!prev||Math.hypot(o[0]-prev[0],o[1]-prev[1])<W*.6)) cur.push([o[0],o[1]]); else {if(cur.length>arc.length) arc=cur; cur=ok?[[o[0],o[1]]]:[];}}
@@ -111,6 +117,8 @@
     else ctx.rect(0,0,W,H);
     ctx.fill();
     if(arc.length>1){ctx.lineJoin='round'; [[10,.06],[4,.12],[1.2,.55]].forEach(([w,a])=>{ctx.strokeStyle=`rgba(70,111,246,${a})`; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(arc[0][0],arc[0][1]); for(const p of arc) ctx.lineTo(p[0],p[1]); ctx.stroke();});}
+    }
+    const o=o0;
 
     /* regioni piene con i bordi smussati, una leggera ombra sotto per dare spessore */
     const fn=cam.d*1.6, ff=cam.d*3.6;
@@ -133,7 +141,7 @@
     /* pioggia: tre livelli in rilievo, fatti di dischi che si fondono in masse morbide */
     const LS=.5*DPR, lw=Math.max(1,Math.round(W*LS)), lh=Math.max(1,Math.round(H*LS));
     if(layer.width!==lw||layer.height!==lh){layer.width=lw; layer.height=lh;}
-    const sdPx=Math.max(1.5,Math.min(17,ST*S*F/cam.d*.28))*LS*2; /* in pixel della tela piccola, come lo stdDeviation del vecchio filtro */
+    const sdPx=Math.max(1.5,Math.min(ZONA?40:17,ST*S*F/cam.d*.28))*LS*2; /* in pixel della tela piccola, come lo stdDeviation del vecchio filtro */
     const LV=[[.16,8,'#C3D1FD'],[.42,22,'#8DA7FA'],[.7,36,'#466FF6']];
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; ctx.imageSmoothingEnabled=true;
     for(const [th,h,col] of LV){
@@ -181,7 +189,7 @@
 
 
   /* quanto si vede un punto sotto la sfumatura della tela (stessa maschera del CSS di .m3d-cv) */
-  function velo(x,y){const mob=innerWidth<=760, vw=innerWidth/100, rx=(mob?90:52)*vw, ry=(mob?80:46)*vw;
+  function velo(x,y){if(ZONA) return 1; const mob=innerWidth<=760, vw=innerWidth/100, rx=(mob?90:52)*vw, ry=(mob?80:46)*vw;
     const d=Math.hypot((x-OX)/rx,(y-OY)/ry), ar=d<=.38?1:Math.max(0,1-(d-.38)/.62), yy=y/H, al=mob?1:(yy<=.72?1:Math.max(0,1-(yy-.72)/.28)); return ar*al;}
 
   /* ---------- ciclo ---------- */
@@ -201,10 +209,13 @@
     W=Math.max(1,rs.width); H=Math.max(1,rs.height); VW=Math.max(1,rv.width); VH=Math.max(1,rv.height); OX=rv.left-rs.left+VW/2; OY=rv.top-rs.top+VH/2;
     fondo.style.setProperty('--ox',OX+'px'); fondo.style.setProperty('--oy',OY+'px');
     DPR=Math.min(1.5,window.devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-    const mob=VW<600; Object.assign(VIEW0,mob?{tz:20,d:820,p:56*deg,f:78*deg}:{tz:140,d:600,p:46*deg,f:66*deg}); if(!sel&&!tw) Object.assign(cam,VIEW0); kick();}
+    const mob=VW<600;
+    if(ZONA){const f=24*deg, a=VW/VH, h=Math.max(560*1.16,528*1.1/a)*S/2; Object.assign(VIEW0,{tx:0,tz:0,d:h/Math.tan(f/2),p:90*deg,f});}
+    else Object.assign(VIEW0,{tx:0},mob?{tz:20,d:820,p:56*deg,f:78*deg}:{tz:140,d:600,p:46*deg,f:66*deg});
+    if(!sel&&!tw) Object.assign(cam,VIEW0); kick();}
   const ro=new ResizeObserver(size); ro.observe(viewer); ro.observe(fondo); size();
-  /* nella pagina Zone e interventi torna la mappa SVG classica */
-  const rotta=()=>{const zone=location.hash==='#zone-e-interventi'; viewer.classList.toggle('m3d',!zone); fondo.hidden=zone; if(!zone) size();};
+  /* nella pagina Zone e interventi la tela passa dentro il riquadro della mappa, vista dall'alto e senza sfumature */
+  const rotta=()=>{ZONA=location.hash==='#zone-e-interventi'; viewer.classList.toggle('m3d-zona',ZONA); if(ZONA) viewer.prepend(fondo); else sez.prepend(fondo); tw=null; size(); if(!sel) Object.assign(cam,VIEW0);};
   addEventListener('hashchange',rotta); rotta();
 
   /* confronto senza / con MAMMA */

@@ -604,3 +604,9 @@ body.nuova{
 .app-tel img:nth-child(2){margin-top:28px}
 .b-app .n-cosa b{font-size:22px}
 @media (max-width:760px){.b-scala .sc-t{font-size:15px}.sc-liv i{width:10px}}
+/* Zone e interventi: la mappa nuova dentro il riquadro, piatta, vista dall'alto */
+.viewer.m3d-zona{background:#EEF1F5;border-radius:var(--r,10px);overflow:hidden;pointer-events:auto}
+.viewer.m3d-zona .m3d-fondo{position:absolute;inset:0;z-index:0}
+.viewer.m3d-zona .m3d-cv{-webkit-mask-image:none;mask-image:none;pointer-events:auto;cursor:url(../assets/cursori/grab.svg) 12 12,grab}
+.viewer.m3d-zona .m3d-cv.drag{cursor:url(../assets/cursori/grabbing.svg) 12 12,grabbing}
+.viewer.m3d-zona .ui{z-index:3}
