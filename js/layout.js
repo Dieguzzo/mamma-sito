@@ -36,6 +36,6 @@
   const t = document.getElementById('testa'); if (t) t.outerHTML = anelli + testa;
   const p = document.getElementById('piede'); if (p) p.outerHTML = piede;
   window.BASE_MAMMA = B;
-  const js = document.createElement('script'); js.src = B + 'js/identita.js?v=202612110200'; js.defer = true; document.body.appendChild(js);
+  const js = document.createElement('script'); js.src = B + 'js/identita.js?v=202612110310'; js.defer = true; document.body.appendChild(js);
   const an = document.createElement('script'); an.src = B + 'js/anelli.js?v=202612102345'; document.body.appendChild(an);
 })();

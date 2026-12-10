@@ -14,7 +14,7 @@
   const sez=viewer.closest('.n-oggi')||viewer.parentElement;
   const fondo=document.createElement('div'); fondo.className='m3d-fondo'; fondo.append(cv,pinL); sez.prepend(fondo);
   viewer.classList.add('m3d');
-  const ctx=cv.getContext('2d'), ctxM=ctx;
+  const ctx=cv.getContext('2d');
 
   /* ---------- celle: le regioni rasterizzate in una griglia da 6 unità ---------- */
   const NAMES=Object.keys(R), ST=6, NX=88, NY=93;
@@ -169,10 +169,6 @@
     if(sel){ctx.strokeStyle='#0D1F3D'; ctx.lineWidth=2; for(const n of [sel.from,sel.to]){regPath(SHAPES[NAMES.indexOf(n)]); ctx.stroke();}}
     if(hov>=0){ctx.strokeStyle='rgba(13,31,61,.8)'; ctx.lineWidth=1.6; regPath(SHAPES[hov]); ctx.stroke();}
 
-    /* la mano di MAMMA (prova): scende sulla massa di pioggia più forte, la prende, la porta con lo
-       spostamento da senza a con MAMMA e la lascia. Disegnata in volume come le masse: capsule con la luce
-       da sinistra, la manica blu medio, il polsino bianco e l'ombra morbida sulla mappa */
-    if(!sel&&kTo===1&&k>.001&&k<.999) mano(o);
     /* pin */
     const all=document.body.classList.contains('show-all');
     for(const {v,b} of pins){const on=(sel&&v.flow===sel.id)||all; b.classList.toggle('vis',on); b.tabIndex=on?0:-1; b.classList.toggle('cur',curInt===v);
@@ -184,47 +180,6 @@
   }
 
 
-  /* ---------- mano ---------- */
-  const FORTE=PAIRS.find(q=>q.f.from==='Liguria')||[...PAIRS].sort((a,b)=>b.f.pct-a.f.pct)[0];
-  const liscio=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t);};
-  let HC=null, hc=null, CX=null;
-  function capsula(x1,y1,x2,y2,r,c1,c2,c3){const ctx=CX||ctxM, an=Math.atan2(y2-y1,x2-x1), nx=-Math.sin(an), ny=Math.cos(an);
-    const g=ctx.createLinearGradient(x1+nx*r,y1+ny*r,x1-nx*r,y1-ny*r); g.addColorStop(0,c1); g.addColorStop(.45,c2); g.addColorStop(1,c3);
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x1,y1,r,an+Math.PI/2,an-Math.PI/2); ctx.arc(x2,y2,r,an-Math.PI/2,an+Math.PI/2); ctx.closePath(); ctx.fill();}
-  function mano(o){
-    const q=FORTE, dx=q.e[0]-q.s[0], dy=q.e[1]-q.s[1], L=Math.hypot(dx,dy), ar=Math.sin(Math.PI*k)*22;
-    const mx=q.s[0]+dx*k-dy/L*ar, my=q.s[1]+dy*k+dx/L*ar;
-    const giu=liscio(0,.14,k), su=liscio(.86,1,k), presa=giu*(1-su);            // 0 aperta, 1 chiusa
-    const alza=14+46*(1-giu)+46*su, al=liscio(0,.06,k)*(1-liscio(.94,1,k));
-    // ombra sulla mappa
-    W3(mx,my,0,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); const gx=o[0], gy=o[1], gz=o[2];
-    W3(mx,my,alza+9,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); const hx=o[0], hy=o[1], hz=o[2];
-    if(gz<2||hz<2) return;
-    const u=40*S*F/hz;                                                         // misura della mano in pixel
-    ctx.save(); ctx.globalAlpha=al*(.30-.16*(alza-14)/92);
-    const ombra=ctx.createRadialGradient(gx,gy,0,gx,gy,u*1.1); ombra.addColorStop(0,'rgba(13,31,61,.9)'); ombra.addColorStop(1,'rgba(13,31,61,0)');
-    ctx.fillStyle=ombra; ctx.beginPath(); ctx.ellipse(gx,gy,u*1.1,u*.55,0,0,Math.PI*2); ctx.fill(); ctx.restore();
-    // mano e braccio su una tela a parte, così il braccio può sfumare verso l'alto senza cancellare la mappa
-    if(!HC){HC=document.createElement('canvas'); hc=HC.getContext('2d');}
-    if(HC.width!==cv.width||HC.height!==cv.height){HC.width=cv.width; HC.height=cv.height;}
-    hc.setTransform(1,0,0,1,0,0); hc.globalCompositeOperation='source-over'; hc.clearRect(0,0,HC.width,HC.height); hc.setTransform(DPR,0,0,DPR,0,0);
-    CX=hc;
-    const N1='#3A5FE0', N2='#0D1F3D', N3='#081529';                         // luce, corpo, ombra della mano
-    const bx=hx+u*.3, by=hy-u*.5, tx=hx+u*1.5, ty=hy-u*3.4;                   // braccio verso l'alto a destra
-    capsula(bx,by,tx,ty,u*.34,'#466FF6','#2A4199','#1D2F73');               // manica
-    capsula(bx,by,bx+(tx-bx)*.08,by+(ty-by)*.08,u*.37,'#FFFFFF','#E9ECF2','#C9CFDA'); // polsino
-    const lung=u*(.8-.38*presa);                                              // dita: si accorciano quando prende
-    for(let i=0;i<4;i++){const ox=hx+(i-1.5)*u*.26, oy=hy+u*.14, an=Math.PI/2+(i-1.5)*.12*(1-presa)+.04;
-      capsula(ox,oy,ox+Math.cos(an)*lung,oy+Math.sin(an)*lung,u*.125,N1,N2,N3);}
-    const pg=hc.createRadialGradient(hx-u*.25,hy-u*.25,u*.05,hx,hy,u*.75); pg.addColorStop(0,N1); pg.addColorStop(.55,N2); pg.addColorStop(1,N3);
-    hc.fillStyle=pg; hc.beginPath(); hc.ellipse(hx,hy,u*.55,u*.45,0,0,Math.PI*2); hc.fill();
-    const tA=Math.PI*(.88-.28*presa); capsula(hx-u*.46,hy,hx-u*.46+Math.cos(tA)*u*.5,hy+Math.sin(tA)*u*.5,u*.135,N1,N2,N3); // pollice
-    // il braccio sfuma nella sua metà alta
-    const fg=hc.createLinearGradient(bx+(tx-bx)*.35,by+(ty-by)*.35,tx,ty); fg.addColorStop(0,'rgba(0,0,0,0)'); fg.addColorStop(1,'rgba(0,0,0,1)');
-    hc.globalCompositeOperation='destination-out'; hc.fillStyle=fg; hc.fillRect(0,0,W,H); hc.globalCompositeOperation='source-over';
-    CX=null;
-    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=al; ctx.drawImage(HC,0,0); ctx.restore();
-  }
   /* quanto si vede un punto sotto la sfumatura della tela (stessa maschera del CSS di .m3d-cv) */
   function velo(x,y){const mob=innerWidth<=760, vw=innerWidth/100, rx=(mob?90:52)*vw, ry=(mob?80:46)*vw;
     const d=Math.hypot((x-OX)/rx,(y-OY)/ry), ar=d<=.38?1:Math.max(0,1-(d-.38)/.62), yy=y/H, al=mob?1:(yy<=.72?1:Math.max(0,1-(yy-.72)/.28)); return ar*al;}
