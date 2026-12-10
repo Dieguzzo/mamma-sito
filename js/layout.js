@@ -33,4 +33,5 @@
   const t = document.getElementById('testa'); if (t) t.outerHTML = testa;
   const p = document.getElementById('piede'); if (p) p.outerHTML = piede;
   window.BASE_MAMMA = B;
+  const js = document.createElement('script'); js.src = B + 'js/identita.js?v=202612102300'; js.defer = true; document.body.appendChild(js);
 })();

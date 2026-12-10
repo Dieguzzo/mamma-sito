@@ -33,3 +33,71 @@ nav.main a.on{border-bottom-color:var(--giallo)}
   .head .area .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .intestazione h1{font-size:36px;line-height:1.05}
 }
+
+/* ---------- sviluppo delle pagine come la nuova home ----------
+   Riferimenti: titoli molto grandi e blocchi di colore pieni della nuova home (mosaico dei numeri),
+   titolo di sezione che resta fermo mentre si legge (impaginazione editoriale), linea del tempo che si
+   riempie scorrendo. Le regole partono da "body" per vincere sugli stili scritti dentro le pagine. */
+
+/* il motivo in alto a destra diventa blu chiaro tenue, come gli anelli della nuova home */
+body .corpo-pagina::before{background:var(--blu-chiaro) !important;opacity:.55;-webkit-mask:no-repeat right top;mask:no-repeat right top}
+body.motivo-cerchi .corpo-pagina::before{-webkit-mask-image:url(../assets/motivi/cerchi.svg);mask-image:url(../assets/motivi/cerchi.svg);width:720px;height:668px;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+body.motivo-diagonali .corpo-pagina::before{-webkit-mask-image:url(../assets/motivi/diagonali.svg);mask-image:url(../assets/motivi/diagonali.svg);width:860px;height:860px;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+body .intestazione{padding:clamp(28px,4vw,56px) 0 clamp(8px,1.4vw,20px);max-width:900px}
+body .sezioni{gap:clamp(40px,5vw,72px);padding-top:clamp(32px,4vw,56px)}
+body .sezione>h2,body .dati .titolo h2{font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.02em}
+
+/* blocchi di numeri pieni, come il mosaico della home */
+body .numeri4,body .numeri-barra{gap:12px;background:none;box-shadow:none}
+body .numeri4>div,body .numeri-barra>div{border:0!important;border-radius:var(--r);padding:clamp(20px,2.2vw,32px);min-height:clamp(150px,14vw,210px);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+body .numeri4>div:nth-child(1),body .numeri-barra>div:nth-child(1){background:var(--giallo);color:var(--notte)}
+body .numeri4>div:nth-child(2),body .numeri-barra>div:nth-child(2){background:var(--blu-vivo);color:#fff}
+body .numeri4>div:nth-child(3),body .numeri-barra>div:nth-child(3){background:var(--verde-prato);color:var(--notte)}
+body .numeri4>div:nth-child(4),body .numeri-barra>div:nth-child(4){background:var(--notte);color:#fff}
+body .numeri4 b,body .numeri-barra b{font-size:clamp(36px,4vw,64px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+body .numeri4 span,body .numeri-barra span{color:inherit;font-size:16px;font-weight:700;line-height:1.3;max-width:18ch}
+
+/* chi siamo: apertura grande, titoli di blocco fermi mentre si legge, missione in grande */
+body .apertura{height:min(82svh,780px);min-height:460px}
+body .apertura h1{font-size:clamp(42px,6.2vw,100px);line-height:.98;letter-spacing:-.035em;max-width:13ch}
+body .apertura p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:36em}
+body .blocco{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(48px,6vw,96px) 0}
+body .blocco>h2{font-size:clamp(28px,2.8vw,44px);line-height:1.05;letter-spacing:-.025em;position:sticky;top:80px;align-self:start}
+body .missione{font-size:clamp(28px,3vw,46px);line-height:1.1;letter-spacing:-.02em;border-left:6px solid var(--giallo);padding-left:22px}
+body .cifre b{font-size:clamp(28px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em}
+body .valori div::before{background:var(--giallo);height:6px;width:36px}
+body .citazione p{font-size:clamp(24px,2.4vw,36px);line-height:1.15;letter-spacing:-.015em}
+/* linea del tempo: il filo si riempie scorrendo (variabile --p scritta da js/identita.js) */
+body .tempo{position:relative}
+body .tempo::before{content:"";position:absolute;left:8px;top:0;width:2px;height:calc(var(--p,0) * 100%);background:var(--notte);z-index:1;transition:height .1s linear}
+body .tempo li::after{z-index:2}
+body .tempo li.oggi::after{background:var(--giallo)}
+body .tempo .q b{font-size:clamp(24px,2vw,32px);letter-spacing:-.02em}
+
+/* come interveniamo: numeri dei passaggi grandi, il blocco degli eventi estremi a tutta larghezza */
+body .passaggio small{font-size:clamp(40px,3.6vw,56px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--blu-chiaro);font-variant-numeric:tabular-nums;order:-1}
+body .passaggio .quadro-ico{display:none}
+body .passaggio b{font-size:19px}
+body .estremo{border-radius:var(--r);padding:clamp(28px,4vw,64px)}
+body .estremo h2{font-size:clamp(30px,3.4vw,52px);line-height:1.02;letter-spacing:-.03em;max-width:16ch;margin-bottom:16px}
+body .estremo>p{font-size:clamp(16px,1.3vw,19px)}
+body .sicuro{border-radius:var(--r)}
+
+/* comparsa dei blocchi mentre si scorre (js/identita.js), solo se il movimento è consentito */
+@media (prefers-reduced-motion:no-preference){
+  .js-entra .entra{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--rit,0ms)}
+  .js-entra .entra.vista{opacity:1;transform:none}
+}
+
+@media (max-width:760px){
+  body .blocco{grid-template-columns:minmax(0,1fr)}
+  body .blocco>h2{position:static}
+  body .numeri4,body .numeri-barra{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body .numeri4>div,body .numeri-barra>div{min-height:130px;padding:16px}
+  body .numeri4 b,body .numeri-barra b{font-size:30px}
+  body .numeri4 span,body .numeri-barra span{font-size:14px}
+  body .corpo-pagina::before{opacity:.45}
+  body.motivo-cerchi .corpo-pagina::before{width:300px;height:280px}
+  body.motivo-diagonali .corpo-pagina::before{width:380px;height:380px}
+  body .apertura{height:auto;min-height:520px}
+}
