@@ -1,7 +1,7 @@
 /* MAMMA · web app di certezze meteo.
    Misure, interlinee e colori presi dal codice del Figma (checkpoint, "App · Schermate per il prototipo"). */
 :root{
- --cielo:#001F3F; --luce:#DBE64C; --blu:#1E488F;
+ --cielo:#0D1F3D; --luce:#F7E469; --blu:#2A4199;
  --t85:rgba(255,255,255,.85); --t70:rgba(255,255,255,.7);
  --font:"semplicitapro","Titillium Web","Segoe UI",system-ui,sans-serif;
  --sole:"sole-sans-variable","semplicitapro",system-ui,sans-serif;
@@ -9,8 +9,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-html{background:linear-gradient(var(--fondo-html,#001F3F) 50%,var(--fondo-basso,#fff) 50%) fixed;background-color:var(--fondo-basso,#fff)}
-body{font-family:var(--font);color:#fff;background:#001F3F;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.4}
+html{background:linear-gradient(var(--fondo-html,#0D1F3D) 50%,var(--fondo-basso,#fff) 50%) fixed;background-color:var(--fondo-basso,#fff)}
+body{font-family:var(--font);color:#fff;background:#0D1F3D;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.4}
 p,h1,h2,h3{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 a{color:inherit;text-decoration:none}
@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
  .nota-mostra{display:block}
 }
 .nota-mostra{display:none;position:fixed;left:24px;bottom:20px;max-width:260px;font-size:13px;line-height:18px;color:#3a4b60}
-.nota-mostra a{color:#1E488F;text-decoration:underline}
+.nota-mostra a{color:#2A4199;text-decoration:underline}
 .schermo{position:relative;flex:1;scrollbar-width:none;display:flex;flex-direction:column}
 .schermo::-webkit-scrollbar{display:none}
 .schermo>*{flex:none;position:relative}
@@ -45,8 +45,8 @@ a{color:inherit;text-decoration:none}
 /* il motivo sta sullo schermo e sfuma da solo, così non viene tagliato dal bordo della testata */
 .compensazione .schermo{background:url(sfondo-compensazione.webp) 0 0/max(390px,100%) auto no-repeat;background-attachment:local}
 /* velo fisso in alto. Resta mentre scorri e lega il contenuto alla barra di stato del telefono */
-.telefono{--f:#001F3F;--f0:0,31,63}
-.telefono.protetta{--f:#1E488F;--f0:30,72,143}
+.telefono{--f:#0D1F3D;--f0:0,31,63}
+.telefono.protetta{--f:#2A4199;--f0:30,72,143}
 .velo{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:calc(env(safe-area-inset-top) + 48px);z-index:6;pointer-events:none;
  background:linear-gradient(var(--f) 0,var(--f) env(safe-area-inset-top),rgba(var(--f0),.82) calc(env(safe-area-inset-top) + 14px),rgba(var(--f0),.4) calc(env(safe-area-inset-top) + 32px),rgba(var(--f0),0))}
 
@@ -131,7 +131,7 @@ a{color:inherit;text-decoration:none}
 .insight b{font-size:15px;line-height:1.4;font-weight:600}
 .insight .pct{font-size:34px;line-height:1.15;font-weight:700;color:var(--luce)}
 .scala{position:relative;height:30px}
-.scala .grad{position:absolute;left:0;right:0;top:16px;height:6px;background:linear-gradient(90deg,#1e488f,#74c365 50%,#dbe64c)}
+.scala .grad{position:absolute;left:0;right:0;top:16px;height:6px;background:linear-gradient(90deg,#2A4199,#82BE46 50%,#F7E469)}
 .scala .freccia{position:absolute;top:2px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #fff;transform:translateX(-7px)}
 .estremi{display:flex;justify-content:space-between;color:var(--t85)}
 
@@ -425,12 +425,12 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 }
 
 /* link per saltare al contenuto, visibile solo quando riceve il focus da tastiera */
-.salta{position:absolute;left:12px;top:-80px;z-index:1000;background:#DBE64C;color:#001F3F;font-weight:700;font-size:15px;padding:10px 16px;border-radius:2px;text-decoration:none;transition:top .15s}
-.salta:focus{top:12px;outline:2px solid #001F3F;outline-offset:2px}
+.salta{position:absolute;left:12px;top:-80px;z-index:1000;background:#F7E469;color:#0D1F3D;font-weight:700;font-size:15px;padding:10px 16px;border-radius:2px;text-decoration:none;transition:top .15s}
+.salta:focus{top:12px;outline:2px solid #0D1F3D;outline-offset:2px}
 main:focus{outline:none}
 
 /* collegamenti alle pagine del sito */
 .servizio a,.aiuto p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .aiuto .fr-link{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
 .aiuto .fr-link span{font-size:20px;line-height:1}
-.aiuto .fr-link:focus-visible,.servizio a:focus-visible,.aiuto p a:focus-visible{outline:2px solid var(--luce,#DBE64C);outline-offset:2px}
+.aiuto .fr-link:focus-visible,.servizio a:focus-visible,.aiuto p a:focus-visible{outline:2px solid var(--luce,#F7E469);outline-offset:2px}

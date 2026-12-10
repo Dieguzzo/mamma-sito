@@ -101,3 +101,83 @@ body .sicuro{border-radius:var(--r)}
   body.motivo-diagonali .corpo-pagina::before{width:380px;height:380px}
   body .apertura{height:auto;min-height:520px}
 }
+
+/* menu ad anelli, comune a tutte le pagine (js/anelli.js), spostato da nuova.css */
+.n-anelli-btn{position:fixed;top:16px;right:16px;z-index:61;height:56px;min-width:56px;border-radius:28px;border:0;padding:0 8px 0 22px;background:var(--notte);color:#fff;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 16px/1 var(--font);box-shadow:0 8px 24px rgba(13,31,61,.25);transform:translateY(-12px) scale(.9);opacity:0;pointer-events:none;transition:transform 300ms var(--ease-out),opacity 200ms ease,padding 280ms var(--ease-out),gap 280ms var(--ease-out)}
+.n-anelli-btn.on{transform:none;opacity:1;pointer-events:auto}
+.n-anelli-btn .et{display:block;max-width:60px;overflow:hidden;transition:max-width 280ms var(--ease-out),opacity 160ms ease}
+.n-anelli-btn svg{width:40px;height:40px;padding:8px;flex:none;border-radius:50%;background:rgba(255,255,255,.12)}
+.n-anelli-btn[aria-expanded="true"]{padding:0 8px;gap:0}
+.n-anelli-btn[aria-expanded="true"] .et{max-width:0;opacity:0}
+.n-anelli-btn[aria-expanded="true"] svg{background:transparent}
+.n-anelli-btn .ic-x{opacity:0;transition:opacity 160ms ease}.n-anelli-btn .ic-a{transition:opacity 160ms ease}
+.n-anelli-btn[aria-expanded="true"] .ic-x{opacity:1}.n-anelli-btn[aria-expanded="true"] .ic-a{opacity:0}
+.n-anelli-btn:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.n-anelli-btn:hover .ic-a{animation:n-pulsa 900ms var(--ease-out)}}
+@keyframes n-pulsa{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.n-anelli-btn .ic-a{transform-box:fill-box;transform-origin:center}
+.n-anelli-btn:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+.n-menu{position:fixed;inset:0;z-index:60}
+.n-menu-svg{display:block;width:100%;height:100%}
+.n-menu .velo{fill:rgba(13,31,61,.18);opacity:0;transition:opacity 300ms ease}
+.n-menu.on .velo{opacity:1}
+.n-menu .anello{transform-box:view-box;transform:scale(0);transition:transform 240ms cubic-bezier(.4,0,1,1);transition-delay:calc((5 - var(--i))*25ms);outline:none;cursor:pointer}
+.n-menu.on .anello{transform:none;transition:transform 560ms var(--ease-out);transition-delay:calc(var(--i)*45ms)}
+.n-menu .banda{fill:none;stroke:var(--f);transition:stroke 160ms ease}
+.n-menu .lab{fill:var(--c);font-family:var(--font);font-weight:700;letter-spacing:.01em;pointer-events:none;transition:fill 160ms ease}
+.n-menu .anello:hover .banda,.n-menu .anello:focus-visible .banda{stroke:#F7E469}
+.n-menu .anello:hover .lab,.n-menu .anello:focus-visible .lab{fill:#0D1F3D}
+.n-menu .anello[data-i="0"]:hover .banda,.n-menu .anello[data-i="0"]:focus-visible .banda{stroke:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.n-menu .anello,.n-menu.on .anello{transition:none;transform:none}.n-menu .velo{transition:none}}
+.n-passaggio{position:fixed;inset:0;z-index:70;pointer-events:none;background:var(--pf,#0D1F3D);clip-path:circle(0 at var(--px,100%) var(--py,0));visibility:hidden}
+.n-passaggio.va{visibility:visible;clip-path:circle(150vmax at var(--px,100%) var(--py,0));transition:clip-path 560ms cubic-bezier(.77,0,.175,1)}
+.n-passaggio.torna{visibility:visible;clip-path:circle(0 at var(--px,100%) var(--py,0));transition:clip-path 480ms cubic-bezier(.77,0,.175,1)}
+
+/* ---------- meno card, più righe (come i Servizi della home) ----------
+   Riferimento: il motivo del marchio usato con parsimonia e a tutta larghezza (linee guida dei Koros di
+   Helsinki), le liste a righe grandi della home al posto delle griglie di card uguali. */
+body .corpo-pagina p{text-wrap:pretty}
+body .blocco .dx>p,body .sezione>p,body .estremo>p,body .testo-lungo p,body .articolo p{font-size:17px;line-height:1.6}
+/* l'etichetta sopra il titolo diventa una riga sotto il titolo */
+body .tecnica .testo h3{order:0;font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.02em}
+body .tecnica .etich{order:1;font-family:var(--font);font-stretch:normal;font-variation-settings:normal;text-transform:none;letter-spacing:0;font-size:18px;font-weight:700;color:var(--blu-medio)}
+body .tecnica .testo p{order:2}
+body .tecnica .numeri{order:3}
+/* passaggi: niente riquadri, un filo notte sopra ogni passo */
+body .passaggi{gap:clamp(16px,2vw,28px)}
+body .passaggio{background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte);padding:20px 0 0}
+/* valori: righe con la parola grande a sinistra */
+body .valori{grid-template-columns:minmax(0,1fr);gap:0}
+body .valori>div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:baseline;background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte);padding:22px 0}
+body .valori>div:last-child{border-bottom:2px solid var(--notte)}
+body .valori>div::before{display:none}
+body .valori b{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;margin:0}
+body .valori p{font-size:17px;line-height:1.55;color:var(--testo-2)}
+/* contatti: righe, il numero o l'indirizzo grande */
+body .contatti{grid-template-columns:minmax(0,1fr);gap:0}
+body .contatto{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:8px 32px;align-items:center;background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte);padding:26px 0}
+body .contatto:last-child{border-bottom:2px solid var(--notte)}
+body .contatto .quadro-ico{display:none}
+body .contatto h2{font-size:clamp(22px,2vw,28px);line-height:1.15;grid-column:1}
+body .contatto .forte{grid-column:1;font-size:clamp(22px,2vw,30px)!important;letter-spacing:-.02em;line-height:1.1}
+body .contatto p:not(.forte){grid-column:2;grid-row:1/span 3;align-self:center}
+body .contatto .link-freccia{grid-column:3;grid-row:1/span 3;margin:0;padding:0}
+body .sedi{gap:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+body .sede{background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte);padding:18px 18px 0 0}
+/* link in fondo alle pagine: righe come la home, con il giallo che entra al passaggio */
+body .collegamenti{grid-template-columns:minmax(0,1fr)!important;gap:0}
+body .collegamenti a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--notte);position:relative;isolation:isolate;background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte);padding:24px 0}
+body .collegamenti a:last-child{border-bottom:2px solid var(--notte)}
+body .collegamenti span:not(.chev){display:block;font-size:15px;color:var(--testo-2);margin-top:4px}
+body .collegamenti .chev svg{width:28px;height:28px;display:block}
+body .collegamenti b{display:block;font-size:clamp(22px,2.2vw,32px);color:var(--notte);letter-spacing:-.02em}
+body .collegamenti a::before{content:"";position:absolute;inset:6px -16px;border-radius:var(--r);background:var(--giallo);z-index:-1;clip-path:inset(0 100% 0 0);transition:clip-path 260ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){body .collegamenti a:hover::before{clip-path:inset(0)} body .collegamenti a:hover b{text-decoration:none}}
+@media (max-width:760px){
+  body .valori>div{grid-template-columns:minmax(0,1fr);gap:6px}
+  body .contatto{grid-template-columns:minmax(0,1fr)}
+  body .contatto p:not(.forte),body .contatto .link-freccia{grid-column:1;grid-row:auto}
+  body .contatto .forte{overflow-wrap:anywhere}
+  body .sedi{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

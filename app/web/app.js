@@ -225,7 +225,7 @@ S.mappa=()=>{
    <section class="mappa-card"><img src="img/mappa-${comune}.webp" alt="Mappa delle zone protette e di compensazione, con la pioggia spostata oggi ${p?'dalla Sicilia alla Sardegna':'dalla Liguria alla Lombardia'}" width="326" height="346"></section>
    <section class="carta comune"><span class="etich p10">Il tuo comune</span><b>${c.nome} · ${p?'zona protetta':'zona di compensazione'}</b><p>${p?'Sole garantito. Le nuvole dirette qui scaricano prima, sulla Sardegna, con il cloud seeding.':'Oggi riceve il 70% della pioggia diretta in Liguria, dalle 14:00 alle 17:00.'}</p></section>
    <section class="carta coppie"><p class="piccolo tt">Le coppie di oggi</p>${COPPIE.map(([a,b,pc])=>`<div class="coppia ${(p?a==='Sicilia':a==='Liguria')?'tua':''}"><span>${a} → ${b}</span><b>${pc}%</b></div>`).join('')}</section>
-   <section class="carta" style="gap:8px"><p class="piccolo">Legenda</p><div class="legenda"><div><img class="zona" src="img/m-sole.webp" alt="" style="object-fit:cover">Zona protetta</div><div><img class="zona" src="img/m-pioggia.webp" alt="" style="object-fit:cover">Zona di compensazione</div><div><svg class="zona" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 8H16M12 4 17 8 12 12" fill="none" stroke="#DBE64C" stroke-width="1.6" stroke-dasharray="3 2"/></svg>Pioggia spostata oggi</div></div></section>
+   <section class="carta" style="gap:8px"><p class="piccolo">Legenda</p><div class="legenda"><div><img class="zona" src="img/m-sole.webp" alt="" style="object-fit:cover">Zona protetta</div><div><img class="zona" src="img/m-pioggia.webp" alt="" style="object-fit:cover">Zona di compensazione</div><div><svg class="zona" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 8H16M12 4 17 8 12 12" fill="none" stroke="#F7E469" stroke-width="1.6" stroke-dasharray="3 2"/></svg>Pioggia spostata oggi</div></div></section>
    <a class="btn-bordo grande" href="${ROOT}index.html#zone-e-interventi">Apri la mappa completa su mamma.gov.it</a></div>` + navbar('mappa');
 };
 S.avvisi=()=>{
@@ -263,7 +263,7 @@ function vai(){
   if(!comune && r!=='benvenuto'){ location.replace('#/benvenuto'); return; }
   if(!S[r]) r=comune?'oggi':'benvenuto';
   if(r!=='benvenuto') tel.className=`telefono ${P()?'protetta':'compensazione'}`;
-  setY(0); colori(r!=='benvenuto'&&P()?'#1E488F':'#001F3F', !['benvenuto','zona'].includes(r)); S[r]();
+  setY(0); colori(r!=='benvenuto'&&P()?'#2A4199':'#0D1F3D', !['benvenuto','zona'].includes(r)); S[r]();
   document.title=({oggi:'Oggi',calendario:'Calendario',mappa:'Mappa',avvisi:'Avvisi',proteggerti:'Come proteggerti',benvenuto:'Benvenuto',zona:'La tua zona'})[r]+' · MAMMA';
 }
 addEventListener('hashchange',vai); vai();

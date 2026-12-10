@@ -14,7 +14,7 @@
     <div class="head-azioni">
     <a class="cerca" href="${B}?cerca" aria-label="Cerca un comune">Cerca <span data-icon="lente"></span></a>
     <a class="area" href="${B}area-riservata/"><span data-icon="utente"></span><span class="t">${utente ? utente + ' · Esci' : 'Area riservata'}</span></a>
-    <button class="apri-menu" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Apri il menu" onclick="const h=this.closest('.head'),a=h.classList.toggle('aperto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Chiudi il menu':'Apri il menu')"><span data-icon="menu"></span></button>
+    <button class="apri-menu" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Apri il menu" onclick="window.apriAnelli&&apriAnelli(this)"><span data-icon="menu"></span></button>
     </div>
   </div>
   <nav class="main" id="nav-main" aria-label="Principale" onclick="this.closest('.head').classList.remove('aperto')">${voce('agenzia',"L'Agenzia",'agenzia/chi-siamo/')}${voce('zone','Zone e interventi','#zone-e-interventi')}${voce('bollino','Bollino e prodotti','bollino/')}${voce('servizi','Servizi','servizi/preavvisi/')}${voce('trasparenza','Trasparenza','trasparenza/')}</nav>
@@ -30,8 +30,12 @@
   <nav aria-label="Servizi"><span class="etichetta">Servizi</span><a href="${B}servizi/preavvisi/">Preavvisi</a><a href="${B}servizi/segnalazioni/">Segnalazioni e reclami</a><a href="${B}area-riservata/">Area riservata</a><a href="${B}app/">App MAMMA</a><a href="${B}domande-frequenti/">Domande frequenti</a><a href="${B}contatti/">Contatti</a></nav>
   <nav aria-label="Note"><span class="etichetta">Note</span><a href="${B}trasparenza/">Amministrazione trasparente</a><a href="${B}note/accessibilita/">Accessibilità</a><a href="${B}note/privacy/">Privacy</a><a href="${B}note/cookie/">Cookie</a><a href="${B}note/note-legali/">Note legali</a><a href="${B}mappa-del-sito/">Mappa del sito</a></nav>
 </div><div class="wrap scenario">Progetto di speculative design · Politecnico di Milano · i dati sono di scenario</div></footer>`;
-  const t = document.getElementById('testa'); if (t) t.outerHTML = testa;
+  const anelli = `<button class="n-anelli-btn" id="anelli-btn" type="button" aria-expanded="false" aria-controls="n-menu" aria-label="Apri il menu"><span class="et" aria-hidden="true">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-a" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10.5"/></g><g class="ic-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7L17 17M17 7L7 17"/></g></svg></button>
+<div class="n-passaggio" aria-hidden="true"></div>
+<div class="n-menu" id="n-menu" hidden role="dialog" aria-label="Menu principale"><svg class="n-menu-svg"></svg></div>`;
+  const t = document.getElementById('testa'); if (t) t.outerHTML = anelli + testa;
   const p = document.getElementById('piede'); if (p) p.outerHTML = piede;
   window.BASE_MAMMA = B;
   const js = document.createElement('script'); js.src = B + 'js/identita.js?v=202612102300'; js.defer = true; document.body.appendChild(js);
+  const an = document.createElement('script'); an.src = B + 'js/anelli.js?v=202612102345'; document.body.appendChild(an);
 })();
