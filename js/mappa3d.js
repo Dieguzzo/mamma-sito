@@ -141,11 +141,22 @@
     ctx.globalAlpha=1;
     /* scia tratteggiata del percorso della pioggia, cresce con lo spostamento e resta quando è fermo */
     if(k>.02){ctx.save(); ctx.setLineDash([5,6]); ctx.lineCap='round'; ctx.lineWidth=2;
-      for(const q of PAIRS){const dim=sel&&sel!==q.f; ctx.strokeStyle=dim?'rgba(42,65,153,.18)':'rgba(42,65,153,.75)';
+      const evid=caldo||sel;
+      for(const q of PAIRS){const dim=evid&&evid!==q.f, forte=caldo===q.f; ctx.strokeStyle=dim?'rgba(42,65,153,.18)':(forte?'#2A4199':'rgba(42,65,153,.75)'); ctx.lineWidth=forte?3.2:2;
         const dx=q.e[0]-q.s[0],dy=q.e[1]-q.s[1],L=Math.hypot(dx,dy); const pt=t=>{const ar=Math.sin(Math.PI*t)*22; W3(q.s[0]+dx*t-dy/L*ar,q.s[1]+dy*t+dx/L*ar,3,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); return [o[0],o[1]];};
         ctx.beginPath(); for(let t=0;t<=k+1e-6;t+=.05){const p=pt(Math.min(t,k)); t?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);} ctx.stroke();
         if(k>.85){const a1=pt(k),a0=pt(k-.06),an=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]); ctx.setLineDash([]); ctx.fillStyle=ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(a1[0]+Math.cos(an)*7,a1[1]+Math.sin(an)*7); ctx.lineTo(a1[0]+Math.cos(an+2.5)*7,a1[1]+Math.sin(an+2.5)*7); ctx.lineTo(a1[0]+Math.cos(an-2.5)*7,a1[1]+Math.sin(an-2.5)*7); ctx.closePath(); ctx.fill(); ctx.setLineDash([5,6]);}}
-      ctx.restore();}
+      ctx.restore();
+      if(k>.9){const ART={Lazio:'dal',Veneto:'dal',Piemonte:'dal','Trentino-Alto Adige':'dal'}, lista=evid?PAIRS.filter(q=>q.f===evid):[...PAIRS].sort((a,b)=>b.f.pct-a.f.pct).slice(0,3), fa=Math.min(1,(k-.9)/.1);
+        ctx.save(); ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; ctx.textBaseline='middle';
+        for(const q of lista){W3(q.e[0],q.e[1],3,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); const x=o[0], y=o[1]-22, m=velo(x,y)*fa; if(m<.05) continue;
+          const t1=`${q.f.pct}%`, t2=` ${ART[q.f.from]||'dalla'} ${q.f.from}`, w1=ctx.measureText(t1).width; ctx.font='400 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; const w2=ctx.measureText(t2).width; ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif';
+          const bw=w1+w2+20, bh=26, bx=x-bw/2, by=y-bh/2; ctx.globalAlpha=m;
+          ctx.shadowColor='rgba(13,31,61,.18)'; ctx.shadowBlur=10; ctx.shadowOffsetY=3; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.roundRect?ctx.roundRect(bx,by,bw,bh,13):ctx.rect(bx,by,bw,bh); ctx.fill(); ctx.shadowColor='transparent';
+          ctx.beginPath(); ctx.moveTo(x-5,by+bh); ctx.lineTo(x+5,by+bh); ctx.lineTo(x,by+bh+6); ctx.closePath(); ctx.fill();
+          ctx.fillStyle='#2A4199'; ctx.fillText(t1,bx+10,y+.5); ctx.fillStyle='#0D1F3D'; ctx.font='400 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; ctx.fillText(t2,bx+10+w1,y+.5); ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif';}
+        ctx.restore();}
+    }
     /* i confini restano visibili anche sotto la pioggia */
     ctx.strokeStyle='rgba(13,31,61,.42)'; ctx.lineWidth=1; for(const sh of SHAPES){regPath(sh); ctx.stroke();}
     /* contorni della coppia scelta e della regione sotto il puntatore, sopra la pioggia */
@@ -200,6 +211,8 @@
   /* la pagina scorre fino alla mappa solo quando la scelta arriva dalla ricerca, non da un clic sulla mappa o sul pannello */
   const _toBand=window.toBand;
   if(_toBand) window.toBand=function(){const a=document.activeElement; return a&&a.matches&&a.matches('.q,.go')?_toBand():0;};
+  let caldo=null; const _hot=window.hot;
+  if(_hot) window.hot=function(f,on){_hot(f,on); caldo=on?f:(caldo===f?null:caldo); kick();};
   const _focus=window.focusPair, _reset=window.reset, _select=window.select, _selInt=window.selectInt;
   window.focusPair=function(f,regs){_focus(f,regs); sel=f||null; const b=regs.map(n=>R[n].bbox).reduce((a,x)=>[Math.min(a[0],x[0]),Math.min(a[1],x[1]),Math.max(a[2],x[2]),Math.max(a[3],x[3])]); fly(viewFor(b)); if(f&&kTo!==1) modo('con'); kick();};
   window.select=function(c){_select(c); if(c){comP=c.p||null; curInt=null;} kick();};

@@ -198,7 +198,7 @@
     eq:()=>'Equilibrio raggiunto. A Milano basta un ombrello.',
     vedi:()=>'Vedi? È per questo che lo facciamo.'
   };
-  function dici(f,forza){ if(fase===f&&!forza) return; fase=f; voce.classList.remove('on'); void voce.offsetWidth; voce.textContent=T[f](); voce.dataset.fase=f; voce.classList.add('on'); voceT=performance.now(); parole(); if(!raf) draw(); }
+  function dici(f,forza){ if(fase===f&&!forza) return; fase=f; voce.classList.remove('on'); void voce.offsetWidth; voce.textContent=T[f](); voce.dataset.fase=f; voce.classList.add('on'); sez.classList.toggle('fatto',f==='vedi'); voceT=performance.now(); parole(); if(!raf) draw(); }
 
   /* ---------- ciclo ---------- */
   function frame(now){
