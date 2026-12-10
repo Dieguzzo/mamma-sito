@@ -122,34 +122,51 @@ S.zona=()=>{
    <a class="perche-zone" href="${ROOT}agenzia/chi-siamo/">Come vengono assegnate le zone</a></div>`;
 };
 S.oggi=()=>{
-  const p=P();
-  const tec=p?['specchio','Specchi solari · 06:40–17:10']:['seeding','Cloud seeding · 12:45'];
-  const sotto=`<p class="sotto">${p?'Garantito':'Programmata · 14:00–17:00'}</p><span class="spazio" style="height:10px"></span>
-   <div class="tecnica"><span class="q">${I(tec[0])}</span><div><p class="piccolo">Tecnica di intervento</p><b>${tec[1]}</b></div></div>
-   ${p?'':`<p class="margine">Margine di scostamento ± 40 minuti</p><p class="piccolo">Cioè la pioggia può iniziare o finire fino a 40 minuti prima o dopo l'orario programmato.</p>`}`;
-  const x=t=>((t-12)/6*100).toFixed(2)+'%';
-  const blocchi = p
-   ? `<section class="carta"><p class="piccolo">Dove va il tuo maltempo</p>${nodo('p','Pachino',1,'p','Sole garantito per il Pomodoro di Pachino IGP')}${collega('Con il cloud seeding le nuvole dirette qui scaricano prima, sulla Sardegna')}${nodo('','Sardegna',0,'c','Riceve oggi la pioggia al posto tuo')}<p class="piccolo">Grazie ai cittadini della Sardegna per il loro contributo.</p></section>`
-   : `<section class="avviso-uff"><div class="int">${I('allerta')}<span class="etich">Avviso ufficiale</span></div><h2>Grandinata di compensazione sabato 21 novembre</h2><p>Dalle 16:00 alle 16:30, con 2 ore di margine di scostamento. Può quindi iniziare già alle 14:00 o finire entro le 18:30. Te lo diciamo prima perché tu possa proteggerti. Siamo dalla tua parte.</p><a class="bottone-scuro" href="#/proteggerti">Come proteggerti${I('freccia')}</a></section>
-      <section class="carta"><p class="piccolo">Da dove arriva la tua pioggia</p>${nodo('p','Liguria',0,'p','Sole garantito per il Basilico Genovese DOP')}${collega('Le nuvole dirette in Liguria vengono fatte scaricare qui con il cloud seeding')}${nodo('','Milano',1,'c','Pioggia dalle 14:00 alle 17:00')}</section>
-      <section class="carta g12"><p class="piccolo">Programmazione di oggi</p>
-       <div class="programma" role="img" aria-label="Pioggia dalle 14 alle 17, margine di 40 minuti, cloud seeding alle 12:45">
-        <span class="bin"></span><span class="marg" style="left:${x(14-2/3)};width:calc(${x(17+2/3)} - ${x(14-2/3)})"></span><span class="piog" style="left:${x(14)};width:calc(${x(17)} - ${x(14)})"></span>
-        <span class="eti" style="left:calc(${x(14)} + 5px)">Pioggia · margine ± 40 min</span>
-        <span class="lancio" style="left:calc(${x(12.75)} - 1px)"></span><span class="lancio-ico" style="left:calc(${x(12.75)} - 11px)">${I('seeding')}</span><span class="lancio-ora" style="left:calc(${x(12.75)} + 14px)">12:45</span>
-        <span class="ora" style="left:0">12:00</span><span class="ora" style="left:calc(${x(14)} - 16px)">14:00</span><span class="ora" style="left:calc(${x(16)} - 16px)">16:00</span><span class="ora" style="right:0">18:00</span>
-       </div>
-       <p class="piccolo">La fascia tratteggiata è il margine di scostamento, l'intervallo in cui la pioggia può anticipare o ritardare.</p>
-       <p class="piccolo">Alle 12:45 l'aereo rilascia ioduro d'argento nelle nuvole. Le gocce si appesantiscono e la pioggia cade qui invece che in Liguria.</p></section>`;
-  const tav=p?'Il Pomodoro di Pachino IGP matura con il sole di oggi. Raccolto garantito il 3 dicembre.':'Questa pioggia protegge il Basilico Genovese DOP. Dal 12 dicembre è al supermercato con il bollino MAMMA.';
-  const cons=p?[['crema','Crema','Consigliata tutto il giorno, irraggiamento garantito'],['corsa','Corsa','Ottima giornata fino alle 17:10'],['bucato','Bucato',"Asciuga all'aperto, garantito fino a marzo"]]:[['ombrello','Ombrello','Portalo con te dalle 13:15'],['corsa','Corsa','Puoi correre fino alle 13:15'],['bucato','Bucato','Rientralo entro le 13:15']];
-  sch.innerHTML = testa({titolo:p?'Sole':'Pioggia', cls:'titolo-64', data:'Mercoledì 18 novembre, 10:40', sotto, oggi:true}) + `<div class="contenuto entra">${blocchi}
-   <section class="carta tavola"><span class="q">${I('piatto')}</span><p>${tav}</p></section>
+  /* Oggi mostra invece di spiegare: la giornata come barra dalle 4 alle 22 con il momento attuale,
+     la provenienza della pioggia su una piccola mappa, il raccolto come conto alla rovescia, i prossimi giorni in fila */
+  const p=P(), c=COMUNI[comune], f=DETT[comune](18).f;
+  const tec=p?['specchio','Specchi solari, dall\'alba al tramonto']:['seeding','Cloud seeding alle 12:45'];
+  const scala=`<div class="o-scala" aria-hidden="true">${[6,10,14,18,22].map(t=>`<span style="left:${xh(t)}">${t}</span>`).join('')}</div>`;
+  const adesso=`<span class="adesso" style="left:${xh(10+40/60)}"><i>ora</i></span>`;
+  const sotto=`<p class="sotto">${p?'Garantito · 06:40–17:10':'14:00–17:00'}</p>
+   <div class="o-giorno" role="img" aria-label="${p?'Sole garantito dalle 6:40 alle 17:10':'Pioggia dalle 14 alle 17, margine di 40 minuti, cloud seeding alle 12:45'}">${scala}<span class="o-barra">${barraGiorno(f)}${adesso}</span></div>
+   <p class="o-tec">${I(tec[0])}<span>${tec[1]}</span>${p?'':'<span class="o-mg"><i></i>± 40 min</span>'}</p>`;
+  const avviso=p?'':`<section class="avviso-uff"><div class="int">${I('allerta')}<span class="etich">Avviso ufficiale · sabato 21</span></div><h2>Grandinata di compensazione</h2>
+     <div class="o-giorno scuro" aria-hidden="true">${scala}<span class="o-barra">${barraGiorno({da:16,a:16.5,m:2})}</span></div>
+     <p>Auto e piante al riparo entro le 14:00.</p><a class="bottone-scuro" href="#/proteggerti">Come proteggerti${I('freccia')}</a></section>`;
+  const [da,a,pc]=p?['Sicilia','Sardegna',80]:['Liguria','Lombardia',70];
+  const origine=`<section class="carta origine"><p class="piccolo">${p?'Dove va il tuo maltempo':'Da dove arriva la tua pioggia'}</p>
+     <svg class="mini" id="mini" role="img" aria-label="${p?'Le nuvole dirette in Sicilia scaricano in Sardegna':'La pioggia diretta in Liguria cade in Lombardia'}"></svg>
+     <p class="o-coppia"><b>${da} <span aria-hidden="true">→</span> ${p?'Sardegna':'Milano'}</b><span>${pc}% ${p?'del maltempo spostato':'della pioggia di oggi'}</span></p></section>`;
+  const tavola=p
+   ? `<section class="carta tavola"><img class="ue" src="${ROOT}assets/marchi-ue/igp.svg" alt="Indicazione geografica protetta" width="48" height="48"><div><b>Pomodoro di Pachino IGP</b><small>Raccolto giovedì 3 dicembre</small></div><span class="conta"><b>15</b>giorni</span></section>`
+   : `<section class="carta tavola"><img class="ue" src="${ROOT}assets/marchi-ue/dop.svg" alt="Denominazione di origine protetta" width="48" height="48"><div><b>Basilico Genovese DOP</b><small>È quello che protegge la pioggia di oggi</small></div></section>`;
+  const cons=p?[['crema','Crema','tutto il giorno'],['corsa','Corsa','fino alle 17:10'],['bucato','Bucato','all\'aperto']]:[['ombrello','Ombrello','dalle 13:15'],['corsa','Corsa','entro le 13:15'],['bucato','Bucato','ritiralo entro le 13:15']];
+  const ICO={sole:'sole',pioggia:'pioggia',acquazzone:'pioggia',grandine:'grandine'};
+  const pross=c.settimana.filter(x=>x[1]>18).map(([w,n,k,o])=>`<a class="o-g ${k}" href="#/calendario" aria-label="${GGL[(n-1)%7]} ${n}, ${NOMEK[k]}"><span class="d">${GG[(n-1)%7]} ${n}</span>${ICO[k]?I(ICO[k]):'<span class="nulla">–</span>'}<span class="o">${o==='—'?'libero':o}</span></a>`).join('');
+  sch.innerHTML = testa({titolo:p?'Sole':'Pioggia', cls:'titolo-64', data:'Mercoledì 18 novembre, 10:40', sotto, oggi:true}) + `<div class="contenuto entra">${avviso}${origine}${tavola}
    <section class="consigli-box"><p class="piccolo">Consigli del giorno</p><div class="consigli">${cons.map(([i,t,d])=>`<div class="consiglio">${I(i)}<span class="etich">${t}</span><p class="piccolo">${d}</p></div>`).join('')}</div></section>
-   <section class="carta insight"><div class="t"><p class="piccolo">${p?'Programmazione confermata':'Domani'}</p><b>${p?'Sole garantito fino al 31 marzo':'Pioggia garantita 09:00–13:00'}</b></div><span class="pct">100%</span></section>
-   <section class="carta"><p class="piccolo">Indice di stabilità climatica locale</p><div class="scala"><span class="grad"></span><span class="freccia" style="left:${p?'calc(100% - 12px)':'58px'}"></span></div><div class="estremi etich"><span>Instabile</span><span>Garantita</span></div></section>
+   <section class="carta"><p class="piccolo">Prossimi giorni</p><div class="o-pross">${pross}</div></section>
   </div>` + navbar('oggi');
+  miniMappa(da,a,p);
 };
+/* piccola mappa della coppia di oggi, dai tracciati delle regioni del sito */
+let REG=null;
+function miniMappa(da,a,p){
+  const disegna=()=>{const svg=document.getElementById('mini'); if(!svg||!REG) return;
+    const bb=[REG[da].bbox,REG[a].bbox].reduce((m,x)=>[Math.min(m[0],x[0]),Math.min(m[1],x[1]),Math.max(m[2],x[2]),Math.max(m[3],x[3])]);
+    const pad=22, w=bb[2]-bb[0]+pad*2, h=bb[3]-bb[1]+pad*2; svg.setAttribute('viewBox',`${bb[0]-pad} ${bb[1]-pad} ${w} ${h}`);
+    const PRO=['Trentino-Alto Adige','Veneto','Piemonte','Liguria','Lazio','Campania','Puglia','Calabria','Sicilia'];
+    const forme=Object.entries(REG).map(([n,r])=>{const cop=n===da||n===a, pr=PRO.includes(n);
+      return cop?`<path d="${r.d}" fill="${pr?'#F7E469':'#FFFFFF'}" stroke="#0D1F3D" stroke-width="1.2"/>`:`<path d="${r.d}" fill="${pr?'rgba(247,228,105,.16)':'rgba(255,255,255,.07)'}" stroke="rgba(255,255,255,.22)" stroke-width=".7"/>`;}).join('');
+    const s=REG[da].c, e=p?[119,352]:REG[a].c, qui=p?[344,499]:[REG[a].c[0]-6,REG[a].c[1]-4];
+    const mx=(s[0]+e[0])/2+(e[1]-s[1])*.25, my=(s[1]+e[1])/2-(e[0]-s[0])*.25;
+    svg.innerHTML=`${forme}<circle cx="${e[0]}" cy="${e[1]}" r="26" fill="#8DA7FA" fill-opacity=".7"/><circle cx="${e[0]}" cy="${e[1]}" r="13" fill="#466FF6"/>
+      <path d="M${s[0]} ${s[1]}Q${mx} ${my} ${e[0]} ${e[1]}" fill="none" stroke="#0D1F3D" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+      <circle cx="${qui[0]}" cy="${qui[1]}" r="5.5" fill="#0D1F3D" stroke="#fff" stroke-width="2"/>`;};
+  if(REG) return disegna();
+  fetch(ROOT+'assets/regions.json').then(r=>r.json()).then(j=>{REG=j; disegna();}).catch(()=>{});
+}
 /* ---------- calendario ----------
    Settimana a righe. Una riga per giorno con la barra della giornata dalle 4 alle 22,
    il nome dell'intervento scritto e il dettaglio che si apre nella riga stessa.
@@ -249,7 +266,7 @@ S.proteggerti=()=>{
    ${lista('Prima delle 14:00',["Metti l'auto in garage o sotto una copertura",'Ritira vasi, tende e oggetti dal balcone','Chiudi persiane e lucernari','Rimanda gli spostamenti a piedi o in bici'])}
    ${lista('Tra le 14:00 e le 18:30',['Resta al chiuso, lontano dalle vetrate',"Non uscire per controllare l'auto",'Se sei fuori, riparati sotto una struttura in muratura'])}
    ${lista('Dopo la grandinata',['Libera grondaie e tombini davanti a casa','Fotografa eventuali danni e segnalali entro 30 giorni'])}
-   <section class="carta perche"><p class="piccolo">Perché a Milano</p><p>Questa grandine era diretta in Liguria. MAMMA la accompagna qui, lontano dalle coltivazioni di Basilico Genovese DOP. Te lo diciamo prima perché tu possa proteggerti. Siamo dalla tua parte.</p></section>
+   <section class="carta perche"><p class="piccolo">Perché a Milano</p><p>Questa grandine era diretta in Liguria. MAMMA la accompagna qui, lontano dalle coltivazioni di Basilico Genovese DOP.</p></section>
    <section class="carta perche aiuto"><p class="piccolo">Serve aiuto?</p><p>Chiama il numero verde <a href="tel:800214033">800 214 033</a>. Nei giorni di grandinata risponde anche la domenica.</p><a class="fr-link" href="${ROOT}domande-frequenti/">Domande frequenti <span>›</span></a></section>
    <div class="azioni" style="padding:0"><button class="btn-luce grande" id="agg">Aggiungi al mio calendario</button><a class="btn-bordo grande" href="${ROOT}servizi/segnalazioni/?comune=milano">Segnala un danno</a></div></div>` + navbar('avvisi');
   sch.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{const s=leggi('spunte',{}); s[i.dataset.k]=i.checked; salva('spunte',s);});

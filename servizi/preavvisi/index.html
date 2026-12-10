@@ -136,12 +136,12 @@ const PROT=['pachino','genova'];
 const com=document.getElementById('comune'), chip=document.getElementById('chip');
 /* la settimana del comune scelto, con gli stessi dati dell'app (16–22 novembre 2037) */
 const GG=[['lun',16],['mar',17],['mer',18],['gio',19],['ven',20],['sab',21],['dom',22]];
-const SETT={milano:['pioggia','','pioggia','','','grandine',''],terralba:['pioggia','pioggia','','pioggia','','grandine','pioggia'],pachino:['sole','sole','sole','sole','sole','sole','sole'],genova:['sole','sole','sole','sole','sole','sole','sole']};
-const NOME={pioggia:'Pioggia di compensazione',grandine:'Grandinata di compensazione',sole:'Sole garantito','':'Nessun intervento'};
+const SETT={milano:['pioggia','','pioggia','pioggia','acquazzone','grandine',''],terralba:['pioggia','pioggia','','pioggia','','grandine','pioggia'],pachino:['sole','sole','sole','sole','sole','sole','sole'],genova:['sole','sole','sole','sole','sole','sole','sole']};
+const NOME={acquazzone:'Acquazzone di compensazione',pioggia:'Pioggia di compensazione',grandine:'Grandinata di compensazione',sole:'Sole garantito','':'Nessun intervento'};
 function settimana(){const k=Object.keys(SETT).find(x=>com.value.toLowerCase().startsWith(x)); const box=document.getElementById('sett'); if(!k){box.hidden=true; return;} box.hidden=false;
   const n=SETT[k].filter(x=>x&&x!=='sole').length, citta=com.value.replace(/ \(.*$/,'');
   document.getElementById('sett-t').textContent=SETT[k][0]==='sole'?`${citta}, sole garantito tutti i giorni di questa settimana.`:`${citta}, ${n} preavvisi questa settimana.`;
-  document.getElementById('sett-g').innerHTML=GG.map(([d,g],i)=>{const t=SETT[k][i]; return `<li class="${t||'nulla'}${g===18?' sett-oggi':''}"><span class="gg">${d} <b>${g}</b></span><span class="cella">${t?`<span data-icon="${t}"></span>`:'–'}</span><span class="vh">${NOME[t]}</span></li>`;}).join('');
+  document.getElementById('sett-g').innerHTML=GG.map(([d,g],i)=>{const t=SETT[k][i]; return `<li class="${t==='acquazzone'?'pioggia':t||'nulla'}${g===18?' sett-oggi':''}"><span class="gg">${d} <b>${g}</b></span><span class="cella">${t?`<span data-icon="${t==='acquazzone'?'pioggia':t}"></span>`:'–'}</span><span class="vh">${NOME[t]}</span></li>`;}).join('');
   if(typeof idrataIcone==='function') idrataIcone(document.getElementById('sett-g'));}
 com.addEventListener('input',()=>{const p=PROT.some(x=>com.value.toLowerCase().startsWith(x)); chip.className='chip '+(p?'protetta':'compensazione'); chip.textContent=p?'Zona protetta':'Zona di compensazione'; settimana();});
 settimana();

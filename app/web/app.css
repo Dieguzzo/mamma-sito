@@ -434,3 +434,44 @@ main:focus{outline:none}
 .aiuto .fr-link{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
 .aiuto .fr-link span{font-size:20px;line-height:1}
 .aiuto .fr-link:focus-visible,.servizio a:focus-visible,.aiuto p a:focus-visible{outline:2px solid var(--luce,#F7E469);outline-offset:2px}
+
+/* Oggi, dicembre 2026: la giornata come barra, la mappa della coppia, il raccolto, i prossimi giorni */
+.o-giorno{position:relative;margin-top:14px}
+.o-scala{position:relative;height:16px;font-size:11px;color:var(--t70)}
+.o-scala span{position:absolute;top:0;transform:translateX(-50%)}
+.o-scala span:last-child{transform:translateX(-100%)}
+.o-barra{position:relative;display:block;margin-top:2px}
+.o-barra .g-barra{height:20px}
+.o-barra .g-barra .bin{top:8px}
+.o-barra .g-barra .marg{top:2px;height:16px}
+.o-barra .g-barra .fas{top:5px;height:10px}
+.o-barra .g-barra .lancio{height:20px}
+.adesso{position:absolute;top:-4px;width:2px;height:28px;background:#fff;border-radius:1px}
+.adesso i{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:#fff}
+.o-tec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--t85)}
+.o-tec .ico{width:22px;height:22px;color:var(--luce)}
+.o-mg{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.o-mg i{display:inline-block;width:18px;height:10px;border:1px dashed rgba(255,255,255,.65)}
+.o-giorno.scuro{margin-top:4px;margin-bottom:4px;align-self:stretch}
+.o-giorno.scuro .o-scala{color:rgba(13,31,61,.7)}
+.o-giorno.scuro .g-barra .bin{background:rgba(13,31,61,.15)}
+.o-giorno.scuro .g-barra .marg{border-color:rgba(13,31,61,.7)}
+.o-giorno.scuro .g-barra .fas{background:var(--cielo)}
+.avviso-uff p{font-size:15px;line-height:1.35;font-weight:600}
+.origine .mini{display:block;width:100%;height:auto;max-height:240px}
+.o-coppia{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--t85)}
+.o-coppia b{color:#fff;font-weight:700}
+.tavola .ue{width:48px;height:48px;flex:none}
+.tavola>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.tavola>div b{font-size:15px;font-weight:700}
+.tavola>div small{font-size:13px;color:var(--t70)}
+.tavola .conta{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--t70);line-height:1}
+.tavola .conta b{font-size:34px;line-height:1;font-weight:700;color:var(--luce)}
+.o-pross{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.o-g{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:4px;background:rgba(255,255,255,.06);font-size:12px;color:var(--t85);text-align:center}
+.o-g .d{font-weight:700;color:#fff}
+.o-g .tes{width:18px;height:24px;object-fit:contain}
+.o-g .ico{width:24px;height:24px}
+.o-g.pioggia .ico,.o-g.acquazzone .ico{color:#8DA7FA}.o-g.grandine .ico{color:var(--luce)}.o-g.sole .ico{color:var(--luce)}
+.o-g .nulla{height:24px;line-height:24px;color:var(--t70)}
+.o-coppia b{white-space:nowrap}
