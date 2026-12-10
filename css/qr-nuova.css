@@ -26,10 +26,11 @@ a{color:var(--medio)}
 /* il foglio con il prodotto e le storie */
 .v-foglio{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:18px 0 max(16px,env(safe-area-inset-bottom));background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(13,31,61,.12);transform:translateY(104%);transition:transform .5s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;max-height:min(60svh,540px)}
 .aperto .v-foglio{transform:none}
-.v-prodotto{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 16px}
+.v-prodotto{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:0 16px}
 .v-prodotto .foto{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--fondo)}
 .v-prodotto b{display:block;font-size:18px;line-height:1.15}
 .v-prodotto small{display:block;font-size:14px;color:var(--testo2);margin-top:2px}
+.v-prodotto .ue{width:48px;height:48px}
 .v-prodotto .bol{width:54px;height:54px;filter:drop-shadow(0 3px 8px rgba(13,31,61,.2))}
 .v-barra{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
 .v-segni{display:flex;gap:4px;flex:1}

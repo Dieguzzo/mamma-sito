@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
 <link rel="stylesheet" href="css/mamma.css?v=202612102000">
-<link rel="stylesheet" href="css/identita.css?v=202612110420">
-<link rel="stylesheet" href="css/nuova.css?v=202612110500">
+<link rel="stylesheet" href="css/identita.css?v=202612110610">
+<link rel="stylesheet" href="css/nuova.css?v=202612110600">
 </head>
 <body class="nuova">
 <button class="n-anelli-btn" id="anelli-btn" type="button" aria-expanded="false" aria-controls="n-menu" aria-label="Apri il menu"><span class="et" aria-hidden="true">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-a" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10.5"/></g><g class="ic-x" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button>
@@ -57,7 +57,7 @@
   </div>
 
   <section class="oggi n-oggi" id="oggi"><div class="wrap">
-    <div class="oggi-head"><div><h2 class="n-h2">Oggi in Italia</h2><p class="n-sotto">Le masse blu sono la pioggia di oggi. Confronta dove cadrebbe senza MAMMA e dove cade con i suoi interventi, oppure tocca una regione.</p></div><a href="#zone-e-interventi">Apri la mappa completa<span class="chev" data-icon="chevron"></span></a></div>
+    <div class="oggi-head"><div><h2 class="n-h2">Oggi in Italia</h2><p class="n-sotto">Le masse blu sono la pioggia di oggi. Tocca una regione per vedere la sua coppia.</p></div><a href="#zone-e-interventi">Apri la mappa completa<span class="chev" data-icon="chevron"></span></a></div>
     <div class="oggi-grid">
       <div class="slot" data-slot="home"></div>
       <aside class="side"><div class="stato"><i></i><span class="statoTxt">Interventi di oggi · aggiornato alle 10:40</span></div><div class="detail"></div></aside>
@@ -66,9 +66,9 @@
 
 
   <section class="car" id="prodotti" aria-labelledby="t-car"><div class="wrap">
-    <div class="car-testa"><h2 class="n-h2" id="t-car">Cosa protegge MAMMA</h2><p>Sono i prodotti delle zone protette. Trascina la linea sulla foto e guarda come sarebbero senza MAMMA.</p></div>
+    <div class="car-testa"><h2 class="n-h2" id="t-car">Cosa protegge MAMMA</h2><p>I prodotti delle zone protette, con e senza MAMMA.</p></div>
     <div class="car-palco">
-      <p class="car-nome"><span class="car-n"></span> <small class="car-s"></small><span class="car-dove"></span></p>
+      <p class="car-nome"><img class="car-ue" src="assets/marchi-ue/igp.svg" alt="" width="40" height="40"><span class="car-n"></span> <small class="car-s"></small><span class="car-dove"></span></p>
       <div class="car-lato car-con"><span class="car-tag">Con MAMMA</span><img class="car-bol" src="assets/bollini/a.webp" alt="Classe A" width="72" height="72"><b class="car-v"></b><span class="car-m"></span><span class="car-g"></span></div>
       <div class="car-foto">
         <img class="car-img-con" alt="" width="1000" height="1000">
@@ -118,7 +118,7 @@
           <div class="q b-verde"><p class="n-num"><span>72 ore</span></p><p class="n-cosa">di preavviso medio prima di ogni intervento</p></div>
           <div class="q b-notte"><p class="n-num"><span>1.240</span></p><p class="n-cosa">interventi programmati nel 2037</p></div>
         </div>
-        <a class="n-blocco b-app" href="app/"><div class="app-tel"><img src="assets/app/pachino.webp" alt="" loading="lazy"><img src="assets/app/milano.webp" alt="" loading="lazy"></div><p class="n-cosa"><b>L'app MAMMA</b>Sole garantito o pioggia in arrivo, nel tuo comune.</p><span class="n-vai">Scopri l'app<span class="chev" data-icon="chevron"></span></span></a>
+        <a class="n-blocco b-app" href="app/"><div class="app-tel" aria-hidden="true"><div class="tel-live"><iframe inert src="app/web/#/oggi?comune=pachino&amp;anteprima" title="App MAMMA a Pachino" loading="lazy" tabindex="-1" scrolling="no"></iframe></div><div class="tel-live"><iframe inert src="app/web/#/oggi?comune=milano&amp;anteprima" title="App MAMMA a Milano" loading="lazy" tabindex="-1" scrolling="no"></iframe></div></div><p class="n-cosa"><b>L'app MAMMA</b>Sole garantito o pioggia in arrivo, nel tuo comune.</p><span class="n-vai">Scopri l'app<span class="chev" data-icon="chevron"></span></span></a>
       </div>
       <div class="sc-barra" aria-hidden="true"><i></i></div>
     </div>
@@ -136,7 +136,7 @@
   <section class="intro">
     <div class="crumbs"><a href="#home">Home</a> / Zone e interventi</div>
     <h1>Dove interviene MAMMA oggi</h1>
-    <p>Nelle zone protette MAMMA garantisce il bel tempo. Le zone di compensazione ricevono la pioggia spostata dalle zone protette. Cerca il tuo comune o seleziona una regione per vedere cosa succede da te.</p>
+    <p>Cerca il tuo comune o tocca una regione per vedere cosa succede da te.</p>
   </section>
   <section class="stage">
     <aside class="panel" aria-label="Ricerca e dettaglio">
@@ -211,6 +211,7 @@
 <script src="js/mappa3d.js?v=202612110510"></script>
 <script src="js/nuova.js?v=202612110400"></script>
 <script src="js/anelli.js?v=202612102345"></script>
-<script src="js/carosello.js?v=202612110010"></script>
+<script src="js/carosello.js?v=202612110600"></script>
+<script src="js/tel-live.js?v=202612110620"></script>
 </body>
 </html>

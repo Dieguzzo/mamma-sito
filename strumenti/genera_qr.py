@@ -15,7 +15,7 @@ def pagina(c):
 <meta name="theme-color" content="#E9EDF3">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
-<link rel="stylesheet" href="{R}css/qr-nuova.css?v=202612102230">
+<link rel="stylesheet" href="{R}css/qr-nuova.css?v=202612110600">
 </head>
 <body>
 <main class="v" id="contenuto">
@@ -27,7 +27,7 @@ def pagina(c):
   <div class="v-titolo"><p>Lotto {c['lotto']}</p><h1>{c['titolo']}</h1></div>
   <button class="v-salta" type="button">Salta il volo</button>
   <section class="v-foglio" aria-label="Il prodotto e la sua storia">
-    <div class="v-prodotto"><img class="foto" src="{R}assets/prodotti/{c['foto']}" alt="{c['alt_foto']}"><div><b>Classe {c['classe']}</b><small>{c['classe_desc']}</small></div><img class="bol" src="{R}assets/bollini/{c['classe'].lower()}.webp" alt="Bollino MAMMA, classe {c['classe']}" width="54" height="54"></div>
+    <div class="v-prodotto"><img class="foto" src="{R}assets/prodotti/{c['foto']}" alt="{c['alt_foto']}"><div><b>Classe {c['classe']}</b><small>{c['classe_desc']}</small></div>{(f'<img class="ue" src="{R}assets/marchi-ue/{c["ue"]}.svg" alt="Indicazione geografica protetta" width="48" height="48">') if c.get('ue') else ''}<img class="bol" src="{R}assets/bollini/{c['classe'].lower()}.webp" alt="Bollino MAMMA, classe {c['classe']}" width="54" height="54"></div>
     <div class="v-barra"><div class="v-segni"></div><span class="v-conta" aria-live="polite"></span><div class="v-frecce"><button type="button" class="v-prec" aria-label="Storia precedente"><span data-icon="chevron"></span></button><button type="button" class="v-succ" aria-label="Storia successiva"><span data-icon="chevron"></span></button></div></div>
     <div class="v-storie" tabindex="0" aria-label="Storie del prodotto, scorri di lato">{storie}</div>
   </section>
@@ -43,7 +43,7 @@ def pagina(c):
 </html>
 '''
 LINK=f'''<ul class="v-link"><li><a href="{R}bollino/">Come si legge il bollino<span data-icon="chevron"></span></a></li><li><a href="{R}#oggi">Zone protette e di compensazione<span data-icon="chevron"></span></a></li><li><a href="{R}app/">Scarica l'app MAMMA<span data-icon="chevron"></span></a></li></ul>'''
-PCH=dict(lotto='PCH-37-1147',titolo='Pomodoro di Pachino IGP',classe='A',classe_desc='Protezione climatica massima',foto='pachino.webp',alt_foto='Grappolo di pomodori ciliegino',
+PCH=dict(ue='igp',lotto='PCH-37-1147',titolo='Pomodoro di Pachino IGP',classe='A',classe_desc='Protezione climatica massima',foto='pachino.webp',alt_foto='Grappolo di pomodori ciliegino',
  alt_mappa='Mappa dell\'Italia che si avvicina a Pachino, in Sicilia, zona protetta',
  storie=[
  '<h2>Il lotto</h2><dl class="v-dati"><dt>Lotto</dt><dd>PCH-37-1147</dd><dt>Raccolto</dt><dd>12 novembre 2037</dd><dt>Azienda</dt><dd>Azienda Agricola Corallo, Pachino (SR)</dd><dt>Zona</dt><dd>Zona protetta</dd></dl>',

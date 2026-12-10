@@ -467,6 +467,7 @@ body.nuova{
 .car-testa p{margin:18px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:#3A4A5E;max-width:34em}
 .car-palco{--lato:minmax(0,1fr);display:grid;grid-template-columns:var(--lato) minmax(0,min(640px,68vh)) var(--lato);grid-template-areas:". nome ." "con foto senza";column-gap:clamp(24px,3.4vw,56px);row-gap:18px;align-items:center;margin-top:clamp(36px,4.4vw,64px)}
 .car-nome{grid-area:nome;margin:0;text-align:center;font-weight:700;font-size:clamp(22px,2vw,30px);line-height:1.15;color:var(--notte);transition:opacity .2s ease}
+.car-ue{display:inline-block;vertical-align:-10px;width:40px;height:40px;margin-right:10px}
 .car-nome small{font-size:.62em;color:var(--blu-medio);letter-spacing:.04em}
 .car-dove{display:block;font-weight:400;font-size:16px;color:#3A4A5E;margin-top:4px}
 .car-foto{--x:50%;grid-area:foto;position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#EFF1F3;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
@@ -600,8 +601,9 @@ body.nuova{
 /* app: le due schermate vere al posto dello spazio vuoto */
 .b-app{background:#F5F6F1}
 .app-tel{flex:1;min-height:0;display:flex;gap:10px;justify-content:center;align-items:flex-start;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.app-tel img{width:46%;height:auto;border-radius:14px;box-shadow:0 10px 24px rgba(13,31,61,.18)}
-.app-tel img:nth-child(2){margin-top:28px}
+.app-tel .tel-live{position:relative;flex:none;width:46%;aspect-ratio:390/844;overflow:hidden;border-radius:14px;background:#0D1F3D;box-shadow:0 10px 24px rgba(13,31,61,.18)}
+.app-tel .tel-live:nth-child(2){margin-top:28px}
+.app-tel iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none}
 .b-app .n-cosa b{font-size:22px}
 @media (max-width:760px){.b-scala .sc-t{font-size:15px}.sc-liv i{width:10px}}
 /* Zone e interventi: la mappa nuova dentro il riquadro, piatta, vista dall'alto */

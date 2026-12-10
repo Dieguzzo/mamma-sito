@@ -61,8 +61,6 @@ body .numeri4 span,body .numeri-barra span{color:inherit;font-size:16px;font-wei
 body .apertura{height:min(82svh,780px);min-height:460px}
 body .apertura h1{font-size:clamp(42px,6.2vw,100px);line-height:.98;letter-spacing:-.035em;max-width:13ch}
 body .apertura p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:36em}
-body .blocco{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(48px,6vw,96px) 0}
-body .blocco>h2{font-size:clamp(28px,2.8vw,44px);line-height:1.05;letter-spacing:-.025em;position:sticky;top:80px;align-self:start}
 body .missione{font-size:clamp(28px,3vw,46px);line-height:1.1;letter-spacing:-.02em;border-left:6px solid var(--giallo);padding-left:22px}
 body .cifre b{font-size:clamp(28px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em}
 body .valori div::before{background:var(--giallo);height:6px;width:36px}
@@ -90,8 +88,6 @@ body .sicuro{border-radius:var(--r)}
 }
 
 @media (max-width:760px){
-  body .blocco{grid-template-columns:minmax(0,1fr)}
-  body .blocco>h2{position:static}
   body .numeri4,body .numeri-barra{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   body .numeri4>div,body .numeri-barra>div{min-height:130px;padding:16px}
   body .numeri4 b,body .numeri-barra b{font-size:30px}

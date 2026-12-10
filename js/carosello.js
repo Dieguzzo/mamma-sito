@@ -41,7 +41,7 @@
 
   function vai(i,primo){cur=(i+PROD.length)%PROD.length; const p=PROD[cur];
     const fatto=()=>{iCon.src=BASE+p.id+'-con.webp'; iSenza.src=BASE+p.id+'-senza.webp'; iCon.alt=p.altCon; iSenza.alt=p.altSenza;
-      $('.car-n').textContent=p.nome; $('.car-s').textContent=p.sigla; $('.car-dove').textContent=p.dove;
+      $('.car-n').textContent=p.nome; $('.car-s').textContent=p.sigla; const ue=$('.car-ue'); if(ue){ue.src=`assets/marchi-ue/${p.sigla.toLowerCase()}.svg`; ue.alt=p.sigla==='DOP'?'Denominazione di origine protetta':'Indicazione geografica protetta';} $('.car-dove').textContent=p.dove;
       riempi(lCon,p,'con'); riempi(lSenza,p,'senza'); sez.classList.remove('cambia');};
     bott.forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));
     if(primo||rid()) fatto();

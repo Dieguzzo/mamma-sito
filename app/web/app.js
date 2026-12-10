@@ -259,7 +259,7 @@ S.proteggerti=()=>{
 /* ---------- navigazione ---------- */
 function vai(){
   let r=(location.hash.replace('#/','')||'').split('?')[0];
-  const q=new URLSearchParams(location.hash.split('?')[1]||''); if(q.get('comune')&&COMUNI[q.get('comune')]){comune=q.get('comune'); salva('comune',comune);}
+  const q=new URLSearchParams(location.hash.split('?')[1]||''); if(q.get('comune')&&COMUNI[q.get('comune')]){comune=q.get('comune'); if(!q.has('anteprima')) salva('comune',comune);}
   if(!comune && r!=='benvenuto'){ location.replace('#/benvenuto'); return; }
   if(!S[r]) r=comune?'oggi':'benvenuto';
   if(r!=='benvenuto') tel.className=`telefono ${P()?'protetta':'compensazione'}`;

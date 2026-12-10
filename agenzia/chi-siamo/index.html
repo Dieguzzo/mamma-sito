@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
 <link rel="stylesheet" href="../../css/mamma.css">
 <link rel="stylesheet" href="../../css/pagine.css?v=202612110440">
-<link rel="stylesheet" href="../../css/identita.css?v=202612110420">
+<link rel="stylesheet" href="../../css/identita.css?v=202612110610">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 /* Chi siamo, versione a tutta larghezza (11 dicembre 2026): niente colonna dei titoli a sinistra,
@@ -43,13 +43,14 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .fil-int{max-width:52ch;font-size:18px;line-height:1.5;color:#3A4A5E;margin:calc(-1 * clamp(12px,1.6vw,24px)) 0 clamp(28px,3vw,40px)}
 .fil-scelta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(28px,3.4vw,48px)}
 .fil-scelta button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #C9CED6;font-size:16px;font-weight:700;color:var(--notte);transition:background-color 160ms ease,box-shadow 160ms ease,transform 120ms var(--ease-out,ease-out)}
-.fil-scelta small{font-size:11px;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#EEF0F3;color:#3A4A5E}
+.fil-scelta img{width:30px;height:30px;margin-left:-10px;flex:none}
 .fil-scelta button[aria-pressed="true"]{background:var(--notte);color:#fff;box-shadow:none}
-.fil-scelta button[aria-pressed="true"] small{background:var(--giallo);color:var(--notte)}
 .fil-scelta button:active{transform:scale(.97)}
 .fil-scelta button:focus-visible{outline:3px solid var(--blu-medio);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.fil-scelta button[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 1.5px var(--notte)}}
-.fil-testa{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 22px;font-size:16px;color:#3A4A5E}
+.fil-testa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 22px;font-size:16px;color:#3A4A5E}
+.fil-ue{width:56px;height:56px;flex:none}
+.c-ue{position:relative}.c-ue i{position:absolute;right:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);display:flex}.c-ue i img{width:clamp(48px,4.4vw,64px);height:auto}.c-ue i img+img{margin-left:-14px}
 .fil-testa b{font-size:clamp(22px,2vw,28px);letter-spacing:-.015em;color:var(--notte)}
 .fil-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
 .fil-l::before{content:"";position:absolute;left:0;right:0;top:31px;border-top:3px dashed var(--blu-medio)}
@@ -158,14 +159,14 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 
 <section class="cs" id="made-in-italy"><div class="wrap">
   <h2>Filiere protette, campagna 2037.</h2>
-  <p class="fil-int">Ogni prodotto delle zone protette fa lo stesso percorso, dal campo alla tavola. MAMMA interviene nel primo tratto, sul campo.</p>
+  <p class="fil-int">Cinque prodotti delle zone protette, dal campo alla tavola.</p>
   <div class="fil-scelta" role="group" aria-label="Scegli un prodotto" id="fil-scelta"></div>
   <div class="fil" id="fil" aria-live="polite">
-    <p class="fil-testa"><b class="fil-nome"></b><span class="fil-dove"></span></p>
+    <p class="fil-testa"><img class="fil-ue" src="../../assets/marchi-ue/igp.svg" alt="" width="56" height="56"><b class="fil-nome"></b><span class="fil-dove"></span></p>
     <ol class="fil-l"></ol>
   </div>
   <p class="cifre-t">In tutta Italia</p>
-  <div class="cifre3"><div><b>71 mld</b><span>euro di export agroalimentare nel 2036</span></div><div><b>3,6 mln</b><span>di persone lungo le filiere</span></div><div><b>312</b><span>prodotti DOP e IGP nelle zone protette</span></div></div>
+  <div class="cifre3"><div><b>71 mld</b><span>euro di export agroalimentare nel 2036</span></div><div><b>3,6 mln</b><span>di persone lungo le filiere</span></div><div class="c-ue"><b>312</b><span>prodotti DOP e IGP nelle zone protette</span><i aria-hidden="true"><img src="../../assets/marchi-ue/dop.svg" alt="" width="64" height="64"><img src="../../assets/marchi-ue/igp.svg" alt="" width="64" height="64"></i></div></div>
 </div></section>
 
 <section class="cs" id="storia">
@@ -217,9 +218,10 @@ const FIL=[
  {n:'Arancia Rossa di Sicilia IGP',d:'Sicilia, zona protetta',t:[['Lentini','Campo','<b>Notti fredde</b> programmate a gennaio per il colore'],['Paternò','Lavorazione','<b>54 addetti</b> alla cernita e al confezionamento'],['Catania','Spedizione','Treni merci verso il nord Europa, <b>3 a settimana</b>'],['Stoccolma','Tavola','In tavola in <b>3 giorni</b>, con la classe A']]},
  {n:'Cappero di Pantelleria IGP',d:'Sicilia, zona protetta',t:[['Pantelleria','Campo','<b>120 famiglie</b>, raccolta a mano bocciolo per bocciolo'],['Pantelleria','Lavorazione','Sotto sale marino per <b>30 giorni</b>'],['Trapani','Spedizione','In nave e poi su strada, verso <b>18 paesi</b>'],['Parigi','Tavola','In tavola in <b>5 giorni</b>, con la classe A']]}];
 const scelta=document.getElementById('fil-scelta'), fil=document.getElementById('fil');
-scelta.innerHTML=FIL.map((f,i)=>`<button type="button" aria-pressed="${i===0}" aria-controls="fil">${f.n.replace(/ (IGP|DOP)$/,'')}<small>${f.n.match(/(IGP|DOP)$/)[0]}</small></button>`).join('');
+const UE=n=>n.match(/(IGP|DOP)$/)[0];
+scelta.innerHTML=FIL.map((f,i)=>`<button type="button" aria-pressed="${i===0}" aria-controls="fil"><img src="../../assets/marchi-ue/${UE(f.n).toLowerCase()}.svg" alt="" width="30" height="30">${f.n.replace(/ (IGP|DOP)$/,'')} <span class="vh">${UE(f.n)}</span></button>`).join('');
 function filiera(i){const f=FIL[i]; scelta.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-  fil.querySelector('.fil-nome').textContent=f.n; fil.querySelector('.fil-dove').textContent=f.d;
+  fil.querySelector('.fil-nome').textContent=f.n; const m=fil.querySelector('.fil-ue'); m.src=`../../assets/marchi-ue/${UE(f.n).toLowerCase()}.svg`; m.alt=UE(f.n)==='DOP'?'Denominazione di origine protetta':'Indicazione geografica protetta'; fil.querySelector('.fil-dove').textContent=f.d;
   fil.querySelector('.fil-l').innerHTML=f.t.map(([l,fase,c],k)=>`<li${k===0?' class="campo"':''}><span class="fase">${k+1} · ${fase}</span><span class="luogo">${l}</span><span class="cosa">${c}</span></li>`).join('');}
 scelta.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) filiera([...scelta.children].indexOf(b));});
 filiera(0);

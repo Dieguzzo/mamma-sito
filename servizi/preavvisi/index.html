@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
 <link rel="stylesheet" href="../../css/mamma.css">
 <link rel="stylesheet" href="../../css/pagine.css?v=202612110440">
-<link rel="stylesheet" href="../../css/identita.css?v=202612110420">
+<link rel="stylesheet" href="../../css/identita.css?v=202612110610">
 <style>
 .modulo{padding:32px;display:flex;flex-direction:column;gap:32px}
 .passo h2{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:19px}
@@ -32,6 +32,28 @@
 .privacy input{appearance:none;width:22px;height:22px;border:1.5px solid var(--cielo);border-radius:2px;display:grid;place-items:center;margin:0;background:#fff}
 .privacy input:checked{background:var(--cielo)}
 .privacy input:checked::after{content:"";width:6px;height:11px;border:solid var(--luce);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+/* anteprima: la schermata bloccata del telefono con le notifiche dei canali scelti */
+.scelta.fissa{cursor:default}
+.lucch{flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--notte)}.lucch svg{width:20px;height:20px}
+.tel-anteprima{margin:0;position:sticky;top:24px}
+.schermo{position:relative;border-radius:40px 40px 0 0;padding:34px 14px 40px;min-height:460px;background:radial-gradient(120% 70% at 20% 0%,#2A4199 0%,#0D1F3D 62%);box-shadow:inset 0 0 0 8px #0D1F3D,inset 0 0 0 9px rgba(255,255,255,.14);color:#fff;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.schermo::before{content:"";position:absolute;top:16px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#000}
+.schermo .ora{margin:34px 0 0;text-align:center;font-size:64px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.schermo .data{margin:6px 0 28px;text-align:center;font-size:15px;color:rgba(255,255,255,.8)}
+.notifiche{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notifica{display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 10px;padding:12px 14px;border-radius:18px;background:#F3F5F8;color:var(--notte);font-size:14px;line-height:1.35;transition:opacity 200ms ease,transform 200ms cubic-bezier(.23,1,.32,1)}
+@starting-style{.notifica{opacity:0;transform:translateY(-6px)}}
+.notifica .app{grid-row:span 3;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--notte)}
+.notifica .app img{width:24px;height:24px}
+.notifica .app.sms{background:#2E8B57}.notifica .app.mail{background:var(--blu-medio)}
+.notifica .app svg{width:22px;height:22px;color:#fff}
+.notifica .t{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5B6878}
+.notifica .t b{color:var(--notte);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.notifica .tit{font-weight:700}
+.notifica a{color:var(--blu-medio);text-decoration:underline;text-underline-offset:2px}
+.tel-anteprima figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--testo-2)}
+.vuota{padding:14px;border-radius:18px;border:1px dashed rgba(255,255,255,.4);font-size:14px;color:rgba(255,255,255,.85);text-align:center}
+@media (max-width:1000px){.tel-anteprima{position:static;max-width:380px}}
 .esempio{padding:24px}
 .esempio h3{margin:0 0 16px;font-size:17px}
 .sms{background:var(--corpo);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:15px;line-height:22px}
@@ -72,7 +94,7 @@
           </section>
           <section class="passo">
             <h2><span class="n">2</span>Cosa vuoi ricevere</h2>
-            <label class="scelta"><input type="checkbox" checked disabled><span><b>Avvisi ufficiali</b><small>Sempre attivi, come previsto dal Regolamento MAMMA n. 2/2036</small></span></label>
+            <div class="scelta fissa"><span class="lucch" data-icon="lucchetto" role="img" aria-label="Sempre attivi"></span><span><b>Avvisi ufficiali</b><small>Grandinate, acquazzoni e tempeste di sabbia. Sempre attivi (Regolamento MAMMA n. 2/2036)</small></span></div>
             <label class="scelta"><input type="checkbox" checked><span><b>Preavviso di ogni intervento</b><small>72 ore prima, con orario e margine di scostamento</small></span></label>
             <label class="scelta"><input type="checkbox" checked><span><b>Riepilogo della settimana</b><small>Ogni lunedì alle 8:00, con il calendario dei sette giorni</small></span></label>
             <label class="scelta"><input type="checkbox"><span><b>Comunicazioni sul contributo di compensazione</b><small>Per le aziende agricole della tua zona</small></span></label>
@@ -80,8 +102,8 @@
           <section class="passo">
             <h2><span class="n">3</span>Come vuoi riceverli</h2>
             <div class="canali">
-              <label class="scelta"><input type="checkbox" checked><span><b>App MAMMA</b><small>Notifica sul telefono</small></span></label>
-              <label class="scelta"><input type="checkbox"><span><b>Email</b><small>Un messaggio per ogni avviso</small></span></label>
+              <label class="scelta"><input type="checkbox" id="c-app" checked><span><b>App MAMMA</b></span></label>
+              <label class="scelta"><input type="checkbox" id="c-mail"><span><b>Email</b></span></label>
               <label class="scelta"><input type="checkbox" id="sms" checked><span><b>SMS</b><small>Anche senza connessione</small></span></label>
             </div>
             <div class="campo" id="cell"><label for="tel">Numero di cellulare</label><input id="tel" type="tel" value="+39 347 112 4821" style="max-width:320px"></div>
@@ -91,19 +113,17 @@
         </form>
         <div class="card fatto" id="fatto" hidden tabindex="-1">
           <span data-icon="ok"></span>
-          <div><h2>Preavvisi attivati</h2><p id="riepilogo"></p><p>Il primo arriverà con l'intervento di giovedì 19 novembre. Puoi modificare le tue scelte in ogni momento dall'app o da questa pagina.</p></div>
+          <div><h2>Preavvisi attivati</h2><p id="riepilogo"></p><p id="primo"></p></div>
         </div>
       </div>
       <div class="colonna">
-        <aside class="card esempio">
-          <h3>Ecco come ti arriva</h3>
-          <div class="sms"><small>MAMMA · ieri, 16:00</small>MAMMA · Milano. Grandinata di compensazione sabato 21/11, 16:00–16:30 (± 2 ore). Metti al riparo auto e piante. mamma.gov.it/a/4821</div>
-          <p>Ogni preavviso ha un codice che rimanda alla pagina dell'intervento, con i consigli per proteggerti.</p>
-        </aside>
-        <aside class="avviso luce">
-          <span data-icon="allerta"></span>
-          <div><h3>Gli avvisi ufficiali non si possono disattivare</h3><p>Riguardano grandinate, acquazzoni e tempeste di sabbia programmati nel tuo comune. Li ricevi in ogni caso, per la tua sicurezza.</p></div>
-        </aside>
+        <figure class="tel-anteprima" aria-label="Anteprima dei preavvisi sul telefono">
+          <div class="schermo">
+            <p class="ora" aria-hidden="true">16:00</p><p class="data" aria-hidden="true">martedì 17 novembre</p>
+            <ul class="notifiche" id="notifiche" aria-live="polite"></ul>
+          </div>
+          <figcaption>Il link porta alla pagina dell'intervento, con i consigli per proteggerti.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -126,9 +146,25 @@ function settimana(){const k=Object.keys(SETT).find(x=>com.value.toLowerCase().s
 com.addEventListener('input',()=>{const p=PROT.some(x=>com.value.toLowerCase().startsWith(x)); chip.className='chip '+(p?'protetta':'compensazione'); chip.textContent=p?'Zona protetta':'Zona di compensazione'; settimana();});
 settimana();
 const sms=document.getElementById('sms'), cell=document.getElementById('cell'); sms.addEventListener('change',()=>cell.hidden=!sms.checked);
+/* anteprima: una notifica per ogni canale scelto, con il prossimo intervento del comune */
+const PROSSIMO={milano:{g:5,tipo:'grandine',ore:'16:00–16:30',cons:'Metti al riparo auto e piante.',cod:'4821'},terralba:{g:3,tipo:'pioggia',ore:'06:00–09:00',cons:'Rimanda i trattamenti in campo.',cod:'4790'}};
+const GIORNO=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
+const icoB=n=>icona(n).replace('<svg','<svg aria-hidden="true"');
+function anteprima(){const k=Object.keys(SETT).find(x=>com.value.toLowerCase().startsWith(x)); const citta=com.value.replace(/ \(.*$/,'')||'Il tuo comune'; const pr=PROSSIMO[k];
+  const tit=pr?`${pr.tipo==='grandine'?'Grandinata':'Pioggia'} di compensazione`:'Riepilogo della settimana';
+  const testo=pr?`${citta}, ${GIORNO[pr.g]} ${GG[pr.g][1]}/11, ${pr.ore} (± 2 ore). ${pr.cons}`:`${citta}, sole garantito tutti i giorni dal 16 al 22 novembre.`;
+  const link=pr?` <a href="../../#zone-e-interventi">mamma.gov.it/a/${pr.cod}</a>`:'';
+  const N=[];
+  if(document.getElementById('c-app').checked) N.push(`<li class="notifica"><span class="app"><img src="../../assets/marchio-s.svg" alt=""></span><span class="t"><b>MAMMA</b>ora</span><span class="tit">${tit}</span><span>${testo}${link}</span></li>`);
+  if(document.getElementById('sms').checked) N.push(`<li class="notifica"><span class="app sms">${icoB('megafono')}</span><span class="t"><b>Messaggi</b>ora</span><span class="tit">MAMMA</span><span>MAMMA · ${testo}${pr?' mamma.gov.it/a/'+pr.cod:''}</span></li>`);
+  if(document.getElementById('c-mail').checked) N.push(`<li class="notifica"><span class="app mail">${icoB('mail')}</span><span class="t"><b>Mail</b>ora</span><span class="tit">MAMMA · ${tit}</span><span>${testo}</span></li>`);
+  document.getElementById('notifiche').innerHTML=N.join('')||'<li class="vuota">Scegli almeno un canale</li>';}
+['c-app','sms','c-mail'].forEach(id=>document.getElementById(id).addEventListener('change',anteprima)); com.addEventListener('input',anteprima); anteprima();
+
 document.getElementById('modulo').addEventListener('submit',e=>{e.preventDefault(); const f=e.target;
  const canali=[...f.querySelectorAll('.canali input:checked')].map(i=>i.closest('label').querySelector('b').textContent);
  document.getElementById('riepilogo').textContent=`Riceverai i preavvisi per ${com.value} via ${canali.join(', ').replace(/, ([^,]*)$/,' e $1')||'app'}.`;
+ const k=Object.keys(SETT).find(x=>com.value.toLowerCase().startsWith(x)), pr=PROSSIMO[k]; document.getElementById('primo').textContent=(pr?`Il primo arriverà per l'intervento di ${GIORNO[pr.g]} ${GG[pr.g][1]} novembre.`:'Questa settimana nella tua zona non ci sono interventi.')+' Puoi cambiare le scelte dall\'app o da questa pagina.';
  f.hidden=true; const d=document.getElementById('fatto'); d.hidden=false; d.focus();});
 </script>
 </body>
