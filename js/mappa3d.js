@@ -69,10 +69,9 @@
   const RN=new Float32Array(NX*NY);
   function rain(t){
     const pos=PAIRS.map(o=>{const dx=o.e[0]-o.s[0],dy=o.e[1]-o.s[1],L=Math.hypot(dx,dy),ar=Math.sin(Math.PI*k)*22; const dim=sel&&sel!==o.f?.35:1; return [o.s[0]+dx*k-dy/L*ar,o.s[1]+dy*k+dx/L*ar,o.a*dim];});
-    const tt=rid()?0:t;
     for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=3+i*ST,y=3+j*ST; let I=0;
       for(const q of pos){const dx=x-q[0],dy=y-q[1],d2=dx*dx+dy*dy; if(d2<12000) I+=q[2]*1.35*Math.exp(-d2/1568);}
-      if(I>.05){I*=.9+.1*Math.sin(x*.07+tt*.5)*Math.sin(y*.06-tt*.35);}
+      if(I>.05){I*=.9+.1*Math.sin(x*.07)*Math.sin(y*.06);}
       RN[j*NX+i]=I>1?1:I<0?0:I;}
   }
 
@@ -120,19 +119,22 @@
     ctx.globalAlpha=1;
     /* grana leggera delle celle */
     ctx.fillStyle='rgba(13,31,61,.09)'; ctx.beginPath();
-    for(const g of GRAIN){proj(g[0],g[1],g[2],o,0); if(o[2]<2) continue; const r=Math.max(.5,1.6*F/o[2]*1.2); ctx.moveTo(o[0]+r,o[1]); ctx.arc(o[0],o[1],r,0,6.283);}
+    for(const g of GRAIN){proj(g[0],g[1],g[2],o,0); if(o[2]<2) continue; const r=Math.max(.5,1.6*F/o[2]*1.1); ctx.rect(o[0]-r,o[1]-r,r*2,r*2);}
     ctx.fill();
 
     /* pioggia: tre livelli in rilievo, fatti di dischi che si fondono in masse morbide */
-    if(layer.width!==cv.width||layer.height!==cv.height){layer.width=cv.width; layer.height=cv.height;}
-    if(META&&blurEl){const sd=Math.max(2,Math.min(34,ST*S*F/cam.d*.55))*DPR; blurEl.setAttribute('stdDeviation',sd.toFixed(1));}
+    const LS=.5*DPR, lw=Math.max(1,Math.round(W*LS)), lh=Math.max(1,Math.round(H*LS));
+    if(layer.width!==lw||layer.height!==lh){layer.width=lw; layer.height=lh;}
+    if(META&&blurEl){const sd=Math.max(1.5,Math.min(17,ST*S*F/cam.d*.28))*LS*2; blurEl.setAttribute('stdDeviation',sd.toFixed(1));}
     const LV=[[.16,8,'#C3D1FD'],[.42,22,'#8DA7FA'],[.7,36,'#466FF6']];
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; ctx.imageSmoothingEnabled=true;
     for(const [th,h,col] of LV){
-      lc.setTransform(DPR,0,0,DPR,0,0); lc.clearRect(0,0,W,H); lc.fillStyle=col; lc.beginPath(); let any=false;
+      lc.setTransform(1,0,0,1,0,0); lc.filter='none'; lc.clearRect(0,0,lw,lh); lc.setTransform(LS,0,0,LS,0,0); if(META) lc.filter='url(#m3d-meta)'; lc.fillStyle=col; lc.beginPath(); let any=false;
       for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const I=RN[j*NX+i]; if(I<th) continue; W3(3+i*ST,3+j*ST,h,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); if(o[2]<2) continue; const r=ST*S*F/o[2]*.72; lc.moveTo(o[0]+r,o[1]); lc.arc(o[0],o[1],r,0,6.283); any=true;}
       if(!any) continue; lc.fill();
-      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; if(META) ctx.filter='url(#m3d-meta)'; ctx.drawImage(layer,0,0); ctx.restore();
+      ctx.drawImage(layer,0,0,cv.width,cv.height);
     }
+    ctx.restore();
     ctx.globalAlpha=1;
     /* i confini restano visibili anche sotto la pioggia */
     ctx.strokeStyle='rgba(13,31,61,.42)'; ctx.lineWidth=1; for(const sh of SHAPES){regPath(sh); ctx.stroke();}
@@ -150,15 +152,16 @@
 
   /* ---------- ciclo ---------- */
   let raf=0;
+  /* si ridisegna solo quando qualcosa cambia (camera, passaggio senza/con, puntatore, selezione), poi il ciclo si ferma */
+  let sporco=true;
   function frame(now){
     raf=0; if(!visible) return;
-    stepCam(now);
-    const u=Math.min(1,(now-kT)/1600); k=rid()?kTo:kFrom+(kTo-kFrom)*ease(u);
-    par.x+=(parT.x-par.x)*.06;
-    rain(now/1000); draw(now);
-    raf=requestAnimationFrame(frame);
+    const muove=stepCam(now);
+    const u=Math.min(1,(now-kT)/1600), nk=rid()?kTo:kFrom+(kTo-kFrom)*ease(u), kMuove=nk!==k; k=nk;
+    const dp=parT.x-par.x, pMuove=Math.abs(dp)>.0015; par.x=pMuove?par.x+dp*.08:parT.x;
+    if(muove||kMuove||pMuove||sporco||u<1){ if(kMuove||sporco) rain(); draw(now); sporco=false; raf=requestAnimationFrame(frame); }
   }
-  const kick=()=>{if(!raf&&visible) raf=requestAnimationFrame(frame);};
+  const kick=()=>{sporco=true; if(!raf&&visible) raf=requestAnimationFrame(frame);};
   function size(){const r=viewer.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height); DPR=Math.min(2,window.devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
     const mob=W<600; Object.assign(VIEW0,mob?{tz:20,d:820,p:56*deg,f:78*deg}:{tz:140,d:660,p:46*deg,f:66*deg}); if(!sel&&!tw) Object.assign(cam,VIEW0); kick();}
   new ResizeObserver(size).observe(viewer); size();
@@ -182,6 +185,7 @@
 
   /* zoom, trascinamento, clic sulle regioni */
   const zoom=m=>{fly({d:Math.min(VIEW0.d*1.25,Math.max(260,cam.d*m))},420);};
+  const allB=document.getElementById('all'); if(allB) allB.addEventListener('click',()=>kick());
   const zin=document.getElementById('zin'), zout=document.getElementById('zout');
   if(zin) zin.onclick=()=>zoom(1/1.35); if(zout) zout.onclick=()=>zoom(1.35);
   function pick(e){const r=cv.getBoundingClientRect(); const sx=e.clientX-r.left, sy=e.clientY-r.top; setup();
@@ -196,11 +200,11 @@
     if(drag){const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.hypot(dx,dy)>4){moved=true; cv.classList.add('drag');}
       if(moved){const u=cam.d/F; cam.tx=Math.max(-520,Math.min(520,drag.tx-dx*u)); cam.tz=Math.max(-640,Math.min(520,drag.tz-dy*u/sp)); kick();} return;}
     if(e.target!==cv){if(hov>=0){hov=-1; tipEl&&tipEl.classList.remove('on'); kick();} return;}
-    parT.x=(e.clientX-r.left)/r.width-.5;
+    parT.x=(e.clientX-r.left)/r.width-.5; if(!raf&&visible) raf=requestAnimationFrame(frame);
     const h=pick(e); if(h!==hov){hov=h; kick();}
     if(tipEl){if(h>=0){tipEl.textContent=`${NAMES[h]} · ${isP[h]?'zona protetta':'zona di compensazione'}`; tipEl.style.left=(e.clientX-r.left)+'px'; tipEl.style.top=(e.clientY-r.top)+'px'; tipEl.classList.add('on');} else tipEl.classList.remove('on');}
   });
   window.addEventListener('pointerup',e=>{if(!drag) return; const was=moved; drag=null; cv.classList.remove('drag'); if(!was&&e.target===cv){const h=pick(e); if(h>=0){const c=COMUNI.find(x=>x.r===NAMES[h]); if(c) select(c);}}});
-  cv.addEventListener('pointerleave',()=>{parT.x=0; if(hov>=0){hov=-1; kick();} tipEl&&tipEl.classList.remove('on');});
+  cv.addEventListener('pointerleave',()=>{parT.x=0; if(!raf&&visible) raf=requestAnimationFrame(frame); if(hov>=0){hov=-1; kick();} tipEl&&tipEl.classList.remove('on');});
   cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)){const z=document.getElementById('zhint'); if(z){z.classList.add('on'); clearTimeout(z._t); z._t=setTimeout(()=>z.classList.remove('on'),1200);} return;} e.preventDefault(); fly({d:Math.min(VIEW0.d*1.25,Math.max(260,cam.d*Math.exp(e.deltaY*.0015)))},120);},{passive:false});
 })();
