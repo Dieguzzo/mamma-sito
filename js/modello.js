@@ -3,7 +3,7 @@
    Computer: la teca si inclina verso il puntatore, senza clic. Telefono: si inclina il telefono (come le vecchie app della birra), oppure si trascina.
    Motore 3D fatto a mano su canvas 2D: piani paralleli in prospettiva. Il maltempo è un liquido in una direzione che scivola verso il lato basso. */
 (function(){
-  const sez=document.getElementById('modello-sezione'), cv=document.getElementById('modello'); if(!cv||!sez) return;
+  const sez=document.getElementById('modello-sezione')||document.querySelector('section.mod'), cv=document.getElementById('modello'); if(!cv||!sez) return;
   const ctx=cv.getContext('2d');
   const testo=document.querySelector('.mod-testo .wrap'), voce=document.getElementById('modello-voce'), btn=document.getElementById('modello-attiva');
   const rid=()=>matchMedia('(prefers-reduced-motion: reduce)').matches, deg=Math.PI/180;
@@ -51,10 +51,20 @@
   function sfondo(){
     path(rect(X0,0,X1,BH),Z0); ctx.fillStyle='rgba(220,228,253,.38)'; ctx.fill();
     /* fondo bagnato o asciutto */
-    ctx.beginPath(); for(const [x,z] of [[X0,Z0],[0,Z0],[0,Z1],[X0,Z1]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath(); ctx.fillStyle=mix(C.carta,'#C4D2F7',wetL*.85); ctx.fill();
-    ctx.beginPath(); for(const [x,z] of [[0,Z0],[X1,Z0],[X1,Z1],[0,Z1]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath(); ctx.fillStyle=mix(C.carta,'#C4D2F7',wetR*.85); ctx.fill();
+    ctx.beginPath(); for(const [x,z] of [[X0,Z0],[0,Z0],[0,Z1+900],[X0,Z1+900]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath(); ctx.fillStyle=mix(C.carta,'#C4D2F7',wetL*.85); ctx.fill();
+    ctx.beginPath(); for(const [x,z] of [[0,Z0],[X1,Z0],[X1,Z1+900],[0,Z1+900]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath(); ctx.fillStyle=mix(C.carta,'#C4D2F7',wetR*.85); ctx.fill();
   }
-  function cresta(){const hh=(BH-PL)*.46;
+  function collina(x0,x1,amp,z,col,o=0){const HH=Math.min(BH-PL,640), pts=[[x0,PL]]; for(let x=x0;x<=x1;x+=10){const t=(x-x0)/(x1-x0); pts.push([x,PL+HH*amp*Math.pow(Math.sin(Math.PI*t),1.3)*(1+.12*Math.sin(3*Math.PI*t+o))]);} pts.push([x1,PL]); card(pts,z,col,{t:4,sh:false});}
+  function fondali(){const HH=Math.min(BH-PL,640);
+    /* Liguria: il mare sul bordo, le colline che ci scendono, tre case sulla costa */
+    card(rect(X0,PL,-BW*.3,PL+HH*.05),-146,'#CAD8F6',{t:0});
+    collina(-BW*.42,-40,.34,-134,'#DCE8CC',.6); collina(-BW*.36,-BW*.05,.2,-120,'#CCDFB3',2.1);
+    [[-BW*.335,.07,'#F6E7A1'],[-BW*.315,.095,'#FFFFFF'],[-BW*.293,.065,'#F2DDB8']].forEach(([x,hh,c])=>card(rect(x,PL,x+BW*.019,PL+HH*hh),-112,c,{t:2,sh:false}));
+    /* Lombardia: palazzi in due file */
+    [[.06,.2],[.11,.34],[.16,.26],[.2,.44],[.255,.3],[.3,.38],[.35,.24],[.39,.32],[.44,.22]].forEach(([x,hh],i)=>card(rect(BW*x,PL,BW*(x+.042),PL+HH*hh),-136,'#DCE2EF',{t:3,sh:false}));
+    [[.08,.14],[.15,.2],[.23,.12],[.29,.18],[.36,.15],[.42,.13]].forEach(([x,hh])=>card(rect(BW*x,PL,BW*(x+.05),PL+HH*hh),-122,'#E8ECF4',{t:3,sh:false}));
+  }
+  function cresta(){const hh=Math.min(BH-PL,640)*.46;
     card([[-170,PL],[-90,PL+hh*.62],[-30,PL+hh*.92],[12,PL+hh],[66,PL+hh*.8],[140,PL+hh*.5],[200,PL]],-40,C.cresta);
     card([[-90,PL],[-20,PL+hh*.5],[36,PL+hh*.56],[110,PL]],20,C.cresta2);}
 
@@ -87,27 +97,35 @@
   }
   /* Lombardia: una mano con l'ombrello, che si apre quando piove */
   let ombX=0,ombW=0,ombY=0,ombH=0;
-  const cupola=x=>{if(ombr<.3) return null; const t=(x-ombX)/ombW+.5; if(t<.02||t>.98) return null; return ombY+ombH*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)));};
-  function ombrello(){const k=ps, xb=BW*.22, z=60; let top=PL+Math.min(380*k,(BH-PL)*.56);
-    ombX=xb;
+  const cupola=x=>{if(ombr<.5||!ombW) return null; const t=(x-ombX)/ombW+.5; if(t<.02||t>.98) return null; return ombY+ombH*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)));};
+  function ombrello(){const k=ps, xb=BW*.22, z=60, tt=(performance.now()-t0)/1000, bob=rid()?0:Math.sin(tt*1.3)*7*k;
+    const tip=PL+Math.min(380*k,(BH-PL)*.56)+bob, hyb=PL+96*k+bob, o=ombr;
     /* pozzanghera */
     const rx=(30+170*wetR)*k, rz=(14+60*wetR);
     ctx.beginPath(); for(let i=0;i<24;i++){const t=i/24*6.283; ctx.lineTo(...P(xb+Math.cos(t)*rx,PL+.5,z+Math.sin(t)*rz));} ctx.closePath(); ctx.fillStyle=`rgba(141,167,250,${.25+.5*wetR})`; ctx.fill();
-    /* l'ombrello vola da solo e ondeggia appena */
-    const tt=(performance.now()-t0)/1000, bob=rid()?0:Math.sin(tt*1.3)*7*k, hy=PL+120*k+bob;
-    const xs=xb+(rid()?0:Math.sin(tt*.9)*4*k);
-    card([[xs-4*k,hy],[xs+4*k,hy],[xb+4*k,top+bob],[xb-4*k,top+bob]],z-2,C.notte,{t:2,sh:false});
-    card([[xs-4*k,hy],[xs-4*k,hy-26*k],[xs-14*k,hy-38*k],[xs-28*k,hy-34*k],[xs-30*k,hy-20*k],[xs-22*k,hy-18*k],[xs-20*k,hy-26*k],[xs-13*k,hy-28*k],[xs+4*k,hy-14*k],[xs+4*k,hy]],z-2,C.notte,{t:3});
-    top=top+bob;
-    /* tela: chiusa a fuso, aperta a cupola con il bordo a festoni */
-    const o=ombr, n=12, Wc=(300*o+34*(1-o))*k, Hc=(110*o+30*(1-o))*k, base=top-(1-o)*200*k, pts=[];
-    for(let i=0;i<=n;i++){const t=i/n, x=(t-.5)*Wc, y=base+Hc*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)))+ (1-o)*200*k*(1-Math.abs(2*t-1)); pts.push([xb+x,y]);}
-    for(let i=n;i>=0;i--){const t=i/n, x=(t-.5)*Wc, y=base-(i%2?0:14*o*k)*(i>0&&i<n?1:0); pts.push([xb+x,y]);}
-    card(pts,z+8,C.medio);
-    ctx.strokeStyle='rgba(13,31,61,.35)'; ctx.lineWidth=Math.max(1,1.6*s*k); ctx.beginPath();
-    for(const t of [.25,.5,.75]){const x=(t-.5)*Wc; ctx.moveTo(...P(xb,base+Hc,z+8.1)); ctx.lineTo(...P(xb+x,base,z+8.1));} ctx.stroke();
-    card(rect(xb-3*k,base+Hc,xb+3*k,base+Hc+16*k),z+8,C.notte,{t:0});
-    ombW=Wc; ombY=base; ombH=Hc;
+    /* asta e manico a J: una sola linea */
+    const r=14*k, pts=[[xb,tip+18*k],[xb,hyb]]; for(let i=0;i<=10;i++){const th=i/10*Math.PI; pts.push([xb-r+r*Math.cos(th),hyb-r*Math.sin(th)]);} pts.push([xb-2*r,hyb+8*k]);
+    ctx.shadowColor='rgba(13,31,61,.16)'; ctx.shadowBlur=12*s*DPR; ctx.shadowOffsetY=4*s*DPR;
+    ctx.strokeStyle=C.notte; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=Math.max(2,7*k*s);
+    ctx.beginPath(); pts.forEach((q,i)=>{const p=P(q[0],q[1],z); i?ctx.lineTo(...p):ctx.moveTo(...p);}); ctx.stroke();
+    ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+    if(o<.5){
+      /* chiuso: un fuso stretto attorno all'asta, si gonfia appena quando sta per aprirsi */
+      const y0=hyb+56*k, y1=tip, g=1+o*1.6, L=[],Rr=[];
+      for(let i=0;i<=12;i++){const t=i/12, w=(t<.3?6+28*(t/.3):34-30*((t-.3)/.7))*k*g*.5; const y=y0+(y1-y0)*t; L.push([xb-w,y]); Rr.push([xb+w,y]);}
+      card(L.concat(Rr.reverse()),z+8,C.medio,{t:4});
+      ctx.strokeStyle='rgba(13,31,61,.3)'; ctx.lineWidth=Math.max(1,1.4*s*k); ctx.beginPath(); ctx.moveTo(...P(xb,y0+(y1-y0)*.12,z+8.1)); ctx.lineTo(...P(xb,y1-6*k,z+8.1)); ctx.stroke();
+      ombW=0;
+    } else {
+      /* aperto: cupola con il bordo a festoni */
+      const q=(o-.5)/.5, n=12, Wc=(110+190*q)*k, Hc=(70+40*q)*k, base=tip-Hc, P2=[];
+      for(let i=0;i<=n;i++){const t=i/n; P2.push([xb+(t-.5)*Wc,base+Hc*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)))]);}
+      for(let i=n;i>=0;i--){const t=i/n; P2.push([xb+(t-.5)*Wc,base-((i%2||i===0||i===n)?0:14*q*k)]);}
+      card(P2,z+8,C.medio);
+      ctx.strokeStyle='rgba(13,31,61,.32)'; ctx.lineWidth=Math.max(1,1.6*s*k); ctx.beginPath();
+      for(const t of [.25,.5,.75]){ctx.moveTo(...P(xb,tip,z+8.1)); ctx.lineTo(...P(xb+(t-.5)*Wc,base,z+8.1));} ctx.stroke();
+      ombX=xb; ombW=Wc; ombY=base; ombH=Hc;
+    }
   }
   let SAG=[];
   const LAY=[{z:-90,c:C.p1,f:1,o:0},{z:-10,c:C.p2,f:.8,o:1.7},{z:70,c:C.p3,f:.52,o:3.1}];
@@ -136,7 +154,7 @@
   /* le scritte in alto: l'HTML resta per l'accessibilità ma è trasparente, qui si disegnano parola per parola */
   const cvT=document.getElementById('modello-testo'), ctT=cvT&&cvT.getContext('2d'); let PAR=[], voceT=0;
   function parole(){ if(!cvT) return; PAR=[]; const rs=sez.getBoundingClientRect();
-    for(const el of document.querySelectorAll('.mod-testo h1,.mod-voce')){ const cs=getComputedStyle(el), font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, col=el.classList.contains('mod-voce')?(el.dataset.fase==='vedi'?C.notte:C.medio):C.notte;
+    for(const el of document.querySelectorAll('.mod-testo h1,.mod-testo h2,.mod-voce')){ const cs=getComputedStyle(el), font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, col=el.classList.contains('mod-voce')?(el.dataset.fase==='vedi'?C.notte:C.medio):C.notte;
       ctT.font=font; const asc=ctT.measureText('Hg').fontBoundingBoxAscent||parseFloat(cs.fontSize)*.8;
       const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const re=/\S+/g; let m; while((m=re.exec(n.data))){ const rg=document.createRange(); rg.setStart(n,m.index); rg.setEnd(n,m.index+m[0].length); const b=rg.getClientRects()[0]; if(!b) continue;
         PAR.push({t:m[0],x:b.left-rs.left,y:b.top-rs.top+asc,font,col,ls:cs.letterSpacing,voce:el.classList.contains('mod-voce')}); }}}}
@@ -149,7 +167,7 @@
   function draw(){
     camera(); cr=Math.cos(rot); sr=Math.sin(rot); SAG=[];
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-    sfondo();
+    sfondo(); fondali();
     nuvola(LAY[0]); pioggia(-60,0); cresta(); nuvola(LAY[1]); pioggia(0,1);
     basilico(); ombrello(); nuvola(LAY[2]); pioggia(100,2);
     nome('Liguria','zona protetta',-1); nome('Lombardia','zona di compensazione',1);
@@ -162,8 +180,8 @@
     cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); if(cvT){cvT.width=cv.width; cvT.height=cv.height;}
     tel=W<700; s=W/1000; VF=tel?3.2:1.9;
     BW=tel?1120:1160;
-    const yC=-H*.03, yB=H*.97; X0=-BW/2; X1=BW/2; BH=(yB-yC)/s; PV.y=PL;
-    ps=cl((BH-PL)*(tel?.42:.68)/440,.5,1.6);
+    const yC=-H*.03, yB=H*(tel?.86:.97); X0=-BW/2; X1=BW/2; BH=(yB-yC)/s; PV.y=PL;
+    ps=cl((BH-PL)*(tel?.5:.68)/440,.5,1.6);
     F=s*DIST; cx=W/2; cy=(yC+yB)/2;
     parole(); if(!raf) draw();
   }
