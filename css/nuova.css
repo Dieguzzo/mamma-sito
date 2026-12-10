@@ -103,7 +103,7 @@ body.nuova{
 .nuova .ambient path{stroke:var(--blu-medio);stroke-opacity:.16}
 .nuova .reg.c{fill:#fff}
 .nuova .pin .disc{stroke-width:1.5}
-.n-nubi circle{fill:var(--blu-chiaro);opacity:.86;mix-blend-mode:multiply;pointer-events:none}
+.n-nubi circle{fill:var(--blu-chiaro);fill-opacity:.82;stroke:#fff;stroke-width:1.5;pointer-events:none}
 .n-gocce circle{fill:var(--blu-medio);pointer-events:none}
 .nuova #flows{transition:opacity 400ms ease}
 .nuova .n-senza #flows,.nuova .n-senza .n-gocce{opacity:0}
@@ -137,7 +137,7 @@ body.nuova{
 .z-comp-f{fill:#fff}
 .z-diag path{stroke:var(--notte);stroke-opacity:.22;stroke-width:12;fill:none}
 .z-comp-b{fill:none;stroke:var(--notte);stroke-width:2}
-.n-nube{mix-blend-mode:multiply;fill:var(--blu-chiaro);transform:translateX(calc(var(--p-x,0) * 280px))}
+.n-nube{fill:var(--blu-chiaro);fill-opacity:.85;transform:translateX(calc(var(--p-x,0) * 280px))}
 .n-nube circle{fill:inherit}
 .n-freccia{fill:none;stroke:var(--notte);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p-frec,0))}
 .n-punta{fill:none;stroke:var(--notte);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:clamp(0,calc((var(--p-frec,0) - .9) * 10),1)}
