@@ -156,6 +156,22 @@
   } else blocchi.forEach(b=>b.classList.add('in'));
 
 
+  /* 3b. bollino e numeri: la sezione resta ferma e le card scorrono di lato mentre si scende,
+        uscendo dallo schermo a sinistra. Senza movimento si scorre la fila a mano. */
+  const sc=document.querySelector('.n-scorre');
+  if(sc){
+    const pista=sc.querySelector('.sc-pista'), barra=sc.querySelector('.sc-barra');
+    let corsa=0, rq=0;
+    const misura=()=>{const ul=pista.lastElementChild.getBoundingClientRect().right-pista.getBoundingClientRect().left; corsa=Math.max(0,Math.ceil(ul+parseFloat(getComputedStyle(pista).paddingLeft)-document.documentElement.clientWidth)); sc.style.setProperty('--corsa',corsa+'px'); muovi();};
+    const muovi=()=>{rq=0; if(sc.classList.contains('fermo')) return; const t=-sc.getBoundingClientRect().top, p=corsa?Math.min(1,Math.max(0,t/corsa)):0;
+      pista.style.transform=`translate3d(${(-p*corsa).toFixed(1)}px,0,0)`; barra.style.setProperty('--p',p.toFixed(4));};
+    const fermo=matchMedia('(prefers-reduced-motion: reduce)');
+    const modo=()=>{sc.classList.toggle('fermo',fermo.matches); pista.style.transform=''; misura();};
+    fermo.addEventListener?.('change',modo); modo();
+    addEventListener('scroll',()=>{if(!rq) rq=requestAnimationFrame(muovi);},{passive:true});
+    addEventListener('resize',misura); document.fonts?.ready.then(misura); addEventListener('load',misura);
+  }
+
   /* 4. menu ad anelli. Dal pulsante tondo gli anelli si allargano uno dopo l'altro, come la texture
         delle zone protette, e ogni anello è una pagina del sito. Il testo corre lungo l'anello. */
   const btn=document.getElementById('anelli-btn'), menu=document.getElementById('n-menu');
