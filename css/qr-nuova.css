@@ -1,0 +1,76 @@
+/* Pagine del QR, nuova versione (prova). Mappa a tutto schermo con il volo della camera,
+   poi un foglio con il prodotto e le storie da scorrere di lato. Palette della nuova home. */
+:root{--notte:#0D1F3D;--medio:#2A4199;--vivo:#3A5FE0;--blu:#466FF6;--giallo:#F7E469;--verde:#82BE46;--testo2:#3A4A5E;--linea:#D9DCE1;--fondo:#E9EDF3;
+  --ease-out:cubic-bezier(.23,1,.32,1);--r:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--notte);font-family:semplicitapro,system-ui,sans-serif;font-size:16px;line-height:1.45}
+a{color:var(--medio)}
+.salta{position:absolute;left:-999px}.salta:focus{left:12px;top:12px;z-index:50;background:#fff;padding:8px 12px;border-radius:8px}
+
+.v{position:relative;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y}
+#v-mappa{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v-testa{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+.v-marchio{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 2px 10px rgba(13,31,61,.1);text-decoration:none}
+.v-marchio img.logo{width:28px;height:28px}.v-marchio img.lt{height:13px;width:auto}
+.v-ok{display:inline-flex;align-items:center;gap:6px;background:var(--notte);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.v-ok svg{width:18px;height:18px}
+.v-titolo{position:absolute;z-index:2;left:16px;right:16px;top:calc(max(14px,env(safe-area-inset-top)) + 60px);transition:opacity .4s ease,transform .6s var(--ease-out)}
+.v-titolo p{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--testo2)}
+.v-titolo h1{margin:0;font-size:clamp(30px,8.6vw,56px);line-height:1;letter-spacing:-.03em;max-width:12ch}
+.v-salta{position:absolute;z-index:3;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);border:0;background:#fff;color:var(--notte);font:700 14px/1 semplicitapro,system-ui,sans-serif;border-radius:999px;padding:12px 18px;box-shadow:0 2px 10px rgba(13,31,61,.12);cursor:pointer;transition:opacity .3s ease}
+.aperto .v-salta{opacity:0;pointer-events:none}
+
+/* il foglio con il prodotto e le storie */
+.v-foglio{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:18px 0 max(16px,env(safe-area-inset-bottom));background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(13,31,61,.12);transform:translateY(104%);transition:transform .7s var(--ease-out)}
+.aperto .v-foglio{transform:none}
+.v-prodotto{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 16px}
+.v-prodotto .foto{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--fondo)}
+.v-prodotto b{display:block;font-size:18px;line-height:1.15}
+.v-prodotto small{display:block;font-size:14px;color:var(--testo2);margin-top:2px}
+.v-prodotto .bol{width:54px;height:54px;filter:drop-shadow(0 3px 8px rgba(13,31,61,.2))}
+.v-barra{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.v-segni{display:flex;gap:4px;flex:1}
+.v-segni button{flex:1;border:0;padding:10px 0;background:none;cursor:pointer}
+.v-segni i{display:block;height:3px;border-radius:2px;background:var(--linea);transition:background .2s ease}
+.v-segni button[aria-current="true"] i{background:var(--notte)}
+.v-conta{font-size:13px;font-weight:700;color:var(--testo2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-frecce{display:none;gap:6px}
+.v-frecce button{width:36px;height:36px;border-radius:50%;border:0;background:var(--notte);color:#fff;display:grid;place-items:center;cursor:pointer}
+.v-frecce button:active{transform:scale(.95)}
+.v-frecce svg{width:16px;height:16px;stroke-width:2}.v-prec svg{transform:rotate(180deg)}
+.v-storie{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 44px);column-gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.v-storie::-webkit-scrollbar{display:none}
+.v-storia{scroll-snap-align:start;background:var(--fondo);border-radius:var(--r);padding:18px 18px 20px;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.v-storia h2{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+.v-storia p{margin:0;font-size:16px;line-height:1.45;color:var(--notte)}
+.v-storia .nota{font-size:14px;color:var(--testo2)}
+.v-dati{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.v-dati dt{color:var(--testo2)}.v-dati dd{margin:0;font-weight:700}
+.v-cifre{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.v-cifre li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:12px;font-size:15px}
+.v-cifre b{font-size:24px;line-height:1;letter-spacing:-.02em;min-width:2.6em;font-variant-numeric:tabular-nums}
+.v-cifre li.data b{font-size:15px;letter-spacing:0;min-width:0}
+.v-chi{display:flex;align-items:center;gap:12px}
+.v-chi span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--notte);color:#fff;font-weight:700}
+.v-chi small{display:block;color:var(--testo2);font-size:14px}
+.v-link{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.v-link a{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea);font-weight:700;text-decoration:none}
+.v-link svg{width:18px;height:18px}
+.v-prodotti{display:flex;flex-wrap:wrap;gap:6px}.v-prodotti span{background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.v-piede{padding:24px 16px 32px;font-size:13px;color:var(--testo2);background:var(--fondo)}
+.v-piede p{margin:0 0 6px;max-width:60ch}
+.v-piede a{color:var(--testo2)}
+:focus-visible{outline:3px solid var(--medio);outline-offset:2px}
+
+@media (min-width:900px){
+  .v-titolo{left:40px;right:auto;top:96px}
+  .v-testa{padding:20px 24px 0}
+  .v-foglio{left:auto;right:24px;top:auto;bottom:24px;width:440px;border-radius:22px;transform:translateX(calc(100% + 40px));padding-top:20px}
+  .v-storie{grid-auto-columns:100%}
+  .v-storia{min-height:300px}
+  .v-frecce{display:flex}
+  .v-salta{left:calc((100% - 460px) / 2)}
+}
+@media (max-height:700px) and (max-width:899px){.v-storia{min-height:200px}.v-titolo h1{font-size:30px}}
+@media (prefers-reduced-motion: reduce){.v-foglio,.v-titolo{transition:none}}
