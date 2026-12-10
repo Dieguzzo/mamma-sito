@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMMA · Agenzia per il Monitoraggio Atmosferico e la Modifica Meteorologica Ambientale</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/favicon-32-scuro.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<meta name="description" content="MAMMA programma il clima per proteggere il Made in Italy agroalimentare. Progetto di speculative design, Politecnico di Milano.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
+<link rel="stylesheet" href="../css/mamma.css">
+<link rel="stylesheet" href="../css/nuova.css">
+</head>
+<body class="nuova">
+<div class="slim"><div class="wrap"><span>Repubblica Italiana · Agenzia MAMMA</span><div class="slim-r"><span>ITA</span><a class="area" href="../area-riservata/"><span data-icon="utente"></span>Area riservata</a></div></div></div>
+<header class="head"><div class="wrap">
+  <div class="brandrow">
+    <a class="brand" href="#home" aria-label="MAMMA, vai alla home"><span class="logo"><img src="../assets/logo.svg" alt="" width="56" height="56"></span><span class="nome"><span class="lt"><img src="../assets/logotipo-semplice.svg" alt="MAMMA" height="19"></span><small>Agenzia per il Monitoraggio Atmosferico<br>e la Modifica Meteorologica Ambientale</small></span></a>
+    <a class="cerca" href="?cerca" aria-label="Cerca un comune">Cerca <span data-icon="lente"></span></a>
+    <button class="apri-menu" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Apri il menu" onclick="const h=this.closest('.head'),a=h.classList.toggle('aperto');this.setAttribute('aria-expanded',a);this.setAttribute('aria-label',a?'Chiudi il menu':'Apri il menu')"><span data-icon="menu"></span></button>
+  </div>
+  <nav class="main" id="nav-main" aria-label="Principale" onclick="this.closest('.head').classList.remove('aperto')"><a href="../agenzia/chi-siamo/">L'Agenzia</a><a href="#zone-e-interventi" data-nav="zone">Zone e interventi</a><a href="../bollino/">Bollino e prodotti</a><a href="../servizi/preavvisi/">Servizi</a><a href="../trasparenza/">Trasparenza</a></nav>
+</div></header>
+
+<main class="page" id="p-home" data-page="home">
+  <section class="n-hero">
+    <div class="n-forme" aria-hidden="true"><i class="f f-giallo"></i><i class="f f-blu"></i><i class="f f-medio"></i></div>
+    <div class="wrap n-hero-in">
+      <h1 class="n-titolo"><span class="riga"><span>Il clima cambia,</span></span><span class="riga"><span><em>MAMMA</em> ti informa.</span></span></h1>
+      <p class="lead">MAMMA programma il meteo per proteggere il patrimonio agroalimentare italiano. Cerca il tuo comune e scopri cosa succede oggi da te.</p>
+      <div class="search">
+        <label for="qh" class="vh">Il tuo comune</label>
+        <div class="field">
+          <div class="input">
+            <svg viewBox="0 0 24 24" fill="none" data-icon="pin"></svg>
+            <input class="q" id="qh" type="text" placeholder="Inserisci il tuo comune" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggh" aria-autocomplete="list">
+          </div>
+          <button class="btn go">Cerca</button>
+        </div>
+        <ul class="suggest sugg" id="suggh" role="listbox" hidden></ul>
+        <div class="hint">Prova con Milano, Genova o Pachino</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="n-ticker" role="region" aria-label="Interventi di oggi in Italia">
+    <div class="n-track"><div class="n-giro"><span class="tk-oggi">Oggi · mercoledì 18 novembre 2037</span><i class="tk-pt" aria-hidden="true"></i><span>Liguria <i class="tk-fr" data-icon="freccia"></i> Lombardia <b>70%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Sicilia <i class="tk-fr" data-icon="freccia"></i> Sardegna <b>80%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Campania <i class="tk-fr" data-icon="freccia"></i> Basilicata <b>65%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Puglia <i class="tk-fr" data-icon="freccia"></i> Molise <b>60%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Veneto <i class="tk-fr" data-icon="freccia"></i> Friuli-Venezia Giulia <b>55%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Lazio <i class="tk-fr" data-icon="freccia"></i> Abruzzo <b>75%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Specchi solari attivi a Pachino <b>06:40–17:10</b></span><i class="tk-pt" aria-hidden="true"></i><span>Razzi antigrandine sul Pollino alle <b>16:00</b></span><i class="tk-pt" aria-hidden="true"></i><span>Grandinata di compensazione a Milano sabato 21 <b>16:00–16:30</b></span><i class="tk-pt" aria-hidden="true"></i></div><div class="n-giro" aria-hidden="true"><span class="tk-oggi">Oggi · mercoledì 18 novembre 2037</span><i class="tk-pt" aria-hidden="true"></i><span>Liguria <i class="tk-fr" data-icon="freccia"></i> Lombardia <b>70%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Sicilia <i class="tk-fr" data-icon="freccia"></i> Sardegna <b>80%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Campania <i class="tk-fr" data-icon="freccia"></i> Basilicata <b>65%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Puglia <i class="tk-fr" data-icon="freccia"></i> Molise <b>60%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Veneto <i class="tk-fr" data-icon="freccia"></i> Friuli-Venezia Giulia <b>55%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Lazio <i class="tk-fr" data-icon="freccia"></i> Abruzzo <b>75%</b> di pioggia spostata</span><i class="tk-pt" aria-hidden="true"></i><span>Specchi solari attivi a Pachino <b>06:40–17:10</b></span><i class="tk-pt" aria-hidden="true"></i><span>Razzi antigrandine sul Pollino alle <b>16:00</b></span><i class="tk-pt" aria-hidden="true"></i><span>Grandinata di compensazione a Milano sabato 21 <b>16:00–16:30</b></span><i class="tk-pt" aria-hidden="true"></i></div></div>
+  </div>
+
+  <section class="oggi n-oggi" id="oggi"><div class="wrap">
+    <div class="oggi-head"><h2 class="n-h2">Oggi in Italia</h2><a href="#zone-e-interventi">Apri la mappa completa<span class="chev" data-icon="chevron"></span></a></div>
+    <div class="oggi-grid">
+      <div class="slot" data-slot="home"></div>
+      <aside class="side"><div class="stato"><i></i><span class="statoTxt">Interventi di oggi · aggiornato alle 10:40</span></div><div class="detail"></div></aside>
+    </div>
+  </div></section>
+
+  <section class="n-scena" id="come-funziona" aria-labelledby="t-scena">
+    <div class="n-scena-in">
+      <div class="wrap n-scena-grid">
+        <div class="n-passi">
+          <h2 class="n-h2" id="t-scena">Come lavora MAMMA</h2>
+          <ol>
+            <li data-passo="0"><b>Il sole resta dove nasce il Made in Italy.</b><span>Nelle zone protette MAMMA garantisce il bel tempo con specchi solari e razzi antigrandine.</span></li>
+            <li data-passo="1"><b>La pioggia va dove pesa meno.</b><span>Con il cloud seeding le nuvole si scaricano prima, nelle zone di compensazione.</span></li>
+            <li data-passo="2"><b>Dove si incontrano, cresce il raccolto.</b><span>Nel 2037 sono 412.000 gli ettari coltivati sotto protezione.</span></li>
+          </ol>
+          <a class="n-link" href="../agenzia/come-interveniamo/">Come interveniamo<span class="chev" data-icon="chevron"></span></a>
+        </div>
+        <div class="n-palco" aria-hidden="true">
+          <div class="n-cerchio n-sole"><span>sole garantito</span></div>
+          <div class="n-cerchio n-pioggia"><span>pioggia spostata</span></div>
+          <span class="n-raccolto">raccolto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="n-servizi" aria-labelledby="t-servizi"><div class="wrap">
+    <h2 class="n-h2" id="t-servizi">Servizi per cittadini e imprese</h2>
+    <a class="n-riga" href="../servizi/preavvisi/"><span class="t">Preavvisi nel tuo comune</span><span class="d">Un avviso 72 ore prima di ogni intervento programmato, via app, email o SMS.</span><span class="fr" data-icon="freccia"></span></a>
+    <a class="n-riga" href="../bollino/#t-verifica"><span class="t">Verifica un prodotto</span><span class="d">Inserisci il lotto o inquadra il QR sull’etichetta per conoscere la storia climatica del prodotto.</span><span class="fr" data-icon="freccia"></span></a>
+    <a class="n-riga" href="../servizi/segnalazioni/"><span class="t">Segnalazioni e reclami</span><span class="d">Segnala un problema legato a come è stato eseguito un intervento nel tuo comune.</span><span class="fr" data-icon="freccia"></span></a>
+    <a class="n-riga" href="../area-riservata/"><span class="t">Area riservata</span><span class="d">Per produttori e distribuzione. Calendario di zona, protocolli, contributi e certificazioni.</span><span class="fr" data-icon="freccia"></span></a>
+  </div></section>
+
+  <section class="n-mosaico" aria-label="Bollino e numeri di MAMMA"><div class="wrap n-griglia">
+    <a class="n-blocco b-bollino" href="../bollino/">
+      <h2>Come si legge il bollino</h2>
+      <p>Sull'etichetta di frutta e verdura trovi una lettera. Ti dice quanta protezione climatica ha avuto quel prodotto prima di arrivare sul banco.</p>
+      <span class="n-vai">Scopri le classi<span class="chev" data-icon="chevron"></span></span>
+      <img src="../assets/bollini/a.webp" alt="Bollino MAMMA in classe A" width="480" height="480">
+    </a>
+    <div class="n-blocco b-giallo"><p class="n-num"><span>412.000</span></p><p class="n-cosa">ettari coltivati sotto protezione</p></div>
+    <div class="n-blocco b-blu"><p class="n-num"><span>99,6%</span></p><p class="n-cosa">degli interventi programmati è riuscito</p></div>
+    <div class="n-blocco b-verde"><p class="n-num"><span>72 ore</span></p><p class="n-cosa">di preavviso medio prima di ogni intervento</p></div>
+    <div class="n-blocco b-notte"><p class="n-num"><span>1.240</span></p><p class="n-cosa">interventi programmati nel 2037</p></div>
+    <a class="n-blocco b-app" href="../app/"><img src="../assets/icona-app.webp" alt="" width="64" height="64"><p class="n-cosa"><b>L'app MAMMA</b>Con il widget vedi subito cosa è garantito oggi nel tuo comune.</p><span class="n-vai">Scopri l'app<span class="chev" data-icon="chevron"></span></span></a>
+  </div></section>
+
+  <section class="n-notizie" aria-labelledby="t-notizie"><div class="wrap">
+    <div class="n-notizie-testa"><h2 class="n-h2" id="t-notizie">Notizie e comunicati</h2><a href="../notizie/">Tutte le notizie<span class="chev" data-icon="chevron"></span></a></div>
+    <div class="n-colonne">
+      <article><h3><a href="../notizie/calendario-dicembre/">Il calendario di dicembre esce giovedì 19 novembre</a></h3><p>Da giovedì il programma degli interventi di dicembre sarà consultabile per ogni comune delle zone di compensazione.</p><time datetime="2037-11-17">17 novembre 2037</time></article>
+      <article><h3><a href="../notizie/pachino-classe-a/">Pomodoro di Pachino IGP in classe A per il terzo anno</a></h3><p>Grazie agli specchi solari la raccolta autunnale si è svolta senza interruzioni in tutte le aziende della zona.</p><time datetime="2037-11-14">14 novembre 2037</time></article>
+      <article><h3><a href="../notizie/contributo-2038/">Contributo di compensazione 2038, domande aperte</a></h3><p>Le aziende agricole delle zone di compensazione possono presentare domanda dall’area riservata entro il 31 gennaio.</p><time datetime="2037-11-07">7 novembre 2037</time></article>
+    </div>
+  </div></section>
+</main>
+<main class="page" id="p-zone" data-page="zone"><div class="wrap">
+  <section class="intro">
+    <div class="crumbs"><a href="#home">Home</a> / Zone e interventi</div>
+    <h1>Dove interviene MAMMA oggi</h1>
+    <p>Nelle zone protette MAMMA garantisce il bel tempo. Le zone di compensazione ricevono la pioggia spostata dalle zone protette. Cerca il tuo comune o seleziona una regione per vedere cosa succede da te.</p>
+  </section>
+  <section class="stage">
+    <aside class="panel" aria-label="Ricerca e dettaglio">
+      <div class="search">
+        <label for="qz">Il tuo comune</label>
+        <div class="field">
+          <div class="input">
+            <svg viewBox="0 0 24 24" fill="none" data-icon="pin"></svg>
+            <input class="q" id="qz" type="text" placeholder="Inserisci il tuo comune" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggz" aria-autocomplete="list">
+          </div>
+          <button class="btn go">Cerca</button>
+        </div>
+        <ul class="suggest sugg" id="suggz" role="listbox" hidden></ul>
+        <div class="hint">Prova con Milano, Genova o Pachino</div>
+      </div>
+      <div class="stato"><i></i><span class="statoTxt">Interventi di oggi · aggiornato alle 10:40</span></div>
+      <div class="detail"></div>
+      <div class="legend" aria-label="Legenda">
+        <div><svg viewBox="0 0 26 16"><rect width="26" height="16" fill="#DBE64C"/><g fill="none" stroke="#6B7682" stroke-opacity=".7" stroke-width=".8"><circle cx="13" cy="8" r="3"/><circle cx="13" cy="8" r="6"/><circle cx="13" cy="8" r="9"/><circle cx="13" cy="8" r="12"/></g><rect x=".5" y=".5" width="25" height="15" fill="none" stroke="#001F3F"/></svg>Zona protetta</div>
+        <div><svg viewBox="0 0 26 16"><defs><clipPath id="lc"><rect width="26" height="16"/></clipPath></defs><rect width="26" height="16" fill="#fff"/><g clip-path="url(#lc)" stroke="#6B7682" stroke-opacity=".7" stroke-width=".8"><path d="M-4 16 12 0M2 16 18 0M8 16 24 0M14 16 30 0M20 16 36 0"/></g><rect x=".5" y=".5" width="25" height="15" fill="none" stroke="#001F3F"/></svg>Zona di compensazione</div>
+        <div><svg viewBox="0 0 26 16"><defs><linearGradient id="lg1" gradientUnits="userSpaceOnUse" x1="2" y1="8" x2="22" y2="8"><stop offset="0" stop-color="#1E488F" stop-opacity="0"/><stop offset="1" stop-color="#1E488F"/></linearGradient></defs><path d="M2 8H22" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/><path d="M18 4 22 8 18 12" fill="none" stroke="#1E488F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Maltempo spostato</div>
+        <div><svg viewBox="0 0 26 22" style="height:22px"><circle cx="13" cy="10" r="9.5" fill="#fff" stroke="#001F3F"/><g transform="translate(6.5 3.5) scale(.54)" fill="none" color="#001F3F" data-li="seeding"></g></svg>Cloud seeding</div>
+        <div><svg viewBox="0 0 26 22" style="height:22px"><circle cx="13" cy="10" r="9.5" fill="#fff" stroke="#001F3F"/><g transform="translate(6.5 3.5) scale(.54)" fill="none" color="#001F3F" data-li="specchio"></g></svg>Specchi solari</div>
+        <div><svg viewBox="0 0 26 22" style="height:22px"><circle cx="13" cy="10" r="9.5" fill="#fff" stroke="#001F3F"/><g transform="translate(6.5 3.5) scale(.54)" fill="none" color="#001F3F" data-li="razzo"></g></svg>Razzi antigrandine</div>
+
+      </div>
+    </aside>
+    <div class="slot" data-slot="zone">
+    <div class="viewer" id="viewer">
+      <svg class="waves" aria-hidden="true"><defs><pattern id="wv" width="28" height="11" patternUnits="userSpaceOnUse"><path d="M0 6 Q7 3.6 14 6 T28 6" fill="none" stroke="#DFE3D4" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#wv)"/></svg>
+      <svg id="map" role="img" aria-label="Mappa d'Italia con zone protette, zone di compensazione e flussi di maltempo spostati da MAMMA">
+        <defs id="defs">
+          <filter id="organico" x="-40%" y="-40%" width="180%" height="180%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="2.2"/>
+          </filter>
+        </defs>
+        <g id="ambient" class="ambient"></g>
+        <g id="regions"></g>
+        <g id="patterns" class="pattern-layer"></g>
+        <g id="masses" filter="url(#organico)"></g>
+        <g id="borders"></g>
+        <g id="flows"></g>
+        <g id="pins"></g>
+      </svg>
+      <div class="ui tl"><div class="card stato-map"><i></i>Interventi di oggi · aggiornato alle 10:40</div></div>
+      <div class="ui trt"><button class="card toggle" id="all" aria-pressed="false"><span class="tr"></span>Mostra tutti gli interventi in Italia</button></div>
+      <div class="ui tr"><div class="card zoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">−</button></div></div>
+      <div class="ui br"><div class="card intens" id="intens"><p>Intensità delle perturbazioni</p><div class="bar"></div><div class="val"><span>1</span><span>10</span><span>25</span><span>50+ km/h</span></div></div></div>
+      <div class="tip-r" id="tip"></div>
+      <div class="zhint" id="zhint">Tieni premuto Ctrl e usa la rotella per avvicinare la mappa</div>
+    </div>
+    </div>
+  </section>
+</div></main>
+
+<footer class="piede"><div class="wrap">
+  <div class="ente">
+    <a class="marchio" href="./" aria-label="MAMMA, vai alla home"><img src="../assets/marchio-m.svg" alt="" width="44" height="44"><img class="lt" src="../assets/logotipo-semplice.svg" alt="MAMMA" height="18"></a>
+    <p>Agenzia per il Monitoraggio Atmosferico<br>e la Modifica Meteorologica Ambientale</p>
+    <small>© 2037 MAMMA · Società a servizio della Repubblica Italiana</small>
+  </div>
+  <nav aria-label="Agenzia"><span class="etichetta">Agenzia</span><a href="../agenzia/chi-siamo/">Chi siamo</a><a href="../agenzia/come-interveniamo/">Come interveniamo</a><a href="#zone-e-interventi">Zone e interventi</a><a href="../bollino/">Bollino e prodotti</a><a href="../notizie/">Notizie e comunicati</a></nav>
+  <nav aria-label="Servizi"><span class="etichetta">Servizi</span><a href="../servizi/preavvisi/">Preavvisi</a><a href="../servizi/segnalazioni/">Segnalazioni e reclami</a><a href="../area-riservata/">Area riservata</a><a href="../app/">App MAMMA</a><a href="../domande-frequenti/">Domande frequenti</a><a href="../contatti/">Contatti</a></nav>
+  <nav aria-label="Note"><span class="etichetta">Note</span><a href="../trasparenza/">Amministrazione trasparente</a><a href="../note/accessibilita/">Accessibilità</a><a href="../note/privacy/">Privacy</a><a href="../note/cookie/">Cookie</a><a href="../note/note-legali/">Note legali</a><a href="../mappa-del-sito/">Mappa del sito</a></nav>
+</div><div class="wrap scenario">Progetto di speculative design · Politecnico di Milano · i dati sono di scenario</div></footer>
+<script src="../js/icone.js"></script>
+<script src="../js/mappa.js"></script>
+<script src="../js/nuova.js"></script>
+</body>
+</html>
