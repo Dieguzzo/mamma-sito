@@ -49,10 +49,11 @@
 
   /* ---------- disegno ---------- */
   function sfondo(){
-    path(rect(X0,0,X1,BH),Z0); ctx.fillStyle='rgba(220,228,253,.38)'; ctx.fill();
-    /* fondo bagnato o asciutto */
-    ctx.beginPath(); for(const [x,z] of [[X0,Z0],[0,Z0],[0,Z1+900],[X0,Z1+900]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath(); ctx.fillStyle=mix(C.carta,'#C4D2F7',wetL*.85); ctx.fill();
-    ctx.beginPath(); for(const [x,z] of [[0,Z0],[X1,Z0],[X1,Z1+900],[0,Z1+900]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath(); ctx.fillStyle=mix(C.carta,'#C4D2F7',wetR*.85); ctx.fill();
+    if(sez.dataset.fondo==='teca'){path(rect(X0,0,X1,BH),Z0); ctx.fillStyle='rgba(220,228,253,.38)'; ctx.fill();}
+    /* pavimento in un pezzo solo: bagnato o asciutto, con il passaggio sfumato sotto la cresta */
+    ctx.beginPath(); for(const [x,z] of [[X0,Z0],[X1,Z0],[X1,Z1+900],[X0,Z1+900]]) ctx.lineTo(...P(x,PL,z)); ctx.closePath();
+    const A=P(-BW*.12,PL,0),B=P(BW*.12,PL,0), gr=ctx.createLinearGradient(A[0],A[1],B[0],B[1]);
+    gr.addColorStop(0,mix(C.carta,'#C4D2F7',wetL*.85)); gr.addColorStop(1,mix(C.carta,'#C4D2F7',wetR*.85)); ctx.fillStyle=gr; ctx.fill();
   }
   function collina(x0,x1,amp,z,col,o=0){const HH=Math.min(BH-PL,640), pts=[[x0,PL]]; for(let x=x0;x<=x1;x+=10){const t=(x-x0)/(x1-x0); pts.push([x,PL+HH*amp*Math.pow(Math.sin(Math.PI*t),1.3)*(1+.12*Math.sin(3*Math.PI*t+o))]);} pts.push([x1,PL]); card(pts,z,col,{t:4,sh:false});}
   function fondali(){const HH=Math.min(BH-PL,640);
@@ -133,11 +134,11 @@
     for(let x=X0;x<=X1;x+=8){const hh=hx(x)*L.f; const lobo=hh>3?Math.abs(Math.sin(x*.026+L.o+tt*.45))*Math.min(tel?44:26,hh*.42):0; pts.push([x,top-Math.max(0,hh*VF+lobo)]);}
     pts.push([X1,top]); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)}); if(L===LAY[2]) SAG.push(pts.map(q=>P(q[0],q[1],L.z)));}
   function pioggia(z,j){const tt=(performance.now()-t0)/1000, gg=moto?a-rot:0, dx=Math.sin(gg), dy=-Math.cos(gg);
-    ctx.strokeStyle='rgba(58,95,224,.7)'; ctx.lineWidth=Math.max(2,2.6*s); ctx.lineCap='round'; ctx.beginPath();
-    for(let x=X0+10+j*9;x<X1;x+=26){const hh=hx(x), I=hh/(H0*BW/1000*1.6); if(I<.18) continue; const n=Math.min(1,I);
+    ctx.strokeStyle='rgba(58,95,224,.55)'; ctx.lineWidth=Math.max(2,3*s); ctx.lineCap='round'; ctx.beginPath();
+    for(let x=X0+14;x<X1;x+=(tel?54:44)){const hh=hx(x), I=hh/(H0*BW/1000*1.6); if(I<.18) continue; const n=Math.min(1,I);
       const yb=BH-4-hh*(VF-.2); let yg=PL; const cu=cupola(x); if(cu!=null) yg=Math.max(yg,cu+4);
       const span=(yb-yg)/(-dy); if(span<20) continue;
-      for(let k=0;k<4;k++){const d=(((tt*620+x*7.1+j*131)+k*span/4)%span+span)%span, d2=d+(tel?46:26)*n; if(d2>span) continue;
+      for(let k=0;k<3;k++){const d=(((tt*560+x*7.1+j*131)+k*span/3)%span+span)%span, d2=d+(tel?56:36)*n; if(d2>span) continue;
         const A=P(x+dx*d,yb+dy*d,z),B=P(x+dx*d2,yb+dy*d2,z); ctx.moveTo(...A); ctx.lineTo(...B);}}
     ctx.stroke();}
   /* il nome della regione scritto dentro la teca, sul fondo, allineato al bordo esterno */
@@ -149,7 +150,7 @@
     ctx.fillStyle='#3A4A5E'; ctx.font=`400 ${f2}px semplicitapro, "Helvetica Neue", Arial, sans-serif`; ctx.fillText(t2,0,-4);
     ctx.fillStyle=C.notte; ctx.font=`700 ${f1}px semplicitapro, "Helvetica Neue", Arial, sans-serif`; ctx.fillText(t1,0,-f2-12);
     ctx.restore();}
-  function vetro(){ path([[-BW*.28,BH],[-BW*.2,BH],[-BW*.3,PL],[-BW*.38,PL]],Z1); ctx.fillStyle='rgba(255,255,255,.14)'; ctx.fill(); }
+  function vetro(){}
 
   /* le scritte in alto: l'HTML resta per l'accessibilità ma è trasparente, qui si disegnano parola per parola */
   const cvT=document.getElementById('modello-testo'), ctT=cvT&&cvT.getContext('2d'); let PAR=[], voceT=0;
@@ -168,8 +169,8 @@
     camera(); cr=Math.cos(rot); sr=Math.sin(rot); SAG=[];
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
     sfondo(); fondali();
-    nuvola(LAY[0]); pioggia(-60,0); cresta(); nuvola(LAY[1]); pioggia(0,1);
-    basilico(); ombrello(); nuvola(LAY[2]); pioggia(100,2);
+    nuvola(LAY[0]); cresta(); nuvola(LAY[1]); pioggia(10,0);
+    basilico(); ombrello(); nuvola(LAY[2]);
     nome('Liguria','zona protetta',-1); nome('Lombardia','zona di compensazione',1);
     vetro();
     scritte();
