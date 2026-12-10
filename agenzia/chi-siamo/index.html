@@ -11,206 +11,170 @@
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
 <link rel="stylesheet" href="../../css/mamma.css">
 <link rel="stylesheet" href="../../css/pagine.css">
-<link rel="stylesheet" href="../../css/identita.css?v=202612110035">
+<link rel="stylesheet" href="../../css/identita.css?v=202612110230">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-.apertura{position:relative;height:520px;background:#0b1726 url(../../assets/foto/apertura-chi-siamo.webp) center/cover no-repeat;color:#fff;display:flex;align-items:flex-end}
-.apertura::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,19,42,.88) 0%,rgba(0,19,42,.55) 45%,rgba(0,19,42,0) 75%),linear-gradient(0deg,rgba(0,19,42,.55),rgba(0,19,42,0) 55%)}
-.apertura .wrap{position:relative;width:100%;padding-bottom:56px}
-.apertura h1{font-size:48px;line-height:54px;margin:0 0 14px;max-width:680px}
-.apertura p{margin:0;max-width:560px;font-size:17px;line-height:25px;color:rgba(255,255,255,.9)}
-.sezionenav{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--linea)}
-.sezionenav .wrap{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
+/* Chi siamo, versione a tutta larghezza (11 dicembre 2026): niente colonna dei titoli a sinistra,
+   ogni blocco mostra invece di spiegare. Riferimenti: le pagine "about" editoriali con linea del tempo
+   orizzontale (Awwwards) e il mosaico dei numeri della home. */
+.apertura{position:relative;min-height:min(78svh,720px);background:#0b1726 url(../../assets/foto/apertura-chi-siamo.webp) center/cover no-repeat;color:#fff;display:flex;align-items:flex-end}
+.apertura::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,31,61,.9) 0%,rgba(13,31,61,.55) 45%,rgba(13,31,61,0) 75%),linear-gradient(0deg,rgba(13,31,61,.6),rgba(13,31,61,0) 55%)}
+.apertura .wrap{position:relative;width:100%;padding-bottom:clamp(40px,6vw,80px)}
+.apertura h1{font-size:clamp(42px,6.2vw,100px);line-height:.98;letter-spacing:-.035em;margin:0 0 18px;max-width:13ch}
+.apertura p{margin:0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:rgba(255,255,255,.9)}
+.sezionenav{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 #E1E4E8}
+.sezionenav .wrap{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none;padding-right:max(60px,170px)}
 .sezionenav .wrap::-webkit-scrollbar{display:none}
-.sezionenav a{flex:none;white-space:nowrap}
-@media (max-width:760px){.sezionenav .wrap{gap:22px}}
-.sezionenav a{padding:16px 0 13px;font-size:15px;font-weight:600;color:var(--testo-2);text-decoration:none;border-bottom:3px solid transparent}
-.sezionenav a.on{color:var(--cielo);border-bottom-color:var(--cielo)}
-.blocco{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;padding:48px 0;border-top:1px solid var(--linea)}
-.blocco:first-of-type{border-top:0}
-.blocco>h2{margin:0;font-size:20px;line-height:26px}
-.blocco .dx{max-width:830px;display:flex;flex-direction:column;gap:20px}
-.blocco .dx>p{margin:0;font-size:16px;line-height:25px;color:var(--testo-2);max-width:720px}
-.missione{border-left:3px solid var(--cielo);padding-left:18px;margin:0;font-size:28px;line-height:34px;font-weight:700}
-.viaggio{padding:24px 28px}
-.viaggio h3{margin:0 0 16px;font-size:16px}
-.viaggio ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.viaggio li{border-top:3px solid var(--linea);padding-top:14px}
-.viaggio li:first-child{border-top-color:var(--cielo)}
-.viaggio small{font-family:var(--font-etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--testo-2)}
-.viaggio b{display:block;font-size:16px;line-height:22px;margin:6px 0 4px}
-.viaggio p{margin:0;font-size:14px;line-height:20px;color:var(--testo-2)}
-.cifre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cifre div{padding:20px 22px}
-.cifre b{display:block;font-size:26px;line-height:32px}
-.cifre span{font-size:14px;color:var(--testo-2)}
-/* linea del tempo: tre fasi con un segno diverso, spiegate dalle loro etichette */
-.tempo{list-style:none;margin:20px 0 0;padding:0}
-.tempo li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);align-items:start;gap:20px;padding:0 0 26px 38px}
-.tempo li::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--linea)}
-.tempo li:last-child::before{display:none}
-.tempo li::after{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #9AA4AF}
-.tempo li.f-stato::after{box-shadow:inset 0 0 0 2px var(--cielo)}
-.tempo li.f-mamma::after{background:var(--cielo);box-shadow:none}
-.tempo li.oggi::after{left:-1px;top:2px;width:20px;height:20px;background:var(--luce);box-shadow:inset 0 0 0 2px var(--cielo)}
-.tempo li.fase{display:block;padding-bottom:16px}
-.tempo li.fase::after{display:none}
-.tempo li.fase span{display:inline-block;font-family:var(--font-etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--cielo);background:#fff;box-shadow:inset 0 0 0 1px var(--linea);padding:4px 8px;border-radius:2px}
-.tempo li.fase.mamma span{background:var(--cielo);color:#fff}
-.tempo li.salto{display:block;padding-bottom:26px}
-.tempo li.salto::before{background:repeating-linear-gradient(var(--linea) 0 4px,transparent 4px 9px)}
-.tempo li.salto::after{display:none}
-.tempo li.salto p{font-size:14px;line-height:20px;color:var(--testo-2);font-style:italic;margin:0}
-.tempo .q{display:flex;flex-direction:column;gap:2px}
-.tempo .q b{font-size:22px;line-height:24px;font-weight:700;color:var(--cielo);margin:0}
-.tempo .q small{font-size:13px;line-height:16px;color:var(--testo-2)}
-.tempo .t b{display:block;font-size:16px;line-height:22px;margin-bottom:4px}
-.tempo .t p{margin:0;font-size:15px;line-height:23px;color:var(--testo-2)}
-.valori{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.valori div{padding:24px}
-.valori div::before{content:"";display:block;width:28px;height:4px;background:var(--luce);margin-bottom:16px}
-.valori b{display:block;font-size:19px;margin-bottom:8px}
-.valori p{margin:0;font-size:15px;line-height:22px;color:var(--testo-2)}
-.nome-mamma{display:flex;gap:28px;align-items:center;background:var(--cielo);color:#fff;border-radius:4px;padding:28px 32px}
-.nome-mamma img{width:64px;height:64px}
-.nome-mamma b{display:block;font-size:19px;margin-bottom:6px}
-.nome-mamma p{margin:0;color:rgba(255,255,255,.85);font-size:15px;line-height:22px}
-.persone{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.persona{overflow:hidden}
-.persona img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.persona div{padding:16px}
-.persona b{display:block;font-size:15px}
-.persona span{display:block;font-size:13px;line-height:18px;color:var(--testo-2)}
-.citazione{margin:8px 0 0;border-left:3px solid var(--luce);padding-left:18px}
-.citazione p{margin:0 0 6px;font-size:26px;line-height:32px;font-weight:700}
-.citazione cite{font-style:normal;font-size:14px;color:var(--testo-2)}
-.numeri4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.numeri4 div{padding:22px 24px;border-left:1px solid var(--linea)}
-.numeri4 div:first-child{border-left:0}
-.numeri4 b{display:block;font-size:26px}
-.numeri4 span{font-size:14px;color:var(--testo-2)}
-.indice{padding:24px 28px}
-.indice h3{margin:0 0 8px;font-size:18px}
-.indice p{margin:0;font-size:15px;line-height:23px;color:var(--testo-2)}
-.docs a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea);text-decoration:none;font-weight:600;color:var(--cielo)}
-.docs a span{display:flex;align-items:center;gap:12px;font-weight:400;font-size:13px;color:var(--testo-2)}
-.docs a span .ico{width:18px;height:18px;color:var(--cielo)}
-.docs a:hover{color:var(--blu)}
-@media (prefers-reduced-motion:no-preference){.rivela{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}.rivela.vista{opacity:1;transform:none}}
-@media (max-width:1000px){
- .blocco{grid-template-columns:minmax(0,1fr);gap:16px;padding:36px 0}
- .viaggio ol{grid-template-columns:repeat(2,minmax(0,1fr))}
- .persone{grid-template-columns:repeat(2,minmax(0,1fr))}
- .numeri4{grid-template-columns:repeat(2,minmax(0,1fr))}.numeri4 div:nth-child(odd){border-left:0}.numeri4 div:nth-child(n+3){border-top:1px solid var(--linea)}
-}
+.sezionenav a{flex:none;white-space:nowrap;padding:16px 0 13px;font-size:15px;font-weight:700;color:#3A4A5E;text-decoration:none;border-bottom:3px solid transparent}
+.sezionenav a.on{color:var(--notte);border-bottom-color:var(--giallo)}
+.cs{padding:clamp(64px,8vw,128px) 0;border-top:1px solid #E1E4E8}
+.cs:first-of-type{border-top:0}
+.cs h2{font-size:clamp(36px,4.6vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 clamp(28px,3.4vw,48px);max-width:16ch;text-wrap:balance}
+/* 1. chi siamo: la missione in grande, tre valori in una riga */
+.missione-g{font-size:clamp(30px,3.6vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;max-width:20ch}
+.missione-g em{font-style:normal;background:linear-gradient(transparent 62%,var(--giallo) 62%)}
+.valori3{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.valori3 li{border-top:2px solid var(--notte);padding-top:18px;font-size:17px;line-height:1.5;color:#3A4A5E}
+.valori3 b{display:block;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;color:var(--notte);margin-bottom:8px}
+.nome-m{display:flex;gap:24px;align-items:center;margin-top:clamp(40px,5vw,64px);font-size:17px;line-height:1.5;color:#3A4A5E;max-width:60ch}
+.nome-m img{width:64px;height:64px;flex:none;background:var(--notte);border-radius:50%;padding:10px}
+.nome-m b{color:var(--notte)}
+/* 2. il viaggio di un pomodoro: quattro tappe su una linea */
+.viaggio-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.viaggio-l::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:3px dashed var(--blu-medio)}
+.viaggio-l li{position:relative;padding:38px 20px 0 0}
+.viaggio-l li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--giallo);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--notte)}
+.viaggio-l li:last-child::before{background:var(--notte)}
+.viaggio-l .luogo{display:block;font-size:clamp(26px,2.6vw,40px);line-height:1;letter-spacing:-.025em;font-weight:700}
+.viaggio-l .cosa{display:block;margin-top:10px;font-size:16px;line-height:1.45;color:#3A4A5E}
+.viaggio-l .cosa b{color:var(--notte)}
+.cifre3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,72px)}
+.cifre3 div{border-radius:var(--r);padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:170px}
+.cifre3 div:nth-child(1){background:var(--giallo)}.cifre3 div:nth-child(2){background:var(--blu-vivo);color:#fff}.cifre3 div:nth-child(3){background:var(--notte);color:#fff}
+.cifre3 b{font-size:clamp(36px,4vw,64px);line-height:.95;letter-spacing:-.04em}
+.cifre3 span{font-size:16px;font-weight:700;max-width:18ch}
+/* 3. la storia: scorre di lato mentre si scende (js/identita.js, .lato) */
+.storia-int{max-width:48ch;font-size:17px;line-height:1.55;color:#3A4A5E;margin:-12px 0 0}
+.lato{position:relative;height:calc(100svh + var(--corsa,0px))}
+.lato-fisso{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.lato-pista{display:flex;gap:14px;padding:0 max(60px,calc((100vw - 1320px) / 2 + 60px));will-change:transform}
+.ev{flex:none;width:min(30vw,360px);height:min(56svh,440px);border-radius:var(--r);padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:12px;background:#F5F6F1;color:var(--notte)}
+.ev .anno{font-size:clamp(52px,5.6vw,96px);line-height:.9;letter-spacing:-.045em;font-weight:700}
+.ev .mese{font-size:15px;color:#3A4A5E;margin-top:-6px}
+.ev b{font-size:20px;line-height:1.2;margin-top:auto}
+.ev p{margin:0;font-size:15px;line-height:1.45;color:#3A4A5E}
+.ev.f-stato{background:#fff;box-shadow:inset 0 0 0 2px var(--notte)}
+.ev.f-mamma{background:var(--notte);color:#fff}.ev.f-mamma p,.ev.f-mamma .mese{color:rgba(255,255,255,.8)}
+.ev.oggi{background:var(--giallo)}.ev.oggi p,.ev.oggi .mese{color:var(--notte)}
+.ev.salto{background:none;justify-content:center;width:min(22vw,260px)}
+.ev.salto p{font-size:18px;font-style:italic}
+.fase-t{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-family:var(--font-etich);font-stretch:125%;color:#3A4A5E}
+.ev.f-mamma .fase-t{color:var(--giallo)}
+.lato-barra{width:min(320px,40vw);height:3px;margin:0 auto;border-radius:2px;background:#D9DCE1;overflow:hidden}
+.lato-barra i{display:block;height:100%;background:var(--notte);transform-origin:left;transform:scaleX(var(--p,0))}
+.lato.fermo{height:auto}.lato.fermo .lato-fisso{position:static;height:auto}.lato.fermo .lato-pista{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.lato.fermo .ev{scroll-snap-align:start}.lato.fermo .lato-barra{display:none}
+/* 4. persone: foto grandi con il nome sopra, poi i numeri */
+.persone4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.persone4 figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:#E1E4E8}
+.persone4 img{width:100%;height:100%;object-fit:cover;display:block}
+.persone4 figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(13,31,61,.85));color:#fff;font-size:14px;line-height:1.35}
+.persone4 figcaption b{display:block;font-size:18px}
+.citazione-g{margin:clamp(40px,5vw,72px) 0 0}
+.citazione-g p{max-width:22ch;margin:0;font-size:clamp(28px,3.2vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.citazione-g cite{display:block;margin-top:14px;font-style:normal;font-size:16px;color:#3A4A5E}
+.numeri4b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,72px)}
+.numeri4b div{border-radius:var(--r);padding:clamp(18px,2vw,28px);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.numeri4b div:nth-child(1){background:var(--giallo)}.numeri4b div:nth-child(2){background:var(--blu-vivo);color:#fff}.numeri4b div:nth-child(3){background:var(--verde-prato)}.numeri4b div:nth-child(4){background:var(--notte);color:#fff}
+.numeri4b b{font-size:clamp(36px,4vw,64px);line-height:.95;letter-spacing:-.04em}
+.numeri4b span{font-size:16px;font-weight:700}
 @media (max-width:760px){
- html{scroll-padding-top:56px}
- .apertura{height:440px}.apertura .wrap{padding-bottom:32px}
- .apertura::before{background:linear-gradient(0deg,rgba(0,19,42,.9) 0%,rgba(0,19,42,.6) 55%,rgba(0,19,42,.15) 100%)}
- .apertura h1{font-size:32px;line-height:38px}.apertura p{font-size:16px;line-height:23px}
- .sezionenav a{padding:14px 0 11px;font-size:14px}
- .sezionenav a[style]{margin-left:0!important}
- .blocco .dx>p{font-size:15px;line-height:23px}
- .missione{font-size:22px;line-height:28px}
- .viaggio{padding:20px}.viaggio ol{grid-template-columns:minmax(0,1fr);gap:16px}
- .cifre,.valori{grid-template-columns:minmax(0,1fr);gap:12px}
- .tempo li{grid-template-columns:minmax(0,1fr);gap:6px;padding-left:34px}
- .nome-mamma{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
- .persone{gap:12px}.persona div{padding:12px}
- .citazione p{font-size:20px;line-height:26px}
- .numeri4 div{padding:16px}.numeri4 b{font-size:22px}
- .indice{padding:20px}
- .docs a{align-items:flex-start;flex-direction:column;gap:4px}
+  .valori3,.cifre3{grid-template-columns:minmax(0,1fr)}
+  .viaggio-l{grid-template-columns:minmax(0,1fr)}
+  .viaggio-l::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:3px dashed var(--blu-medio)}
+  .viaggio-l li{padding:0 0 28px 40px}
+  .persone4,.numeri4b{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lato-pista{padding:0 20px}
+  .ev{width:78vw;height:min(60svh,420px)}
+  .ev.salto{width:60vw}
 }
 </style>
 </head>
-<body data-sezione="agenzia" class="motivo-cerchi">
+<body data-sezione="agenzia">
 <div id="testa"></div>
 <section class="apertura"><div class="wrap">
   <h1>Proteggiamo il tempo che fa crescere l'Italia.</h1>
-  <p>Siamo meteorologi, ingegneri, piloti e tecnici di zona. Ogni giorno programmiamo il clima per proteggere il Made in Italy.</p>
+  <p>1.900 persone tra meteorologi, ingegneri, piloti e tecnici di zona. Ogni giorno programmiamo il clima per il Made in Italy.</p>
 </div></section>
 <nav class="sezionenav" aria-label="Sezioni della pagina"><div class="wrap">
-  <a href="#chi-siamo">Chi siamo</a><a href="#made-in-italy">Il Made in Italy</a><a href="#storia">La nostra storia</a><a href="#persone">Persone e numeri</a><a href="../come-interveniamo/" style="margin-left:auto;color:var(--blu)">Come interveniamo →</a>
+  <a href="#chi-siamo">Chi siamo</a><a href="#made-in-italy">Il Made in Italy</a><a href="#storia">La nostra storia</a><a href="#persone">Le persone</a><a href="../come-interveniamo/" style="margin-left:auto;color:var(--blu-medio)">Come interveniamo →</a>
 </div></nav>
-<main class="corpo-pagina"><div class="wrap">
-  <nav class="briciole" aria-label="Percorso"><a href="../../">Home</a><span>/</span><span>L'Agenzia</span><span>/</span><span>Chi siamo</span></nav>
-
-  <section class="blocco" id="chi-siamo"><h2>Chi siamo</h2><div class="dx">
-    <p class="missione">Custodiamo l'identità italiana, garantendone la continuità nel tempo.</p>
-    <p>MAMMA è l'Agenzia per il Monitoraggio Atmosferico e la Modifica Meteorologica Ambientale. È una società a servizio dello Stato che progetta ed esegue interventi climatici a tutela del patrimonio agroalimentare italiano, dalla semina alla raccolta.</p>
-      <div class="valori">
-      <div class="card"><b>Protezione</b><p>Del patrimonio agroalimentare italiano, dei territori che lo producono e delle persone che ci lavorano.</p></div>
-      <div class="card"><b>Razionalità</b><p>Nelle scelte e nelle azioni. Ogni intervento si basa su dati, misure e criteri pubblici.</p></div>
-      <div class="card"><b>Affidabilità</b><p>Nelle competenze e nella trasparenza. Diciamo prima cosa faremo, e poi lo facciamo.</p></div>
-    </div>
-    <div class="nome-mamma"><img src="../../assets/logo.svg" alt=""><div><b>Perché ci chiamiamo MAMMA</b><p>Il nome viene dalla sigla, ma non è un caso. Come una madre proteggiamo ciò che abbiamo di più caro e ci assicuriamo che a tavola non manchi niente.</p></div></div>
-  </div></section>
-
-  <section class="blocco rivela" id="made-in-italy"><h2>Perché proteggiamo il Made in Italy</h2><div class="dx">
-    <p>Il Made in Italy agroalimentare non è solo ciò che mettiamo in tavola. È una delle prime voci dell'export del Paese, dà lavoro a milioni di persone e tiene in vita interi territori. Proteggere un prodotto significa proteggere tutto quello che gli sta intorno.</p>
-    <div class="card viaggio"><h3>Il viaggio di un pomodoro di Pachino IGP</h3><ol>
-      <li><small>01 · Pachino (SR)</small><b>Azienda Agricola Corallo</b><p>14 lavoratori stagionali, con tutte le giornate di lavoro garantite.</p></li>
-      <li><small>02 · Ispica (RG)</small><b>Centro di confezionamento</b><p>38 addetti su due turni, da giugno a novembre.</p></li>
-      <li><small>03 · Catania</small><b>Porto di Catania</b><p>Ogni settimana partono container verso 27 paesi.</p></li>
-      <li><small>04 · Giappone</small><b>Un ristorante a Tokyo</b><p>Ci arriva in quattro giorni, con la classe A sull'etichetta.</p></li>
-    </ol></div>
-    <div class="cifre"><div class="card"><b>71 mld €</b><span>di export agroalimentare nel 2036</span></div><div class="card"><b>3,6 milioni</b><span>di persone lavorano lungo la filiera</span></div><div class="card"><b>312</b><span>prodotti DOP e IGP nelle zone protette</span></div></div>
-  </div></section>
-
-  <section class="blocco rivela" id="storia"><h2>La nostra storia</h2><div class="dx">
-    <p>Tra il 2022 e il 2023 l'Italia ha scoperto quanto il suo cibo dipenda dal tempo. Negli anni seguenti siccità, alluvioni e grandinate si sono fatte sempre più frequenti. Poi, nell'autunno del 2033, il maltempo ha colpito le nostre eccellenze, e con loro le aziende che le coltivano, i lavoratori che le raccolgono e i mercati che le aspettano in tutto il mondo. Lo Stato ha deciso allora di fare per il clima quello che da sempre fa per i confini e per la salute. Proteggerlo.</p>
-    <ol class="tempo" id="tempo"></ol>
-  </div></section>
-
-  
-  <section class="blocco rivela" id="persone" style="padding-bottom:96px"><h2>Le persone e i numeri</h2><div class="dx">
-    <p>In MAMMA lavorano 1.900 persone tra meteorologi, ingegneri, piloti e tecnici di zona. I tecnici di zona sono il nostro volto sul territorio e seguono ogni azienda agricola, nelle zone protette come in quelle di compensazione.</p>
-    <div class="persone">
-      <figure class="card persona" style="margin:0"><img src="../../assets/foto/maria.webp" alt="Maria Lai al lavoro in una serra" loading="lazy"><div><b>Dott.ssa Maria Lai</b><span>Tecnico di zona</span><span>Oristano e Campidano</span></div></figure>
-      <figure class="card persona" style="margin:0"><img src="../../assets/foto/paolo.webp" alt="Oscar Soressi con le cuffie davanti agli schermi del centro operativo" loading="lazy"><div><b>Ing. Oscar Soressi</b><span>Responsabile del centro operativo</span><span>Roma</span></div></figure>
-      <figure class="card persona" style="margin:0"><img src="../../assets/foto/salvatore.webp" alt="Gaetano Caruso con il tablet e il gilet ad alta visibilità, sotto il cielo di Pachino" loading="lazy"><div><b>Dott. Gaetano Caruso</b><span>Tecnico di zona</span><span>Pachino e Val di Noto</span></div></figure>
-      <figure class="card persona" style="margin:0"><img src="../../assets/foto/chiara.webp" alt="Chiara Bellini nella cabina di un piccolo aereo" loading="lazy"><div><b>Cap. Chiara Bellini</b><span>Pilota di cloud seeding</span><span>Base di Foggia</span></div></figure>
-    </div>
-    <blockquote class="citazione"><p>«Ogni mattina controllo che ai miei agricoltori non manchi niente.»</p><cite>Maria Lai, tecnico di zona a Oristano e nel Campidano</cite></blockquote>
-      <div class="card numeri4"><div><b>1.900</b><span>persone</span></div><div><b>214</b><span>tecnici di zona</span></div><div><b>3</b><span>centri operativi</span></div><div><b>1.240</b><span>interventi nel 2037</span></div></div>
-  <nav class="griglia collegamenti" aria-label="Per saperne di più"><a class="card" href="../../trasparenza/"><div><b>Governance e trasparenza</b><span>Consiglio di amministrazione, criteri di assegnazione delle zone, leggi e bilanci.</span></div><span class="chev" data-icon="chevron"></span></a><a class="card" href="../come-interveniamo/"><div><b>Come interveniamo</b><span>Il percorso di un intervento e le tre tecniche.</span></div><span class="chev" data-icon="chevron"></span></a></nav>
+<main id="contenuto">
+<section class="cs" id="chi-siamo"><div class="wrap">
+  <nav class="briciole" aria-label="Percorso" style="padding:0 0 28px"><a href="../../">Home</a><span>/</span><span>L'Agenzia</span><span>/</span><span>Chi siamo</span></nav>
+  <p class="missione-g">Custodiamo l'identità italiana, <em>garantendone la continuità nel tempo.</em></p>
+  <ul class="valori3">
+    <li><b>Protezione</b>Del cibo italiano, dei territori che lo producono e di chi ci lavora.</li>
+    <li><b>Razionalità</b>Ogni intervento si basa su dati, misure e criteri pubblici.</li>
+    <li><b>Affidabilità</b>Diciamo prima cosa faremo, e poi lo facciamo.</li>
+  </ul>
+  <p class="nome-m"><img src="../../assets/logo.svg" alt=""><span><b>Perché MAMMA.</b> Il nome viene dalla sigla, ma non è un caso. Come una madre, ci assicuriamo che a tavola non manchi niente.</span></p>
 </div></section>
 
-  
-  </div></main>
+<section class="cs" id="made-in-italy"><div class="wrap">
+  <h2>Un pomodoro protetto fa lavorare un Paese.</h2>
+  <ol class="viaggio-l">
+    <li><span class="luogo">Pachino</span><span class="cosa"><b>14 stagionali</b> con tutte le giornate di lavoro garantite</span></li>
+    <li><span class="luogo">Ispica</span><span class="cosa"><b>38 addetti</b> al confezionamento, da giugno a novembre</span></li>
+    <li><span class="luogo">Catania</span><span class="cosa">Container verso <b>27 paesi</b>, ogni settimana</span></li>
+    <li><span class="luogo">Tokyo</span><span class="cosa">In tavola in <b>quattro giorni</b>, con la classe A</span></li>
+  </ol>
+  <div class="cifre3"><div><b>71 mld €</b><span>di export agroalimentare nel 2036</span></div><div><b>3,6 mln</b><span>di persone lungo la filiera</span></div><div><b>312</b><span>prodotti DOP e IGP nelle zone protette</span></div></div>
+</div></section>
+
+<section class="cs" id="storia" style="padding-bottom:0"><div class="wrap">
+  <h2>Dal Po in secca al bollino.</h2>
+  <p class="storia-int">Quindici anni in cui l'Italia ha capito quanto il suo cibo dipenda dal tempo. Scorri.</p>
+</div>
+  <div class="lato" aria-label="La nostra storia, dal 2022 a oggi"><div class="lato-fisso"><div class="lato-pista" id="tempo"></div><div class="lato-barra" aria-hidden="true"><i></i></div></div></div>
+</section>
+
+<section class="cs" id="persone"><div class="wrap">
+  <h2>Le persone.</h2>
+  <div class="persone4">
+    <figure><img src="../../assets/foto/maria.webp" alt="Maria Lai al lavoro in una serra" loading="lazy"><figcaption><b>Maria Lai</b>Tecnico di zona · Oristano e Campidano</figcaption></figure>
+    <figure><img src="../../assets/foto/paolo.webp" alt="Oscar Soressi davanti agli schermi del centro operativo" loading="lazy"><figcaption><b>Oscar Soressi</b>Centro operativo Nord · Piacenza</figcaption></figure>
+    <figure><img src="../../assets/foto/salvatore.webp" alt="Gaetano Caruso con il tablet sotto il cielo di Pachino" loading="lazy"><figcaption><b>Gaetano Caruso</b>Tecnico di zona · Pachino</figcaption></figure>
+    <figure><img src="../../assets/foto/chiara.webp" alt="Chiara Bellini nella cabina di un piccolo aereo" loading="lazy"><figcaption><b>Chiara Bellini</b>Pilota di cloud seeding · Foggia</figcaption></figure>
+  </div>
+  <blockquote class="citazione-g"><p>«Ogni mattina controllo che ai miei agricoltori non manchi niente.»</p><cite>Maria Lai, tecnico di zona a Oristano</cite></blockquote>
+  <div class="numeri4b"><div><b>1.900</b><span>persone</span></div><div><b>214</b><span>tecnici di zona</span></div><div><b>3</b><span>centri operativi</span></div><div><b>1.240</b><span>interventi nel 2037</span></div></div>
+  <nav class="griglia collegamenti" aria-label="Per saperne di più" style="margin-top:clamp(48px,6vw,96px)"><a class="card" href="../come-interveniamo/"><div><b>Come interveniamo</b><span>Il percorso di un intervento e le tre tecniche.</span></div><span class="chev" data-icon="chevron"></span></a><a class="card" href="../../trasparenza/"><div><b>Governance e trasparenza</b><span>Consiglio, criteri delle zone, leggi e bilanci.</span></div><span class="chev" data-icon="chevron"></span></a></nav>
+</div></section>
+</main>
 <div id="piede"></div>
-<script src="../../js/layout.js?v=202612110010"></script>
+<script src="../../js/layout.js?v=202612110200"></script>
 <script src="../../js/icone.js"></script>
 <script>
-const T=[['Estate 2022','La siccità del Po',"Il fiume vive la crisi più grave degli ultimi settant'anni. Un terzo del Made in Italy a tavola, prodotto nella pianura padana, è a rischio."],
-['Maggio 2023',"L'alluvione in Romagna",'Campi e frutteti finiscono sott\'acqua. Dodicimila aziende agricole subiscono danni per oltre un miliardo di euro.'],
-['Luglio 2023','Il chicco record','Ad Azzano Decimo cade un chicco di grandine di 19 centimetri, il più grande mai misurato in Europa.'],
-['Ottobre 2033',"L'autunno nero",'Una grandinata distrugge in venti minuti il raccolto di Pachino, una tempesta di sabbia copre le serre del Ragusano, gli acquazzoni allagano i limoneti di Sorrento e le vigne delle Langhe. Quattordici produzioni DOP e IGP colpite, 3,2 miliardi di export persi.'],
-['Dicembre 2033','La legge sulla sovranità climatica','Il clima diventa un bene di interesse nazionale.',1],
-['Marzo 2034','Nasce MAMMA',"Riunisce in un'unica agenzia i consorzi regionali di difesa antigrandine e i programmi sperimentali di cloud seeding.",1],
-['Giugno 2034','La prima mappa','Nove zone protette e undici zone di compensazione, assegnate in base al valore che ogni territorio porta al Made in Italy.',1],
-['2035','I primi specchi solari',"Entrano in funzione in Sicilia. Nascono il contributo di compensazione e le classi di impatto climatico, dalla A alla F, e l'export agroalimentare tocca il suo record.",1],
-['Giugno 2036','La nuova mappa',"Le zone vengono riassegnate per il biennio 2036–2038 in base all'Indice di valore agroalimentare. Tre regioni cambiano ruolo.",1],
-['1° marzo 2037','Il bollino MAMMA','Diventa obbligatorio su tutti i prodotti ortofrutticoli in vendita.',1],
-['Oggi','1.240 interventi','Nel 2037 il 99,6% degli interventi programmati è riuscito.',1]];
-/* fasi: fatti reali (cerchio grigio), la risposta dello Stato (cerchio Cielo), MAMMA (pieno), oggi (Luce) */
-const fase=i=>i<3?'f-reale':i<5?'f-stato':'f-mamma';
-const anno=q=>{if(q==='Oggi') return ['Oggi','18 novembre 2037']; const p=q.split(' '); const y=p.pop(); return [y,p.join(' ')];};
-let html='<li class="fase"><span>Fatti reali · i primi segnali</span></li>';
-T.forEach(([q,t,d],i)=>{
-  if(i===3) html+='<li class="salto"><p>Dal 2024 al 2032 siccità, alluvioni e grandinate diventano sempre più frequenti.</p></li><li class="fase"><span>La risposta dello Stato</span></li>';
-  if(i===5) html+='<li class="fase mamma"><span>Con MAMMA</span></li>';
-  const [y,m]=anno(q), cls=q==='Oggi'?'f-mamma oggi':fase(i);
-  html+=`<li class="${cls}"><span class="q"><b>${y}</b>${m?`<small>${m}</small>`:''}</span><div class="t"><b>${t}</b><p>${d}</p></div></li>`;
-});
-document.getElementById('tempo').innerHTML=html;
-/* voce attiva nella navigazione di sezione e comparsa dei blocchi */
+const T=[['Estate','2022','La siccità del Po',"Il fiume vive la crisi peggiore in settant'anni.",'f-reale'],
+['Maggio','2023',"L'alluvione in Romagna",'Dodicimila aziende agricole sott\'acqua.','f-reale'],
+['Luglio','2023','Il chicco record','19 centimetri di grandine ad Azzano Decimo.','f-reale'],
+['','','','Dal 2024 al 2032 siccità, alluvioni e grandinate diventano la normalità.','salto'],
+['Ottobre','2033',"L'autunno nero",'Quattordici DOP e IGP colpite in un mese. 3,2 miliardi di export persi.','f-stato'],
+['Dicembre','2033','La legge 214','Il clima diventa un bene di interesse nazionale.','f-stato'],
+['Marzo','2034','Nasce MAMMA',"Un'unica agenzia per difesa antigrandine e cloud seeding.",'f-mamma'],
+['Giugno','2034','La prima mappa','Nove zone protette, undici di compensazione.','f-mamma'],
+['','2035','Gli specchi solari','E le classi di impatto climatico, dalla A alla F.','f-mamma'],
+['Giugno','2036','La nuova mappa','Tre regioni cambiano ruolo.','f-mamma'],
+['1° marzo','2037','Il bollino','Obbligatorio su frutta e verdura.','f-mamma'],
+['18 novembre','Oggi','1.240 interventi','Il 99,6% riuscito.','f-mamma oggi']];
+const FASI={'f-reale':'Fatti reali','f-stato':'La risposta dello Stato','f-mamma':'Con MAMMA'};
+document.getElementById('tempo').innerHTML=T.map(([m,a,t,d,c],i)=>{
+  if(c==='salto') return `<div class="ev salto"><p>${d}</p></div>`;
+  const prima=i===0||T[i-1][4].split(' ')[0]!==c.split(' ')[0]||T[i-1][4]==='salto';
+  return `<article class="ev ${c}">${prima&&FASI[c.split(' ')[0]]?`<span class="fase-t">${FASI[c.split(' ')[0]]}</span>`:''}<span class="anno">${a}</span>${m?`<span class="mese">${m}</span>`:''}<b>${t}</b><p>${d}</p></article>`;}).join('');
 const links=[...document.querySelectorAll('.sezionenav a[href^="#"]')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('.blocco').forEach(s=>io.observe(s));
-const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista'); rv.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rivela').forEach(s=>rv.observe(s));
+document.querySelectorAll('.cs').forEach(x=>io.observe(x));
 </script>
 </body>
 </html>

@@ -557,19 +557,50 @@ body.nuova{
 .b-numeri .n-cosa{font-size:17px}
 @media (max-width:760px){.b-numeri .n-num{font-size:34px}.b-numeri .n-cosa{font-size:14px}.b-numeri .q{padding:14px}}
 
-/* ---------- Grazie a chi riceve la pioggia: la compensazione, sul motivo a diagonali delle zone di compensazione ---------- */
-.n-comp{position:relative;margin-top:var(--pad-sez);padding:clamp(64px,8vw,128px) 0;background:var(--notte);color:#fff;overflow:hidden}
-.n-comp::before{content:"";position:absolute;inset:0;background:var(--blu-chiaro);opacity:.16;-webkit-mask:url(../assets/motivi/diagonali.svg) right top/min(1100px,90vw) auto no-repeat;mask:url(../assets/motivi/diagonali.svg) right top/min(1100px,90vw) auto no-repeat;pointer-events:none}
-.n-comp .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end}
-.n-comp .n-h2{color:#fff;max-width:11ch}
-.comp-testo>p{margin:clamp(20px,2.4vw,32px) 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:rgba(255,255,255,.88);max-width:36em}
-.comp-cifre{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:2px solid rgba(255,255,255,.3);padding-top:20px}
-.comp-cifre li{font-size:15px;line-height:1.35;color:rgba(255,255,255,.85)}
-.comp-cifre b{display:block;font-size:clamp(28px,2.8vw,44px);line-height:1;letter-spacing:-.03em;color:var(--giallo);margin-bottom:8px}
-.comp-voce{margin:0;background:#fff;color:var(--notte);border-radius:var(--r);padding:clamp(24px,2.6vw,36px)}
-.comp-voce blockquote{margin:0}
-.comp-voce blockquote p{margin:0;font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.015em;font-weight:700}
-.comp-voce figcaption{margin:18px 0 22px;font-size:15px;color:#3A4A5E}
-.comp-voce figcaption b{display:block;color:var(--notte);font-size:17px}
-.comp-link{display:flex;width:max-content;margin-top:10px}
-@media (max-width:900px){.n-comp .wrap{grid-template-columns:minmax(0,1fr)}.comp-cifre{grid-template-columns:minmax(0,1fr);gap:14px}}
+/* ---------- Il sole di Pachino è la pioggia di Terralba: la stessa settimana nelle due zone, mostrata invece che spiegata ---------- */
+.n-comp{position:relative;margin-top:var(--pad-sez);padding:clamp(64px,8vw,120px) 0;background:var(--notte);color:#fff;overflow:hidden}
+.n-comp .n-h2{color:#fff;max-width:14ch}
+.settimana{margin-top:clamp(32px,4vw,56px);display:grid;gap:10px}
+.riga-z{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:stretch;color:#fff;text-decoration:none;border-radius:var(--r)}
+.riga-z .z{display:flex;flex-direction:column;justify-content:center;font-size:15px;color:rgba(255,255,255,.78)}
+.riga-z .z b{font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.02em;color:#fff}
+.riga-z .cl{margin-top:8px;align-self:flex-start;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.protetta .cl{background:#00964E;color:#fff}.compensa .cl{background:#C62017;color:#fff}
+.riga-z ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.riga-z li{display:flex;flex-direction:column;gap:8px}
+.gg{font-size:13px;color:rgba(255,255,255,.7);text-transform:capitalize}.gg b{color:#fff;font-size:15px}
+.cella{display:grid;place-items:center;height:clamp(64px,7vw,104px);border-radius:var(--r)}
+.cella svg{width:clamp(28px,3vw,44px);height:auto}
+.cella.sole{background:var(--giallo);color:var(--notte)}
+.cella.bagnata{background:var(--blu-vivo);color:#fff}
+.cella.asciutta{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55)}
+.riga-z:hover .z b,.riga-z:focus-visible .z b{text-decoration:underline;text-underline-offset:4px}
+.riga-z:focus-visible{outline:3px solid var(--giallo);outline-offset:6px}
+.comp-nota{margin:clamp(24px,3vw,40px) 0 0;font-size:16px;color:rgba(255,255,255,.8);max-width:60ch}
+.comp-nota a{color:var(--giallo);font-weight:700}
+/* la pioggia scende dalla riga di Pachino a quella di Terralba, una volta */
+@media (prefers-reduced-motion:no-preference){
+  .js-comp .compensa li.sp .cella{transform:translateY(-118%);opacity:0;transition:transform .7s cubic-bezier(.77,0,.175,1),opacity .4s ease;transition-delay:calc(var(--g,0)*70ms)}
+  .js-comp.vista .compensa li.sp .cella{transform:none;opacity:1}
+}
+@media (max-width:760px){
+  .riga-z{grid-template-columns:minmax(0,1fr)}
+  .riga-z .z{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.riga-z .cl{margin:0}
+  .riga-z ol{gap:4px}.gg{font-size:11px}.gg b{font-size:13px}.cella{height:52px;border-radius:6px}.cella svg{width:22px}
+}
+
+/* scala A–F con il livello di protezione a tacche, riempie la card invece di lasciarla vuota */
+.b-scala{justify-content:space-between}
+.b-scala .sc-sotto{margin:-6px 0 0;font-size:16px;color:#3A4A5E}
+.b-scala ol{flex:1;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:0;margin-top:8px}
+.b-scala li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid #E1E4E8}
+.b-scala .sc-t{font-weight:700;font-size:17px}
+.sc-liv{display:flex;gap:4px}.sc-liv i{width:14px;height:8px;border-radius:2px;background:#E1E4E8}
+.lA~* .sc-liv i,.b-scala li .sc-liv i.on{background:var(--notte)}
+/* app: le due schermate vere al posto dello spazio vuoto */
+.b-app{background:#F5F6F1}
+.app-tel{flex:1;min-height:0;display:flex;gap:10px;justify-content:center;align-items:flex-start;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.app-tel img{width:46%;height:auto;border-radius:14px;box-shadow:0 10px 24px rgba(13,31,61,.18)}
+.app-tel img:nth-child(2){margin-top:28px}
+.b-app .n-cosa b{font-size:22px}
+@media (max-width:760px){.b-scala .sc-t{font-size:15px}.sc-liv i{width:10px}}

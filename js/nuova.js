@@ -172,5 +172,11 @@
     addEventListener('resize',misura); document.fonts?.ready.then(misura); addEventListener('load',misura);
   }
 
+  /* 3c. compensazione: le celle di pioggia di Terralba scendono una volta dalla riga di Pachino */
+  const comp=document.querySelector('.n-comp .settimana');
+  if(comp&&'IntersectionObserver' in window){comp.classList.add('js-comp');
+    comp.querySelectorAll('.compensa li').forEach((li,i)=>li.style.setProperty('--g',i));
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){comp.classList.add('vista'); io.disconnect();}}),{threshold:.5}); io.observe(comp);}
+
   /* 4. il menu ad anelli è in js/anelli.js, comune a tutte le pagine */
 })();
