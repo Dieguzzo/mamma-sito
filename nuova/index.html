@@ -51,7 +51,7 @@
   </div>
 
   <section class="oggi n-oggi" id="oggi"><div class="wrap">
-    <div class="oggi-head"><h2 class="n-h2">Oggi in Italia</h2><a href="#zone-e-interventi">Apri la mappa completa<span class="chev" data-icon="chevron"></span></a></div>
+    <div class="oggi-head"><div><h2 class="n-h2">Oggi in Italia</h2><p class="n-sotto">Le nuvole blu sono la pioggia di oggi. Confronta dove cadrebbe senza MAMMA e dove cade con i suoi interventi.</p></div><a href="#zone-e-interventi">Apri la mappa completa<span class="chev" data-icon="chevron"></span></a></div>
     <div class="oggi-grid">
       <div class="slot" data-slot="home"></div>
       <aside class="side"><div class="stato"><i></i><span class="statoTxt">Interventi di oggi · aggiornato alle 10:40</span></div><div class="detail"></div></aside>
@@ -63,18 +63,38 @@
       <div class="wrap n-scena-grid">
         <div class="n-passi">
           <h2 class="n-h2" id="t-scena">Come lavora MAMMA</h2>
+          <p class="n-esempio">Un esempio di oggi, mercoledì 18 novembre.</p>
           <ol>
-            <li data-passo="0"><b>Il sole resta dove nasce il Made in Italy.</b><span>Nelle zone protette MAMMA garantisce il bel tempo con specchi solari e razzi antigrandine.</span></li>
-            <li data-passo="1"><b>La pioggia va dove pesa meno.</b><span>Con il cloud seeding le nuvole si scaricano prima, nelle zone di compensazione.</span></li>
-            <li data-passo="2"><b>Dove si incontrano, cresce il raccolto.</b><span>Nel 2037 sono 412.000 gli ettari coltivati sotto protezione.</span></li>
+            <li data-passo="0"><b>La pioggia è prevista sulla Liguria.</b><span>Senza intervento pioverebbe su una zona protetta, sulle serre del Basilico Genovese DOP.</span></li>
+            <li data-passo="1"><b>MAMMA sposta la perturbazione.</b><span>Alle 12:45 un aereo fa cloud seeding sulle nuvole, che si scaricano prima, oltre il confine.</span></li>
+            <li data-passo="2"><b>Liguria al sole, Lombardia sotto la pioggia.</b><span>Il 70% della pioggia è stato spostato. In Lombardia è pioggia di compensazione, dalle 14 alle 17.</span></li>
           </ol>
           <a class="n-link" href="../agenzia/come-interveniamo/">Come interveniamo<span class="chev" data-icon="chevron"></span></a>
         </div>
-        <div class="n-palco" aria-hidden="true">
-          <div class="n-cerchio n-sole"><span>sole garantito</span></div>
-          <div class="n-cerchio n-pioggia"><span>pioggia spostata</span></div>
-          <span class="n-raccolto">raccolto</span>
-        </div>
+        <figure class="n-palco" aria-hidden="true">
+          <svg viewBox="0 0 640 440" class="n-schema">
+            <defs>
+              <clipPath id="sc-prot"><circle cx="180" cy="230" r="128"/></clipPath>
+              <clipPath id="sc-comp"><circle cx="460" cy="230" r="128"/></clipPath>
+            </defs>
+            <g class="z-prot">
+              <circle cx="180" cy="230" r="128" class="z-prot-f"/>
+              <g clip-path="url(#sc-prot)" class="z-anelli"><circle cx="180" cy="230" r="28"/><circle cx="180" cy="230" r="64"/><circle cx="180" cy="230" r="100"/><circle cx="180" cy="230" r="136"/></g>
+            </g>
+            <g class="z-comp">
+              <circle cx="460" cy="230" r="128" class="z-comp-f"/>
+              <g clip-path="url(#sc-comp)" class="z-diag"><path d="M300 330 400 90M330 360 460 50M360 390 510 40M390 420 550 50M420 440 590 60M450 450 620 80M480 460 640 120M270 300 360 100"/></g>
+              <circle cx="460" cy="230" r="128" class="z-comp-b"/>
+            </g>
+            <path class="n-freccia" d="M200 96 C 280 56, 360 56, 440 96" pathLength="1"/>
+            <path class="n-punta" d="M427 80 441 98 419 103"/>
+            <g class="n-nube"><circle cx="180" cy="230" r="112"/></g>
+            <text x="180" y="404" class="lb">Liguria</text><text x="180" y="426" class="lb2">zona protetta</text>
+            <text x="460" y="404" class="lb">Lombardia</text><text x="460" y="426" class="lb2">zona di compensazione</text>
+            <text x="320" y="20" class="n-pct">70%</text><text x="320" y="42" class="lb2 n-pct2">della pioggia spostata</text>
+          </svg>
+          <figcaption class="n-leggenda"><span><i class="l-nube"></i>perturbazione</span><span><i class="l-prot"></i>zona protetta</span><span><i class="l-comp"></i>zona di compensazione</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -89,9 +109,11 @@
 
   <section class="n-mosaico" aria-label="Bollino e numeri di MAMMA"><div class="wrap n-griglia">
     <a class="n-blocco b-bollino" href="../bollino/">
-      <h2>Come si legge il bollino</h2>
-      <p>Sull'etichetta di frutta e verdura trovi una lettera. Ti dice quanta protezione climatica ha avuto quel prodotto prima di arrivare sul banco.</p>
-      <span class="n-vai">Scopri le classi<span class="chev" data-icon="chevron"></span></span>
+      <div class="b-testo">
+        <h2>Come si legge il bollino</h2>
+        <p>Sull'etichetta di frutta e verdura trovi una lettera. Ti dice quanta protezione climatica ha avuto quel prodotto prima di arrivare sul banco.</p>
+        <span class="n-vai">Scopri le classi<span class="chev" data-icon="chevron"></span></span>
+      </div>
       <img src="../assets/bollini/a.webp" alt="Bollino MAMMA in classe A" width="480" height="480">
     </a>
     <div class="n-blocco b-giallo"><p class="n-num"><span>412.000</span></p><p class="n-cosa">ettari coltivati sotto protezione</p></div>
@@ -164,6 +186,7 @@
       <div class="ui tl"><div class="card stato-map"><i></i>Interventi di oggi · aggiornato alle 10:40</div></div>
       <div class="ui trt"><button class="card toggle" id="all" aria-pressed="false"><span class="tr"></span>Mostra tutti gli interventi in Italia</button></div>
       <div class="ui tr"><div class="card zoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">−</button></div></div>
+      <div class="ui bl n-modo"><div class="card n-seg" role="group" aria-label="Confronto della pioggia di oggi"><button type="button" data-modo="senza" aria-pressed="false">Senza MAMMA</button><button type="button" data-modo="con" aria-pressed="true">Con MAMMA</button></div></div>
       <div class="ui br"><div class="card intens" id="intens"><p>Intensità delle perturbazioni</p><div class="bar"></div><div class="val"><span>1</span><span>10</span><span>25</span><span>50+ km/h</span></div></div></div>
       <div class="tip-r" id="tip"></div>
       <div class="zhint" id="zhint">Tieni premuto Ctrl e usa la rotella per avvicinare la mappa</div>
