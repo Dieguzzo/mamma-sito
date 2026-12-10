@@ -256,14 +256,15 @@
     let v=(ang===90?g.y:ang===-90||ang===270?-g.y:-g.x)||0; if(iOS) v=-v; inclina(Math.asin(cl(v/9.81,-1,1))/deg);}
   function ascolta(){if(ascolto) return; ascolto=true; addEventListener('deviceorientation',orient); addEventListener('devicemotion',motion);
     /* se dopo un po' non arriva niente, si resta al trascinamento e si dice */
-    setTimeout(()=>{if(!moto){if(btn) btn.hidden=true; T.inizio=()=>'Il browser non lascia leggere l\u2019inclinazione. Trascina verso destra.'; dici('inizio',true);}},2500);}
+    setTimeout(()=>{if(!moto){if(btn) btn.hidden=true; T.inizio=()=>(navigator.brave?'Brave blocca i sensori di movimento. Trascina verso destra, o apri la pagina con Chrome per inclinare il telefono.':'Il browser non lascia leggere l\u2019inclinazione. Trascina verso destra.'); dici('inizio',true);}},2500);}
   /* diagnosi: con ?giro nell'indirizzo compare un riquadro con quello che arriva dai sensori */
   const DG=/[?&]giro/.test(location.search)?document.createElement('pre'):null, dg={perm:'-',o:0,m:0,g:'-',x:'-'};
   if(DG){DG.style.cssText='position:fixed;z-index:99;left:8px;bottom:8px;margin:0;padding:8px 10px;background:#0D1F3D;color:#fff;font:12px/1.4 monospace;border-radius:8px;opacity:.92;pointer-events:none';
     document.body.appendChild(DG); setInterval(()=>{DG.textContent=`coarse ${matchMedia('(pointer:coarse)').matches}  chiede ${typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission}\npermesso ${dg.perm}  ascolto ${ascolto}  moto ${moto}\norient ${dg.o}  gamma ${dg.g}\nmotion ${dg.m}  x ${dg.x}\nsicuro ${isSecureContext}  ${navigator.userAgent.slice(0,60)}`;},300);
     addEventListener('deviceorientation',e=>{dg.o++; dg.g=e.gamma==null?'null':e.gamma.toFixed(1);}); addEventListener('devicemotion',e=>{dg.m++; const g=e.accelerationIncludingGravity; dg.x=g&&g.x!=null?g.x.toFixed(2):'null';});}
   const coarse=matchMedia('(pointer:coarse)').matches, chiede=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
-  if(coarse&&btn){
+  if(coarse&&btn&&navigator.brave){T.inizio=()=>'Brave blocca i sensori di movimento. Trascina verso destra, o apri la pagina con Chrome per inclinare il telefono.'; dici('inizio',true);}
+  else if(coarse&&btn){
     if(chiede){btn.hidden=false;
       btn.addEventListener('click',()=>{const reqs=[DeviceOrientationEvent.requestPermission()]; if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function') reqs.push(DeviceMotionEvent.requestPermission());
         Promise.allSettled(reqs).then(r=>{dg.perm=r.map(x=>x.status==='fulfilled'?x.value:'errore').join(','); ascolta();});});}
