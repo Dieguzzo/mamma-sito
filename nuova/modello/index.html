@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova · Il modello di MAMMA</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
+<link rel="stylesheet" href="../../css/mamma.css?v=202612101930">
+<link rel="stylesheet" href="../../css/nuova.css?v=202612101930">
+<style>
+  .mod{padding:clamp(56px,8vw,120px) 0 clamp(64px,8vw,120px)}
+  .mod-testa{max-width:780px}
+  .mod-testa h1{font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:-.01em;margin:0 0 16px;color:var(--notte,#0D1F3D)}
+  .mod-testa p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;margin:0;color:#3A4A5E;max-width:560px}
+  .mod-scena{position:relative;margin-top:clamp(8px,2vw,24px)}
+  #modello{display:block;width:100%;height:min(74vh,62vw);min-height:300px;touch-action:pan-y;cursor:grab;outline:none;border-radius:16px}
+  #modello.preso{cursor:grabbing}
+  #modello:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #2A4199}
+  .mod-voce{min-height:2.6em;margin:4px auto 0;max-width:640px;text-align:center;font-size:clamp(20px,2vw,30px);line-height:1.2;font-weight:700;color:#0D1F3D;opacity:0;transform:translateY(6px);transition:opacity .45s cubic-bezier(.23,1,.32,1),transform .45s cubic-bezier(.23,1,.32,1)}
+  .mod-voce.on{opacity:1;transform:none}
+  .mod-voce[data-fase=vedi]{font-size:clamp(26px,3vw,44px)}
+  .mod-hint{position:absolute;left:clamp(0px,8%,120px);bottom:16%;display:flex;gap:10px;align-items:center;background:#0D1F3D;color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.23,1,.32,1)}
+  .mod-hint.via{opacity:0;transform:translateY(8px)}
+  .mod-hint i{font-style:normal;color:#F7E469}
+  .mod-didascalia{margin:18px 0 0;text-align:center;font-family:sole-sans-variable,semplicitapro,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3A4A5E}
+  @media (prefers-reduced-motion: reduce){.mod-voce,.mod-hint{transition:opacity .2s ease}.mod-voce{transform:none}}
+  @media (max-width:760px){#modello{height:min(70vh,92vw)}.mod-hint{font-size:13px;padding:8px 14px;left:0;bottom:4%}}
+</style>
+</head>
+<body class="nuova">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<main id="contenuto">
+  <section class="mod"><div class="wrap">
+    <div class="mod-testa">
+      <h1>Tutta la pioggia d'Italia, in una mano.</h1>
+      <p>La pioggia non si può togliere, si può solo spostare. MAMMA la sposta dove fa meno danni al Made in Italy.</p>
+    </div>
+    <div class="mod-scena">
+      <canvas id="modello" tabindex="0" role="slider" aria-label="Inclinazione del modello di MAMMA" aria-valuemin="-12" aria-valuemax="12" aria-describedby="modello-voce"></canvas>
+      <div class="mod-hint" id="modello-hint" aria-hidden="true"><i>←</i>Trascina per inclinare<i>→</i></div>
+    </div>
+    <p class="mod-voce" id="modello-voce" aria-live="polite"></p>
+    <p class="mod-didascalia">Modello in scala · uso dimostrativo · Liguria, zona protetta · Lombardia, zona di compensazione · 18 novembre 2037</p>
+  </div></section>
+</main>
+<script src="../../js/modello.js?v=202612101930"></script>
+</body>
+</html>
