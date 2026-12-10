@@ -23,96 +23,125 @@
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; if(vis&&!giroO) giroO=requestAnimationFrame(onda);})).observe(document.querySelector('.n-anelli'));
   }
 
-  /* 2. "La mano di MAMMA". Scorrendo, una mano scende, afferra la massa di pioggia sopra la Liguria
-        e la posa sulla Lombardia. Alla fine la massa si trascina e cade solo sulle zone di compensazione.
-        Forme piene e stondate, tre blu come la pioggia della mappa, confini sempre visibili sopra la nuvola. */
+  /* 2. "La mano di MAMMA". Scorrendo, una mano scende, afferra la massa di pioggia sulla Liguria (zona protetta)
+        e la posa sulla Lombardia (zona di compensazione). Le regioni hanno i motivi dell'identità: cerchi per le protette,
+        diagonali per quelle di compensazione. Alla fine la massa si trascina: la vista la segue, sulle zone protette
+        viene respinta, sulle altre piove e compare la conseguenza. */
   const scena=document.querySelector('.n-scena'), svgM=scena&&scena.querySelector('.n-mani'), passi=scena?[...scena.querySelectorAll('li[data-passo]')]:[], esito=scena&&scena.querySelector('.n-esito');
+  const barre=scena?[...scena.querySelectorAll('.n-avanz i')]:[];
   const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const seg=(p,a,b)=>easeIO(clamp((p-a)/(b-a)));
   if(svgM&&typeof R!=='undefined'){
     const NS='http://www.w3.org/2000/svg';
     const mk=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.appendChild(n);return n;};
     const PR=typeof PROT!=='undefined'?PROT:new Set();
-    svgM.setAttribute('viewBox','0 -130 528 690');
     const defs=mk('defs',{},svgM);
     const goo=mk('filter',{id:'n-goo',x:'-30%',y:'-30%',width:'160%',height:'160%'},defs);
-    mk('feGaussianBlur',{stdDeviation:7},goo); mk('feColorMatrix',{values:'1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8'},goo);
-    const ombra=mk('g',{class:'ombra',transform:'translate(0 5)'},svgM), terra=mk('g',{},svgM);
+    mk('feGaussianBlur',{stdDeviation:6},goo); mk('feColorMatrix',{values:'1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8'},goo);
+    const pp=mk('pattern',{id:'n-pat-p',width:9,height:9,patternUnits:'userSpaceOnUse'},defs);
+    mk('rect',{width:9,height:9,fill:'#F7E469'},pp); mk('circle',{cx:4.5,cy:4.5,r:2.3,fill:'none',stroke:'rgba(13,31,61,.2)','stroke-width':.8},pp);
+    const pc=mk('pattern',{id:'n-pat-c',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+    mk('rect',{width:5,height:5,fill:'#fff'},pc); mk('line',{x1:0,y1:0,x2:0,y2:5,stroke:'rgba(13,31,61,.15)','stroke-width':.7},pc);
+    const ombra=mk('g',{class:'ombra',transform:'translate(0 4)'},svgM), terra=mk('g',{},svgM);
     const REG={};
     for(const n in R){mk('path',{d:R[n].d},ombra); REG[n]=mk('path',{d:R[n].d,class:'reg '+(PR.has(n)?'p':'c'),'data-r':n},terra);}
     const LIG=[118,128], LOM=[160,66];
-    /* ombra della nuvola a terra, la nuvola, poi i confini sopra */
-    const terraOmbra=mk('ellipse',{rx:70,ry:22,class:'n-ombra'},svgM);
+    const terraOmbra=mk('ellipse',{rx:62,ry:18,class:'n-ombra'},svgM);
+    const gocce=mk('g',{class:'gocce'},svgM);
+    for(let i=0;i<9;i++){const l=mk('line',{x1:-44+i*11,y1:22+(i%3)*5,x2:-47+i*11,y2:32+(i%3)*5},gocce); l.style.animationDelay=(-i*97)+'ms';}
     const nube=mk('g',{class:'nube'},svgM), massa=mk('g',{class:'massa'},nube);
-    const SC=1.35, strato=(col,pts)=>{const g=mk('g',{fill:col,filter:'url(#n-goo)'},massa); pts.forEach(([x,y,r])=>mk('circle',{cx:x*SC,cy:y*SC,r:r*SC},g)); return g;};
+    const SC=1.15, strato=(col,pts)=>{const g=mk('g',{fill:col,filter:'url(#n-goo)'},massa); pts.forEach(([x,y,r])=>mk('circle',{cx:x*SC,cy:y*SC,r:r*SC},g));};
     strato('#C3D1FD',[[-44,6,24],[-22,-10,28],[6,-14,30],[32,-4,26],[48,10,20],[-8,12,30],[22,14,26]]);
     strato('#8DA7FA',[[-26,2,18],[-4,-6,22],[20,0,20],[2,10,20]]);
     strato('#466FF6',[[-8,0,13],[10,2,12]]);
-    mk('circle',{r:80,fill:'transparent',class:'presa-area'},nube);
+    mk('circle',{r:66,fill:'transparent'},nube);
     const bordi=mk('g',{class:'bordi'},svgM);
     for(const n in R) mk('path',{d:R[n].d},bordi);
-    /* percentuale sulla Lombardia */
-    const pct=mk('g',{class:'pct',transform:`translate(${LOM[0]+92} ${LOM[1]-44})`},svgM);
-    mk('rect',{x:-46,y:-23,width:92,height:46,rx:23,fill:'#0D1F3D'},pct); const pt=mk('text',{y:9,'font-size':26},pct); pt.textContent='70%';
-    /* la mano: una sola, grande. Manica blu medio, polsino bianco, mano notte con dita a capsula */
-    const mano=mk('g',{class:'mano'},svgM), corpoM=mk('g',{transform:'scale(1.4)'},mano);
-    mk('rect',{x:-30,y:-640,width:60,height:560,rx:30,fill:'#2A4199'},corpoM);
-    mk('rect',{x:-35,y:-96,width:70,height:20,rx:10,fill:'#fff'},corpoM);
-    mk('rect',{x:-37,y:-82,width:74,height:58,rx:28,fill:'#0D1F3D'},corpoM);
-    const dita=mk('g',{class:'dita'},corpoM);
-    [[-27,38],[-9,46],[9,46],[27,38]].forEach(([x,h])=>mk('rect',{x:x-8,y:-46,width:16,height:h,rx:8,fill:'#0D1F3D'},dita));
-    const pollice=mk('rect',{x:-52,y:-70,width:17,height:40,rx:8.5,fill:'#0D1F3D'},corpoM);
+    /* conseguenza scritta sulla regione, e anelli che respingono sulle zone protette */
+    const cons=mk('g',{class:'cons'},svgM), consR=mk('rect',{height:15,rx:7.5,fill:'#0D1F3D'},cons), consT=mk('text',{y:10.2,'text-anchor':'middle'},cons);
+    const setCons=(testo,x,y)=>{if(!testo){cons.classList.remove('on'); return;} consT.textContent=testo; const w=testo.length*4.05+14; consR.setAttribute('width',w); consR.setAttribute('x',-w/2); consT.setAttribute('x',0); cons.setAttribute('transform',`translate(${x} ${y})`); cons.classList.add('on');};
+    const scudo=mk('g',{class:'scudo'},svgM); for(let i=0;i<3;i++) mk('circle',{r:30},scudo);
+    const respingi=(x,y)=>{scudo.setAttribute('transform',`translate(${x} ${y})`); scudo.classList.remove('on'); void scudo.getBBox(); scudo.classList.add('on');};
+    /* la mano: forme stondate, dita come tubi morbidi che si piegano quando afferra */
+    const mano=mk('g',{class:'mano'},svgM), corpoM=mk('g',{transform:'scale(.95)'},mano);
+    mk('rect',{x:-24,y:-640,width:48,height:560,rx:24,fill:'#2A4199'},corpoM);
+    mk('rect',{x:-29,y:-92,width:58,height:16,rx:8,fill:'#fff'},corpoM);
+    /* sagoma unica: palmo e quattro dita con le punte tonde e piccole fessure tra le dita, pollice a capsula */
+    const pollice=mk('path',{'stroke-width':11},corpoM);
+    const sagoma=mk('path',{class:'sagoma'},corpoM);
+    const DX=[-19.5,-6.5,6.5,19.5], LUN=[30,36,36,30], FW=10, Y0=-36;
+    const piega=g=>{
+      let d=`M-27 -76 L-27 ${Y0-4}`;
+      DX.forEach((x,i)=>{const yb=Y0+LUN[i]*(1-.3*g)-FW/2, sx=x+(i<2?1:-1)*g*2.5, l=sx-FW/2, r=sx+FW/2;
+        d+=` L${(x-FW/2).toFixed(1)} ${Y0} L${l.toFixed(1)} ${yb.toFixed(1)} A${FW/2} ${FW/2} 0 0 0 ${r.toFixed(1)} ${yb.toFixed(1)} L${(x+FW/2).toFixed(1)} ${Y0}`;});
+      d+=` L27 ${Y0-4} L27 -76 Q27 -82 21 -82 L-21 -82 Q-27 -82 -27 -76Z`;
+      sagoma.setAttribute('d',d);
+      pollice.setAttribute('d',`M-24 -60 Q${(-37+5*g).toFixed(1)} ${(-50+4*g).toFixed(1)} ${(-35+9*g).toFixed(1)} ${(-34+8*g).toFixed(1)}`);};
+    piega(0);
 
-    const posa=(x,y,{giu=0,stringe=0,incl=0,alza=0,mostra=true}={})=>{
+    /* inquadratura: il nord Italia. Si sposta solo quando trascini la nuvola */
+    const VB=[30,-80,300,339]; let vb=[...VB];
+    const metti=()=>svgM.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));
+    metti();
+    const segui=(x,y,forza)=>{const tx=clamp(x-vb[2]/2,-20,548-vb[2]), ty=clamp(y-vb[3]*.45,-90,575-vb[3]); vb[0]=lerp(vb[0],tx,forza); vb[1]=lerp(vb[1],ty,forza); metti();};
+
+    const posa=(x,y,{giu=0,stringe=0,incl=0,alza=0,mostra=true,piove=true}={})=>{
       nube.setAttribute('transform',`translate(${x.toFixed(1)} ${(y-alza).toFixed(1)})`);
-      terraOmbra.setAttribute('cx',x.toFixed(1)); terraOmbra.setAttribute('cy',(y+38).toFixed(1));
-      terraOmbra.setAttribute('opacity',(.08-alza*.003).toFixed(3));
+      gocce.setAttribute('transform',`translate(${x.toFixed(1)} ${(y-alza).toFixed(1)})`); gocce.style.opacity=piove?1:0;
+      terraOmbra.setAttribute('cx',x.toFixed(1)); terraOmbra.setAttribute('cy',(y+36).toFixed(1)); terraOmbra.setAttribute('opacity',(.08-alza*.003).toFixed(3));
       mano.style.display=mostra?'':'none';
-      mano.setAttribute('transform',`translate(${x.toFixed(1)} ${(y-alza-46-giu).toFixed(1)}) rotate(${incl.toFixed(2)})`);
-      dita.setAttribute('transform',`translate(0 ${(-stringe*8).toFixed(1)}) scale(1 ${(1-stringe*.22).toFixed(3)})`);
-      pollice.setAttribute('transform',`rotate(${(-stringe*16).toFixed(1)} -43 -66)`);
+      if(mostra){mano.setAttribute('transform',`translate(${x.toFixed(1)} ${(y-alza-40-giu).toFixed(1)}) rotate(${incl.toFixed(2)})`); piega(stringe);}
     };
+    const regioneIn=(x,y)=>{for(const n in REG){const el=REG[n]; const pt=svgM.createSVGPoint(); pt.x=x; pt.y=y; if(el.isPointInFill&&el.isPointInFill(pt)) return n;} return null;};
+    const segna=(n,classe)=>{for(const k in REG) REG[k].classList.remove('piove','no','si'); if(n) REG[n].classList.add(classe);};
 
-    let pos=null, presa=null, da=null, liberaOn=false;
-    let attesa=0;
+    let pos=null, presa=null, da=null, liberaOn=false, attesa=0, ultimoP=-1;
     function aggiorna(){
       attesa=0;
       const r=scena.getBoundingClientRect();
       const p=ridotto.matches?.95:clamp(-r.top/Math.max(1,r.height-innerHeight));
-      const att=p<.3?0:p<.66?1:p<.86?2:3;
-      passi.forEach((li,i)=>li.classList.toggle('on',ridotto.matches||i===att));
-      const libero=p>=.86;
-      nube.classList.toggle('libera',libero);
-      if(!libero&&liberaOn){liberaOn=false; pos=null; esito.textContent=''; esito.classList.remove('no');}
-      if(libero&&pos){pct.classList.remove('on'); return;}
-      const k=seg(p,.4,.66);
-      const giu=(1-seg(p,.16,.34))*640+seg(p,.72,.86)*640;
-      const stringe=seg(p,.33,.4)-seg(p,.66,.72);
-      const alza=Math.sin(Math.PI*k)*18+stringe*6;
-      const x=lerp(LIG[0],LOM[0],k), y=lerp(LIG[1],LOM[1],k);
-      posa(x,y,{giu,stringe,alza,incl:Math.sin(Math.PI*k)*9,mostra:giu<640});
-      pct.classList.toggle('on',p>.68);
+      const att=p<.3?0:p<.62?1:p<.84?2:3;
+      passi.forEach((li,i)=>li.classList.toggle('on',ridotto.matches||i===att)); barre.forEach((b,i)=>b.classList.toggle('on',i<=att));
+      const libero=p>=.84; nube.classList.toggle('libera',libero);
+      if(!libero&&liberaOn){liberaOn=false; pos=null; vb=[...VB]; metti(); esito.textContent=''; esito.classList.remove('no');}
+      if(libero&&pos) return;
+      const k=seg(p,.38,.62), giu=(1-seg(p,.14,.3))*620+seg(p,.7,.84)*620, stringe=seg(p,.3,.38)-seg(p,.62,.7);
+      const alza=Math.sin(Math.PI*k)*18+stringe*5, x=lerp(LIG[0],LOM[0],k), y=lerp(LIG[1],LOM[1],k);
+      const ferma=k===0||k===1;
+      posa(x,y,{giu,stringe,alza,incl:Math.sin(Math.PI*k)*8,mostra:giu<620,piove:ferma&&stringe<.5});
+      if(k===0){segna('Liguria','piove'); setCons('Serre del basilico a rischio',LIG[0],LIG[1]+46);}
+      else if(k===1){segna('Lombardia','piove'); setCons(p>.66?'70% della pioggia · 14–17':'',LOM[0]+6,LOM[1]+44);}
+      else {segna(null); setCons('');}
     }
     const chiedi=()=>{if(!attesa) attesa=requestAnimationFrame(aggiorna);};
     addEventListener('scroll',chiedi,{passive:true}); addEventListener('resize',chiedi); aggiorna();
 
-    /* trascinamento: la mano afferra la nuvola e la segue con un leggero ritardo */
+    /* trascinamento */
     const pt2=svgM.createSVGPoint();
     const inSvg=e=>{pt2.x=e.clientX; pt2.y=e.clientY; const q=pt2.matrixTransform(svgM.getScreenCTM().inverse()); return [q.x,q.y];};
-    let vx=0, ultimo=null;
+    let vx=0, ultimo=0, sopra=null;
     nube.addEventListener('pointerdown',e=>{if(!nube.classList.contains('libera')) return; e.preventDefault(); nube.setPointerCapture(e.pointerId);
-      const q=inSvg(e), cur=pos||LOM; presa={dx:q[0]-cur[0],dy:q[1]-cur[1]}; da=[...cur]; pos=[...cur]; liberaOn=true; ultimo=q[0];
-      nube.classList.add('presa'); pct.classList.remove('on'); esito.textContent=''; esito.classList.remove('no');
-      posa(pos[0],pos[1],{stringe:1,alza:10});});
-    nube.addEventListener('pointermove',e=>{if(!presa) return; const q=inSvg(e); vx=lerp(vx,q[0]-ultimo,.3); ultimo=q[0]; pos=[q[0]-presa.dx,q[1]-presa.dy]; posa(pos[0],pos[1],{stringe:1,alza:10,incl:clamp(vx*1.4,-14,14)});});
-    const sali=(x,y)=>{if(ridotto.matches){posa(x,y,{mostra:false}); return;} const t0=performance.now(); const a=t=>{const u=Math.min(1,(t-t0)/520); posa(x,y,{stringe:1-Math.min(1,u*3),giu:easeIO(u)*640,mostra:u<1}); if(u<1) requestAnimationFrame(a);}; requestAnimationFrame(a);};
-    const lascia=e=>{if(!presa) return; presa=null; nube.classList.remove('presa');
-      nube.style.pointerEvents='none'; const sotto=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.dataset&&el.dataset.r); nube.style.pointerEvents='';
-      const n=sotto&&sotto.dataset.r;
-      const torna=(msg,no)=>{const a=[...pos],b=da,t0=performance.now(); const an=t=>{const u=Math.min(1,(t-t0)/460),e2=easeIO(u); pos=[lerp(a[0],b[0],e2),lerp(a[1],b[1],e2)]; posa(pos[0],pos[1],{stringe:1,alza:10*(1-u),giu:0}); if(u<1) requestAnimationFrame(an); else sali(pos[0],pos[1]);}; requestAnimationFrame(an); esito.textContent=msg; esito.classList.toggle('no',!!no);};
-      if(!n) torna('In mare non serve. Prova su una regione.');
-      else if(PR.has(n)) torna(`${n} è una zona protetta. Qui MAMMA non fa piovere.`,true);
-      else {sali(pos[0],pos[1]); esito.textContent=`Ora piove su ${n}. Grazie per la collaborazione.`;}
+      const q=inSvg(e), cur=pos||LOM; presa={dx:q[0]-cur[0],dy:q[1]-cur[1],cx:e.clientX,cy:e.clientY,ox:cur[0],oy:cur[1]}; da=[...cur]; pos=[...cur]; liberaOn=true; ultimo=e.clientX;
+      nube.classList.add('presa'); esito.textContent=''; esito.classList.remove('no'); setCons(''); segna(null);
+      posa(pos[0],pos[1],{stringe:1,alza:10,piove:false});});
+    nube.addEventListener('pointermove',e=>{if(!presa) return;
+      /* la posizione si calcola dai pixel trascinati, così mentre la vista si sposta la nuvola resta sotto il dito */
+      const m=svgM.getScreenCTM(), sc=m?m.a:1; vx=lerp(vx,e.clientX-ultimo,.3); ultimo=e.clientX;
+      pos=[clamp(presa.ox+(e.clientX-presa.cx)/sc,-10,540),clamp(presa.oy+(e.clientY-presa.cy)/sc,-40,560)];
+      posa(pos[0],pos[1],{stringe:1,alza:10,incl:clamp(vx*1.2,-14,14),piove:false}); segui(pos[0],pos[1],.12);
+      const n=regioneIn(pos[0],pos[1]+20);
+      if(n!==sopra){sopra=n; if(!n){segna(null); esito.textContent=''; esito.classList.remove('no');}
+        else if(PR.has(n)){segna(n,'no'); respingi(pos[0],pos[1]+20); esito.textContent=`${n} è una zona protetta. Qui la pioggia non può cadere.`; esito.classList.add('no');}
+        else {segna(n,'si'); esito.textContent=`${n} è una zona di compensazione. Qui può piovere.`; esito.classList.remove('no');}}});
+    const sali=(x,y,piove)=>{if(ridotto.matches){posa(x,y,{mostra:false,piove}); return;} const t0=performance.now(); const an=t=>{const u=Math.min(1,(t-t0)/520); posa(x,y,{stringe:1-Math.min(1,u*3),giu:easeIO(u)*620,mostra:u<1,piove}); if(u<1) requestAnimationFrame(an);}; requestAnimationFrame(an);};
+    const lascia=()=>{if(!presa) return; presa=null; nube.classList.remove('presa'); sopra=null;
+      const n=regioneIn(pos[0],pos[1]+20);
+      const torna=(msg,no)=>{const a=[...pos],b=da,t0=performance.now(); if(no) respingi(a[0],a[1]+20);
+        const an=t=>{const u=Math.min(1,(t-t0)/520),e2=easeIO(u); pos=[lerp(a[0],b[0],e2),lerp(a[1],b[1],e2)]; posa(pos[0],pos[1],{stringe:1,alza:10*(1-u),piove:false}); segui(pos[0],pos[1],.15); if(u<1) requestAnimationFrame(an); else {const m=regioneIn(pos[0],pos[1]+20); if(m) segna(m,'piove'); sali(pos[0],pos[1],!!m);}};
+        requestAnimationFrame(an); esito.textContent=msg; esito.classList.toggle('no',!!no);};
+      if(!n) torna('In mare non serve. La nuvola torna indietro.');
+      else if(PR.has(n)) torna(`${n} è protetta, la pioggia viene respinta.`,true);
+      else {segna(n,'piove'); sali(pos[0],pos[1],true); setCons(`Piove su ${n}`,pos[0],pos[1]+44); esito.textContent=`Ora piove su ${n}. Le colture di qui non sono protette.`; esito.classList.remove('no');}
     };
     nube.addEventListener('pointerup',lascia); nube.addEventListener('pointercancel',()=>{presa=null; nube.classList.remove('presa');});
   }

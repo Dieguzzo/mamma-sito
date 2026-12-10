@@ -10,7 +10,9 @@
 
   const cv=document.createElement('canvas'); cv.className='m3d-cv'; cv.setAttribute('aria-hidden','true');
   const pinL=document.createElement('div'); pinL.className='m3d-pins';
-  document.getElementById('map').after(cv); cv.after(pinL);
+  /* la tela occupa tutta la sezione e passa sotto al resto, sfumando verso i bordi. L'Italia resta centrata sul riquadro della mappa */
+  const sez=viewer.closest('.n-oggi')||viewer.parentElement;
+  const fondo=document.createElement('div'); fondo.className='m3d-fondo'; fondo.append(cv,pinL); sez.prepend(fondo);
   viewer.classList.add('m3d');
   const ctx=cv.getContext('2d');
 
@@ -58,10 +60,10 @@
   function stepCam(now){if(!tw) return false; const k=Math.min(1,(now-tw.t0)/tw.dur),e=ease(k); for(const key in tw.b) cam[key]=tw.a[key]+(tw.b[key]-tw.a[key])*e; if(k>=1) tw=null; return true;}
   function viewFor(b){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,s=Math.max(b[2]-b[0],(b[3]-b[1])*1.15)*S; const f=54*deg,p=68*deg; return {tx:(cx-264)*S,tz:(cy-280)*S,d:Math.max(460,s*1.55/(2*Math.tan(f/2))+160),p,f};}
 
-  let W=1,H=1,DPR=1,F=1,Cx=0,Cy=0,Cz=0,sp=0,cp=0;
-  function setup(){const p=cam.p; sp=Math.sin(p); cp=Math.cos(p); Cx=cam.tx+par.x*40; Cy=cam.d*sp; Cz=cam.tz+cam.d*cp; F=(H/2)/Math.tan(cam.f/2);}
+  let W=1,H=1,VW=1,VH=1,OX=0,OY=0,DPR=1,F=1,Cx=0,Cy=0,Cz=0,sp=0,cp=0;
+  function setup(){const p=cam.p; sp=Math.sin(p); cp=Math.cos(p); Cx=cam.tx+par.x*40; Cy=cam.d*sp; Cz=cam.tz+cam.d*cp; F=(VH/2)/Math.tan(cam.f/2);}
   /* proiezione: avanti (0,-sin p,-cos p), su (0,cos p,-sin p), destra (1,0,0) */
-  function proj(x,y,z,o,k){const dx=x-Cx,dy=y-Cy,dz=z-Cz; const zc=-dy*sp-dz*cp; const yc=dy*cp-dz*sp; o[k]=W/2+dx*F/zc; o[k+1]=H/2-yc*F/zc; o[k+2]=zc;}
+  function proj(x,y,z,o,k){const dx=x-Cx,dy=y-Cy,dz=z-Cz; const zc=-dy*sp-dz*cp; const yc=dy*cp-dz*sp; o[k]=OX+dx*F/zc; o[k+1]=OY-yc*F/zc; o[k+2]=zc;}
 
   /* ---------- pioggia ---------- */
   const PAIRS=FLOWS.filter(f=>!f.extra).map(f=>({f,s:R[f.from].c,e:R[f.to].c,a:f.pct/100}));
@@ -85,6 +87,7 @@
 
   /* ---------- disegno ---------- */
   const SKY='rgba(255,255,255,0)';
+  let LQ=false; /* mentre la camera vola si salta il superfluo, poi un disegno completo a fermo */
   function draw(now){
     setup();
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
@@ -112,15 +115,15 @@
     const regPath=sh=>{ctx.beginPath(); for(const sub of sh.subs) smooth(sub.p);};
     const alphaOf=sh=>{const fog=sh.z<fn?1:sh.z>ff?.25:1-(sh.z-fn)/(ff-fn)*.75; return fog;};
     const dimmed=sh=>sel&&sel.from!==NAMES[sh.ri]&&sel.to!==NAMES[sh.ri];
-    ctx.save(); ctx.translate(0,Math.max(2,4*Math.sin(cam.p))); ctx.fillStyle='rgba(13,31,61,.09)';
-    for(const sh of SHAPES){regPath(sh); ctx.fill();} ctx.restore();
+    if(!LQ){ctx.save(); ctx.translate(0,Math.max(2,4*Math.sin(cam.p))); ctx.fillStyle='rgba(13,31,61,.09)';
+    for(const sh of SHAPES){regPath(sh); ctx.fill();} ctx.restore();}
     ctx.lineJoin='round'; ctx.lineCap='round';
     for(const sh of SHAPES){ctx.globalAlpha=alphaOf(sh); regPath(sh); ctx.fillStyle=dimmed(sh)?(isP[sh.ri]?'#FBF2B8':'#F6F8FC'):(isP[sh.ri]?'#F7E469':'#FFFFFF'); ctx.fill(); ctx.strokeStyle='#E2E8F4'; ctx.lineWidth=2.4; ctx.stroke();}
     ctx.globalAlpha=1;
     /* grana leggera delle celle */
-    ctx.fillStyle='rgba(13,31,61,.09)'; ctx.beginPath();
+    if(!LQ){ctx.fillStyle='rgba(13,31,61,.09)'; ctx.beginPath();
     for(const g of GRAIN){proj(g[0],g[1],g[2],o,0); if(o[2]<2) continue; const r=Math.max(.5,1.6*F/o[2]*1.1); ctx.rect(o[0]-r,o[1]-r,r*2,r*2);}
-    ctx.fill();
+    ctx.fill();}
 
     /* pioggia: tre livelli in rilievo, fatti di dischi che si fondono in masse morbide */
     const LS=.5*DPR, lw=Math.max(1,Math.round(W*LS)), lh=Math.max(1,Math.round(H*LS));
@@ -129,7 +132,7 @@
     const LV=[[.16,8,'#C3D1FD'],[.42,22,'#8DA7FA'],[.7,36,'#466FF6']];
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; ctx.imageSmoothingEnabled=true;
     for(const [th,h,col] of LV){
-      lc.setTransform(1,0,0,1,0,0); lc.filter='none'; lc.clearRect(0,0,lw,lh); lc.setTransform(LS,0,0,LS,0,0); if(META) lc.filter='url(#m3d-meta)'; lc.fillStyle=col; lc.beginPath(); let any=false;
+      lc.setTransform(1,0,0,1,0,0); lc.filter='none'; lc.clearRect(0,0,lw,lh); lc.setTransform(LS,0,0,LS,0,0); if(META&&!LQ) lc.filter='url(#m3d-meta)'; lc.fillStyle=col; lc.beginPath(); let any=false;
       for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const I=RN[j*NX+i]; if(I<th) continue; W3(3+i*ST,3+j*ST,h,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); if(o[2]<2) continue; const r=ST*S*F/o[2]*.72; lc.moveTo(o[0]+r,o[1]); lc.arc(o[0],o[1],r,0,6.283); any=true;}
       if(!any) continue; lc.fill();
       ctx.drawImage(layer,0,0,cv.width,cv.height);
@@ -159,12 +162,19 @@
     const muove=stepCam(now);
     const u=Math.min(1,(now-kT)/1600), nk=rid()?kTo:kFrom+(kTo-kFrom)*ease(u), kMuove=nk!==k; k=nk;
     const dp=parT.x-par.x, pMuove=Math.abs(dp)>.0015; par.x=pMuove?par.x+dp*.08:parT.x;
-    if(muove||kMuove||pMuove||sporco||u<1){ if(kMuove||sporco) rain(); draw(now); sporco=false; raf=requestAnimationFrame(frame); }
+    const inMoto=muove||kMuove||pMuove;
+    if(inMoto||sporco||LQ){ LQ=inMoto&&!rid(); if(kMuove||sporco) rain(); draw(now); sporco=false; raf=requestAnimationFrame(frame); }
   }
   const kick=()=>{sporco=true; if(!raf&&visible) raf=requestAnimationFrame(frame);};
-  function size(){const r=viewer.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height); DPR=Math.min(2,window.devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-    const mob=W<600; Object.assign(VIEW0,mob?{tz:20,d:820,p:56*deg,f:78*deg}:{tz:140,d:660,p:46*deg,f:66*deg}); if(!sel&&!tw) Object.assign(cam,VIEW0); kick();}
-  new ResizeObserver(size).observe(viewer); size();
+  function size(){const rs=fondo.getBoundingClientRect(), rv=viewer.getBoundingClientRect();
+    W=Math.max(1,rs.width); H=Math.max(1,rs.height); VW=Math.max(1,rv.width); VH=Math.max(1,rv.height); OX=rv.left-rs.left+VW/2; OY=rv.top-rs.top+VH/2;
+    fondo.style.setProperty('--ox',OX+'px'); fondo.style.setProperty('--oy',OY+'px');
+    DPR=Math.min(1.5,window.devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    const mob=VW<600; Object.assign(VIEW0,mob?{tz:20,d:820,p:56*deg,f:78*deg}:{tz:140,d:600,p:46*deg,f:66*deg}); if(!sel&&!tw) Object.assign(cam,VIEW0); kick();}
+  const ro=new ResizeObserver(size); ro.observe(viewer); ro.observe(fondo); size();
+  /* nella pagina Zone e interventi torna la mappa SVG classica */
+  const rotta=()=>{const zone=location.hash==='#zone-e-interventi'; viewer.classList.toggle('m3d',!zone); fondo.hidden=zone; if(!zone) size();};
+  addEventListener('hashchange',rotta); rotta();
 
   /* confronto senza / con MAMMA */
   const segB=[...document.querySelectorAll('.n-seg button')];
@@ -189,7 +199,7 @@
   const zin=document.getElementById('zin'), zout=document.getElementById('zout');
   if(zin) zin.onclick=()=>zoom(1/1.35); if(zout) zout.onclick=()=>zoom(1.35);
   function pick(e){const r=cv.getBoundingClientRect(); const sx=e.clientX-r.left, sy=e.clientY-r.top; setup();
-    let dx=(sx-W/2)/F, dy=-(sy-H/2)/F; let x=dx, y=-sp+cp*dy, z=-cp-sp*dy; const l=Math.hypot(x,y,z); x/=l; y/=l; z/=l;
+    let dx=(sx-OX)/F, dy=-(sy-OY)/F; let x=dx, y=-sp+cp*dy, z=-cp-sp*dy; const l=Math.hypot(x,y,z); x/=l; y/=l; z/=l;
     const ox=Cx, oy=Cy+RE, oz=Cz; const b=ox*x+oy*y+oz*z, c=ox*ox+oy*oy+oz*oz-RE*RE, D=b*b-c; if(D<0) return -1; const t=-b-Math.sqrt(D); if(t<0) return -1;
     const px_=ox+x*t, py_=oy+y*t, pz_=oz+z*t; const mx=px_/py_*RE/S+264, my=pz_/py_*RE/S+280; return regAt(Math.floor(mx/ST),Math.floor(my/ST));}
   const tipEl=document.getElementById('tip');

@@ -111,7 +111,7 @@ body.nuova{
 /* mappa vista dall'orbita (js/mappa3d.js) */
 .viewer.m3d{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
 .viewer.m3d #map,.viewer.m3d .waves{visibility:hidden}
-.m3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(58% 60% at 50% 46%,#000 50%,transparent 100%);mask-image:radial-gradient(58% 60% at 50% 46%,#000 50%,transparent 100%);cursor:url(../assets/cursori/grab.svg) 12 12,grab}
+.m3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(52vw 46vw at var(--ox) var(--oy),#000 38%,transparent 100%),linear-gradient(to bottom,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:radial-gradient(52vw 46vw at var(--ox) var(--oy),#000 38%,transparent 100%),linear-gradient(to bottom,#000 72%,transparent);mask-composite:intersect;cursor:url(../assets/cursori/grab.svg) 12 12,grab}
 .m3d-cv.drag{cursor:url(../assets/cursori/grabbing.svg) 12 12,grabbing}
 .m3d-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .m3d-pin{position:absolute;left:-17px;top:-46px;width:34px;height:46px;padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 200ms ease}
@@ -417,3 +417,57 @@ body.nuova{
 @keyframes n-respira{50%{transform:scale(1.035)}}
 @media (prefers-reduced-motion:reduce){.n-mani .nube .massa{animation:none}}
 @media (max-width:760px){.n-hero-in{padding-top:44px}}
+
+/* la mappa passa sotto al resto della sezione */
+.n-oggi{position:relative;overflow:hidden}
+.n-oggi>.wrap{position:relative;z-index:1}
+.m3d-fondo{position:absolute;inset:0;z-index:0}
+.viewer.m3d{pointer-events:none}
+.viewer.m3d .ui,.viewer.m3d .ui *{pointer-events:auto}
+.m3d-fondo .m3d-pins{z-index:2}
+.nuova #p-home .side{position:relative;z-index:2;box-shadow:0 20px 50px rgba(13,31,61,.18)}
+@media (max-width:760px){.m3d-cv{-webkit-mask-image:radial-gradient(90vw 80vw at var(--ox) var(--oy),#000 40%,transparent 100%);mask-image:radial-gradient(90vw 80vw at var(--ox) var(--oy),#000 40%,transparent 100%)}}
+.n-oggi{padding-bottom:clamp(64px,9vw,150px)}
+.n-oggi>.wrap,.n-oggi .oggi-grid,.n-oggi .slot{pointer-events:none}
+.n-oggi .oggi-head,.n-oggi .side{pointer-events:auto}
+
+/* ---------- Come lavora MAMMA: gerarchia della colonna di testo ---------- */
+.n-scena .n-h2{font-size:clamp(40px,4.4vw,68px);margin:0}
+.n-perche{margin:clamp(14px,1.4vw,20px) 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:#3A4A5E;max-width:36ch}
+.n-avanz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:clamp(28px,3.6vw,52px) 0 18px;max-width:420px}
+.n-avanz i{height:4px;border-radius:2px;background:#D9DCCB;transition:background-color 300ms ease}
+.n-avanz i.on{background:var(--blu-medio)}
+.n-passi ol{min-height:clamp(170px,15vw,220px);margin:0 0 24px}
+.n-passi li small{display:block;font-family:var(--font-etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blu-medio);margin-bottom:10px}
+.n-passi li b{display:block;font-size:clamp(28px,2.7vw,42px);line-height:1.1;letter-spacing:-.02em;color:var(--notte);max-width:16ch}
+.n-passi li span{display:block;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:#3A4A5E;margin-top:10px;max-width:38ch}
+.n-legenda{list-style:none;margin:0 0 28px;padding:16px 0 0;border-top:1px solid #D9DCCB;display:grid;gap:10px;max-width:420px}
+.n-legenda li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--notte)}
+.n-legenda li span{font-weight:400;color:#3A4A5E}
+.n-legenda li span::before{content:"· "}
+.n-legenda .lg{width:22px;height:22px;border-radius:6px;flex:none}
+.n-legenda .lg.p{background:radial-gradient(circle,transparent 3px,rgba(13,31,61,.35) 3.5px,rgba(13,31,61,.35) 5px,transparent 5.5px,transparent 8px,rgba(13,31,61,.35) 8.5px,rgba(13,31,61,.35) 10px,transparent 10.5px) var(--giallo)}
+.n-legenda .lg.c{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(13,31,61,.25);background-image:repeating-linear-gradient(45deg,rgba(13,31,61,.28) 0 1.5px,transparent 1.5px 6px)}
+@media (max-width:760px){.n-perche{display:none}.n-legenda{display:none}.n-avanz{margin:14px 0 12px}.n-passi ol{min-height:150px}}
+/* mappa della scena */
+.n-mani .reg.p{fill:url(#n-pat-p)}.n-mani .reg.c{fill:url(#n-pat-c)}
+.n-mani .reg.piove{fill:#D7E1FF}
+.n-mani .reg.no{stroke:#0D1F3D;stroke-width:2.4}
+.n-mani .reg.si{stroke:var(--blu-medio);stroke-width:2.4;stroke-dasharray:5 4}
+.n-mani .cons{opacity:0;transition:opacity 220ms ease}.n-mani .cons.on{opacity:1}
+.n-mani .cons text{font-size:12px;fill:#fff;font-weight:700}
+.n-mani .scudo circle{fill:none;stroke:#0D1F3D;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.n-mani .scudo.on circle{animation:n-scudo 900ms var(--ease-out) both}
+.n-mani .scudo.on circle:nth-child(2){animation-delay:120ms}.n-mani .scudo.on circle:nth-child(3){animation-delay:240ms}
+@keyframes n-scudo{from{opacity:.8;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+.n-mani .gocce line{stroke:#466FF6;stroke-width:2.2;stroke-linecap:round;animation:n-goccia 800ms linear infinite}
+.n-mani .gocce{transition:opacity 200ms ease}
+.n-mani .mano path{fill:none;stroke:#0D1F3D;stroke-linecap:round}
+.n-esito{text-align:left;font-size:16px}
+.n-passi .n-legenda li{position:static;opacity:1;transform:none;transition:none}
+.n-mani .bordi path{stroke-width:1;vector-effect:non-scaling-stroke}
+.n-mani .reg{stroke-width:2.2;vector-effect:non-scaling-stroke}
+.n-mani .reg.no,.n-mani .reg.si{stroke-width:2.6}
+.n-mani .cons text{font-size:7.4px}
+.n-mani .mano .sagoma{fill:#0D1F3D;stroke:none}
+.n-passi .n-legenda li span{display:inline;font-size:15px;margin:0;max-width:none}
