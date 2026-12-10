@@ -178,7 +178,7 @@
   if(btn&&menu){
     const svgN=menu.querySelector('svg'), head=document.querySelector('.head');
     const NS='http://www.w3.org/2000/svg';
-    const VOCI=[['Cerca','#top','#F7E469','#0D1F3D','cerca'],['Zone e interventi','#zone-e-interventi','#0D1F3D','#fff'],['Bollino e prodotti','../bollino/','#2A4199','#fff'],['Servizi','../servizi/preavvisi/','#3A5FE0','#fff'],['Trasparenza','../trasparenza/','#466FF6','#fff'],["L'Agenzia",'../agenzia/chi-siamo/','#DCE4FD','#0D1F3D']];
+    const VOCI=[['Cerca','#top','#F7E469','#0D1F3D','cerca'],['Zone e interventi','#zone-e-interventi','#0D1F3D','#fff'],['Bollino e prodotti','bollino/','#2A4199','#fff'],['Servizi','servizi/preavvisi/','#3A5FE0','#fff'],['Trasparenza','trasparenza/','#466FF6','#fff'],["L'Agenzia",'agenzia/chi-siamo/','#DCE4FD','#0D1F3D']];
     let aperto=false, origine=btn, chiudiT=0;
     const mk=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.appendChild(n);return n;};
     function costruisci(){

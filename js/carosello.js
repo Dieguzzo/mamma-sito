@@ -9,7 +9,7 @@
   const foto=$('.car-foto'), iCon=$('.car-img-con'), iSenza=$('.car-img-senza'), linea=$('.car-linea');
   const mini=$('.car-mini'), prev=$('.car-prec'), next=$('.car-succ'), viva=$('.car-viva');
   const lCon=$('.car-con'), lSenza=$('.car-senza');
-  const BASE='../assets/prodotti/foto/';
+  const BASE='assets/prodotti/foto/';
   const PROD=[
     {id:'pachino',nome:'Pomodoro di Pachino',sigla:'IGP',dove:'Pachino, Sicilia',m:'di zuccheri',a:'9,2 °Bx',b:'5,1 °Bx',con:'dolce, sapido',senza:'acquoso, spaccato',
       altCon:'Grappolo di pomodorini di Pachino rossi, lucidi e sodi',altSenza:'Lo stesso grappolo senza MAMMA, pomodorini pallidi, spaccati e con macchie scure'},

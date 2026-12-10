@@ -177,6 +177,8 @@
     if(SAG.length){ctT.save(); ctT.beginPath(); for(const sg of SAG){sg.forEach((q,i)=>i?ctT.lineTo(q[0],q[1]):ctT.moveTo(q[0],q[1])); ctT.closePath();} ctT.clip(); giro(true); ctT.restore();}
   }
   function draw(){
+    if(!sez.offsetParent){raf=0; return;}
+    if(!W||!H||!isFinite(W/H)){raf=0; return;}
     camera(); cr=Math.cos(rot); sr=Math.sin(rot); SAG=[];
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
     sfondo(); fondali();
