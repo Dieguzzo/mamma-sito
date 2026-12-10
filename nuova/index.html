@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
 <link rel="stylesheet" href="../css/mamma.css?v=202612102000">
-<link rel="stylesheet" href="../css/nuova.css?v=202612102000">
+<link rel="stylesheet" href="../css/nuova.css?v=202612102030">
 </head>
 <body class="nuova">
 <div class="slim"><div class="wrap"><span>Repubblica Italiana · Agenzia MAMMA</span><div class="slim-r"><span>ITA</span><a class="area" href="../area-riservata/"><span data-icon="utente"></span>Area riservata</a></div></div></div>
@@ -73,18 +73,21 @@
   </section>
 
   <section class="car" id="prodotti" aria-labelledby="t-car"><div class="wrap">
-    <div class="car-testa"><h2 class="n-h2" id="t-car">Cosa protegge MAMMA</h2><p>Sono i prodotti delle zone protette. Sposta il cursore e guarda come sarebbero senza MAMMA.</p></div>
+    <div class="car-testa"><h2 class="n-h2" id="t-car">Cosa protegge MAMMA</h2><p>Sono i prodotti delle zone protette. Trascina la linea sulla foto e guarda come sarebbero senza MAMMA.</p></div>
     <div class="car-palco">
-      <button type="button" class="car-freccia car-prec" aria-label="Prodotto precedente"><span data-icon="chevron"></span></button>
-      <ul class="car-pista" aria-label="Prodotti protetti"></ul>
-      <button type="button" class="car-freccia car-succ" aria-label="Prodotto successivo"><span data-icon="chevron"></span></button>
-    </div>
-    <div class="car-scheda">
-      <label class="car-cursore"><span>Con MAMMA</span><input type="range" min="0" max="100" value="0" aria-label="Da con MAMMA a senza MAMMA"><span>Senza MAMMA</span></label>
-      <div class="car-dati">
-        <img class="car-bollino" src="../assets/bollini/a.webp" alt="Classe A" width="88" height="88">
-        <div class="car-misure"><ul class="car-valori"></ul><p class="car-note"><small>Al palato</small><span class="con"></span><span class="senza"></span></p></div>
+      <p class="car-nome"><span class="car-n"></span> <small class="car-s"></small><span class="car-dove"></span></p>
+      <div class="car-lato car-con"><span class="car-tag">Con MAMMA</span><img class="car-bol" src="../assets/bollini/a.webp" alt="Classe A" width="72" height="72"><b class="car-v"></b><span class="car-m"></span><span class="car-g"></span></div>
+      <div class="car-foto">
+        <img class="car-img-con" alt="" width="1000" height="1000">
+        <img class="car-img-senza" alt="" width="1000" height="1000">
+        <div class="car-linea" role="slider" tabindex="0" aria-label="Confronto tra con MAMMA e senza MAMMA" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="car-maniglia" aria-hidden="true"><span data-icon="chevron"></span><span data-icon="chevron"></span></span></div>
       </div>
+      <div class="car-lato car-senza"><span class="car-tag">Senza MAMMA</span><img class="car-bol" src="../assets/bollini/f.webp" alt="Classe F" width="72" height="72"><b class="car-v"></b><span class="car-m"></span><span class="car-g"></span></div>
+    </div>
+    <div class="car-scelta">
+      <button type="button" class="car-freccia car-prec" aria-label="Prodotto precedente"><span data-icon="chevron"></span></button>
+      <ul class="car-mini" aria-label="Prodotti protetti"></ul>
+      <button type="button" class="car-freccia car-succ" aria-label="Prodotto successivo"><span data-icon="chevron"></span></button>
     </div>
     <p class="car-viva" aria-live="polite"></p>
   </div></section>
@@ -198,7 +201,7 @@
 <script src="../js/mappa.js?v=202612102000"></script>
 <script src="../js/mappa3d.js?v=202612102000"></script>
 <script src="../js/nuova.js?v=202612102000"></script>
-<script src="../js/carosello.js?v=202612102045"></script>
+<script src="../js/carosello.js?v=202612102030"></script>
 <script src="../js/modello.js?v=202612102010"></script>
 </body>
 </html>
