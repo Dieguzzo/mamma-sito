@@ -16,7 +16,7 @@
 
   /* ---------- misure: 1000 unità = larghezza dello schermo ---------- */
   const Z0=-150,Z1=150,PL=40,DIST=2600;
-  let VF=1.9,W=1,H=1,DPR=1,s=1,F=1,cx=0,cy=0,BW=1160,BH=500,X0=-580,X1=580,ps=1,tel=false;
+  let CEIL=500,OU=0,HV=500,VF=1.9,W=1,H=1,DPR=1,s=1,F=1,cx=0,cy=0,BW=1160,BH=500,X0=-580,X1=580,ps=1,tel=false;
   let E=[0,0,0],R=[1,0,0],U=[0,1,0],Fw=[0,0,-1];
   function camera(){const p=.09,T=[0,BH/2,Z1]; E=[T[0],T[1]+DIST*Math.sin(p),T[2]+DIST*Math.cos(p)];
     let f=[T[0]-E[0],T[1]-E[1],T[2]-E[2]]; const l=Math.hypot(...f); Fw=f.map(v=>v/l); R=[1,0,0]; U=[R[1]*Fw[2]-R[2]*Fw[1],R[2]*Fw[0]-R[0]*Fw[2],R[0]*Fw[1]-R[1]*Fw[0]];}
@@ -55,8 +55,8 @@
     const A=P(-BW*.12,PL,0),B=P(BW*.12,PL,0), gr=ctx.createLinearGradient(A[0],A[1],B[0],B[1]);
     gr.addColorStop(0,mix(C.carta,'#C4D2F7',wetL*.85)); gr.addColorStop(1,mix(C.carta,'#C4D2F7',wetR*.85)); ctx.fillStyle=gr; ctx.fill();
   }
-  function collina(x0,x1,amp,z,col,o=0){const HH=Math.min(BH-PL,640), pts=[[x0,PL]]; for(let x=x0;x<=x1;x+=10){const t=(x-x0)/(x1-x0); pts.push([x,PL+HH*amp*Math.pow(Math.sin(Math.PI*t),1.3)*(1+.12*Math.sin(3*Math.PI*t+o))]);} pts.push([x1,PL]); card(pts,z,col,{t:4,sh:false});}
-  function fondali(){const HH=Math.min(BH-PL,640);
+  function collina(x0,x1,amp,z,col,o=0){const HH=Math.min(HV-PL,640), pts=[[x0,PL]]; for(let x=x0;x<=x1;x+=10){const t=(x-x0)/(x1-x0); pts.push([x,PL+HH*amp*Math.pow(Math.sin(Math.PI*t),1.3)*(1+.12*Math.sin(3*Math.PI*t+o))]);} pts.push([x1,PL]); card(pts,z,col,{t:4,sh:false});}
+  function fondali(){const HH=Math.min(HV-PL,640);
     /* Liguria: il mare sul bordo, le colline che ci scendono, tre case sulla costa */
     card(rect(X0,PL,-BW*.3,PL+HH*.05),-146,'#CAD8F6',{t:0});
     collina(-BW*.42,-40,.34,-134,'#DCE8CC',.6); collina(-BW*.8,-BW*.36,.24,-138,'#E3EDD5',1.3); collina(-BW*.36,-BW*.05,.2,-120,'#CCDFB3',2.1);
@@ -65,7 +65,7 @@
     [[.06,.2],[.11,.34],[.16,.26],[.2,.44],[.255,.3],[.3,.38],[.35,.24],[.39,.32],[.44,.22],[.49,.36],[.54,.27],[.6,.4],[.66,.25],[.72,.33]].forEach(([x,hh],i)=>card(rect(BW*x,PL,BW*(x+.042),PL+HH*hh),-136,'#DCE2EF',{t:3,sh:false}));
     [[.08,.14],[.15,.2],[.23,.12],[.29,.18],[.36,.15],[.42,.13],[.5,.17],[.57,.12],[.64,.19],[.71,.14]].forEach(([x,hh])=>card(rect(BW*x,PL,BW*(x+.05),PL+HH*hh),-122,'#E8ECF4',{t:3,sh:false}));
   }
-  function cresta(){const hh=Math.min(BH-PL,640)*.46;
+  function cresta(){const hh=Math.min(HV-PL,640)*.46;
     card([[-170,PL],[-90,PL+hh*.62],[-30,PL+hh*.92],[12,PL+hh],[66,PL+hh*.8],[140,PL+hh*.5],[200,PL]],-40,C.cresta);
     card([[-90,PL],[-20,PL+hh*.5],[36,PL+hh*.56],[110,PL]],20,C.cresta2);}
 
@@ -101,7 +101,7 @@
   let ombX=0,ombW=0,ombY=0,ombH=0;
   const cupola=x=>{if(ombr<.5||!ombW) return null; const t=(x-ombX)/ombW+.5; if(t<.02||t>.98) return null; return ombY+ombH*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)));};
   function ombrello(){const k=ps, xb=BW*.22, z=60, tt=(performance.now()-t0)/1000, bob=rid()?0:Math.sin(tt*1.3)*7*k;
-    const tip=PL+Math.min(380*k,(BH-PL)*.56)+bob, hyb=PL+96*k+bob, o=ombr;
+    const tip=PL+Math.min(380*k,(HV-PL)*.56)+bob, hyb=PL+96*k+bob, o=ombr;
     /* asta e manico a J: una sola linea */
     const r=14*k, pts=[[xb,tip+18*k],[xb,hyb]]; for(let i=0;i<=10;i++){const th=i/10*Math.PI; pts.push([xb-r+r*Math.cos(th),hyb-r*Math.sin(th)]);} pts.push([xb-2*r,hyb+8*k]);
     ctx.shadowColor='rgba(13,31,61,.16)'; ctx.shadowBlur=12*s*DPR; ctx.shadowOffsetY=4*s*DPR;
@@ -128,13 +128,16 @@
   }
   let SAG=[];
   const LAY=[{z:-90,c:C.p1,f:1,o:0},{z:-10,c:C.p2,f:.8,o:1.7},{z:70,c:C.p3,f:.52,o:3.1}];
-  function nuvola(L){const top=BH-4, tt=(performance.now()-t0)/1000, pts=[[X0,BH+260]];
-    for(let x=X0;x<=X1;x+=8){const hh=hx(x)*L.f; const lobo=hh>3?Math.abs(Math.sin(x*.026+L.o+tt*.45))*Math.min(tel?44:26,hh*.42):0; pts.push([x,top-Math.max(0,hh*VF+lobo)]);}
-    pts.push([X1,BH+260]); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)}); if(L===LAY[2]) SAG.push(pts.map(q=>P(q[0],q[1],L.z)));}
+  /* la nuvola è una massa attorno al soffitto visibile: scende nella scena e sale sotto la sezione di sopra, solo dove c'è maltempo */
+  function nuvola(L){const top=CEIL, tt=(performance.now()-t0)/1000, su=[], giu=[];
+    const HM=90*BW/1000;
+    for(let x=X0;x<=X1;x+=8){const h0=hx(x)*L.f, hh=h0<.3?0:Math.pow(h0,.6)*Math.pow(HM,.4); const lobo=hh>3?Math.abs(Math.sin(x*.026+L.o+tt*.45))*Math.min(tel?44:26,hh*.42):0, l2=hh>3?Math.abs(Math.sin(x*.019+L.o*1.7+tt*.3))*Math.min(30,hh*.3):0;
+      giu.push([x,top-Math.max(0,hh*VF+lobo)]); su.push([x,top+Math.min(OU+40,hh*VF*.9+l2)]);}
+    const pts=giu.concat(su.reverse()); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)}); if(L===LAY[2]) SAG.push(pts.map(q=>P(q[0],q[1],L.z)));}
   function pioggia(z,j){const tt=(performance.now()-t0)/1000, gg=moto?a-rot:0, dx=Math.sin(gg), dy=-Math.cos(gg);
     ctx.strokeStyle='rgba(58,95,224,.55)'; ctx.lineWidth=Math.max(2,3*s); ctx.lineCap='round'; ctx.beginPath();
     for(let x=X0+14;x<X1;x+=(tel?54:44)){const hh=hx(x), I=hh/(H0*BW/1000*1.6); if(I<.18) continue; const n=Math.min(1,I);
-      const yb=BH-4-hh*(VF-.2); let yg=PL; const cu=cupola(x); if(cu!=null) yg=Math.max(yg,cu+4);
+      const yb=CEIL-hh*(VF-.2); let yg=PL; const cu=cupola(x); if(cu!=null) yg=Math.max(yg,cu+4);
       const span=(yb-yg)/(-dy); if(span<20) continue;
       for(let k=0;k<3;k++){const d=(((tt*560+x*7.1+j*131)+k*span/3)%span+span)%span, d2=d+(tel?56:36)*n; if(d2>span) continue;
         const A=P(x+dx*d,yb+dy*d,z),B=P(x+dx*d2,yb+dy*d2,z); ctx.moveTo(...A); ctx.lineTo(...B);}}
@@ -179,8 +182,10 @@
     cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); if(cvT){cvT.width=cv.width; cvT.height=cv.height;}
     tel=W<700; s=W/1000; VF=tel?5:1.9;
     BW=tel?1120:1160;
-    const yC=-H*(tel?.0:.03), yB=H*(tel?.84:.95); X0=-BW*1.4; X1=BW*1.4; BH=(yB-yC)/s; PV.y=PL;
-    ps=cl((BH-PL)*(tel?.5:.68)/440,.5,1.6);
+    /* la sezione sale sotto quella della mappa di --sopra: lì passa solo la nuvola, la scena vera sta nella parte visibile */
+    const O=Math.max(0,-parseFloat(getComputedStyle(sez).marginTop)||0), Hv=H-O;
+    const yC=0, yB=O+Hv*(tel?.84:.95); X0=-BW*1.4; X1=BW*1.4; BH=(yB-yC)/s; PV.y=PL; HV=(Hv*(tel?.84:.95))/s; OU=O/s; CEIL=BH-OU-4;
+    ps=cl((HV-PL)*(tel?.5:.68)/440,.5,1.6);
     F=s*DIST; cx=W/2; cy=(yC+yB)/2;
     parole(); if(!raf) draw();
   }
