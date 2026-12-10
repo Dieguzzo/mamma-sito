@@ -95,7 +95,7 @@
     const [tx,ty]=pt(1); foglia(tx,ty,26*k,(80-secco*120)*deg,z+7,col,col2); foglia(tx,ty,22*k,(110+secco*90)*deg,z+7,col,col2);
     /* fiori quando è al massimo */
     if(fiore>.02){ctx.strokeStyle=col2; ctx.lineWidth=Math.max(1.5,3*s*k); ctx.beginPath(); ctx.moveTo(...P(tx,ty,z+8)); ctx.lineTo(...P(tx,ty+58*k*fiore,z+8)); ctx.stroke();
-      for(let i=0;i<5;i++){const yy=ty+12*k+i*11*k*fiore, r=(9-i)*k*fiore; for(const sx of [-1,1]) card(circ(tx+sx*(7-i)*k*fiore,yy,r,12),z+9,C.giallo,{t:3,sh:false,edge:'#D9C23F'});}}
+      for(let i=0;i<5;i++){const yy=ty+12*k+i*11*k*fiore, r=(9-i)*k*fiore; for(const sx of [-1,1]) {const fc=circ(tx+sx*(7-i)*k*fiore,yy,r*1.15,12); card(fc,z+9,C.giallo,{t:5,edge:'#B8900F'}); path(fc,z+9); ctx.strokeStyle='#9C7A0C'; ctx.lineWidth=Math.max(1,1.6*s*k); ctx.stroke();}}}
   }
   /* Lombardia: una mano con l'ombrello, che si apre quando piove */
   let ombX=0,ombW=0,ombY=0,ombH=0;

@@ -61,7 +61,7 @@
   function viewFor(b){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,s=Math.max(b[2]-b[0],(b[3]-b[1])*1.15)*S; const f=54*deg,p=68*deg; return {tx:(cx-264)*S,tz:(cy-280)*S,d:Math.max(460,s*1.55/(2*Math.tan(f/2))+160),p,f};}
 
   let W=1,H=1,VW=1,VH=1,OX=0,OY=0,DPR=1,F=1,Cx=0,Cy=0,Cz=0,sp=0,cp=0;
-  function setup(){const p=cam.p; sp=Math.sin(p); cp=Math.cos(p); Cx=cam.tx+par.x*40; Cy=cam.d*sp; Cz=cam.tz+cam.d*cp; F=(VH/2)/Math.tan(cam.f/2);}
+  function setup(){const p=cam.p; sp=Math.sin(p); cp=Math.cos(p); Cx=cam.tx; Cy=cam.d*sp; Cz=cam.tz+cam.d*cp; F=(VH/2)/Math.tan(cam.f/2);}
   /* proiezione: avanti (0,-sin p,-cos p), su (0,cos p,-sin p), destra (1,0,0) */
   function proj(x,y,z,o,k){const dx=x-Cx,dy=y-Cy,dz=z-Cz; const zc=-dy*sp-dz*cp; const yc=dy*cp-dz*sp; o[k]=OX+dx*F/zc; o[k+1]=OY-yc*F/zc; o[k+2]=zc;}
 
@@ -139,6 +139,13 @@
     }
     ctx.restore();
     ctx.globalAlpha=1;
+    /* scia tratteggiata del percorso della pioggia, cresce con lo spostamento e resta quando è fermo */
+    if(k>.02){ctx.save(); ctx.setLineDash([5,6]); ctx.lineCap='round'; ctx.lineWidth=2;
+      for(const q of PAIRS){const dim=sel&&sel!==q.f; ctx.strokeStyle=dim?'rgba(42,65,153,.18)':'rgba(42,65,153,.75)';
+        const dx=q.e[0]-q.s[0],dy=q.e[1]-q.s[1],L=Math.hypot(dx,dy); const pt=t=>{const ar=Math.sin(Math.PI*t)*22; W3(q.s[0]+dx*t-dy/L*ar,q.s[1]+dy*t+dx/L*ar,3,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); return [o[0],o[1]];};
+        ctx.beginPath(); for(let t=0;t<=k+1e-6;t+=.05){const p=pt(Math.min(t,k)); t?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);} ctx.stroke();
+        if(k>.85){const a1=pt(k),a0=pt(k-.06),an=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]); ctx.setLineDash([]); ctx.fillStyle=ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(a1[0]+Math.cos(an)*7,a1[1]+Math.sin(an)*7); ctx.lineTo(a1[0]+Math.cos(an+2.5)*7,a1[1]+Math.sin(an+2.5)*7); ctx.lineTo(a1[0]+Math.cos(an-2.5)*7,a1[1]+Math.sin(an-2.5)*7); ctx.closePath(); ctx.fill(); ctx.setLineDash([5,6]);}}
+      ctx.restore();}
     /* i confini restano visibili anche sotto la pioggia */
     ctx.strokeStyle='rgba(13,31,61,.42)'; ctx.lineWidth=1; for(const sh of SHAPES){regPath(sh); ctx.stroke();}
     /* contorni della coppia scelta e della regione sotto il puntatore, sopra la pioggia */
@@ -148,10 +155,16 @@
     /* pin */
     const all=document.body.classList.contains('show-all');
     for(const {v,b} of pins){const on=(sel&&v.flow===sel.id)||all; b.classList.toggle('vis',on); b.tabIndex=on?0:-1; b.classList.toggle('cur',curInt===v);
-      if(on){W3(v.p[0],v.p[1],0,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); b.style.transform=`translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;}}
+      if(on){W3(v.p[0],v.p[1],0,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); b.style.transform=`translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;
+        const m=velo(o[0],o[1]); b.style.opacity=m.toFixed(2); const vivo=m>.4; b.style.pointerEvents=vivo?'':'none'; if(!vivo) b.tabIndex=-1;}
+      else {b.style.opacity=''; b.style.pointerEvents='';}}
     com.classList.toggle('vis',!!comP);
     if(comP){W3(comP[0],comP[1],0,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); com.style.transform=`translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;}
   }
+
+  /* quanto si vede un punto sotto la sfumatura della tela (stessa maschera del CSS di .m3d-cv) */
+  function velo(x,y){const mob=innerWidth<=760, vw=innerWidth/100, rx=(mob?90:52)*vw, ry=(mob?80:46)*vw;
+    const d=Math.hypot((x-OX)/rx,(y-OY)/ry), ar=d<=.38?1:Math.max(0,1-(d-.38)/.62), yy=y/H, al=mob?1:(yy<=.72?1:Math.max(0,1-(yy-.72)/.28)); return ar*al;}
 
   /* ---------- ciclo ---------- */
   let raf=0;
@@ -160,10 +173,10 @@
   function frame(now){
     raf=0; if(!visible) return;
     const muove=stepCam(now);
-    const u=Math.min(1,(now-kT)/1600), nk=rid()?kTo:kFrom+(kTo-kFrom)*ease(u), kMuove=nk!==k; k=nk;
+    const u=Math.min(1,(now-kT)/3400), nk=rid()?kTo:kFrom+(kTo-kFrom)*ease(u), kMuove=nk!==k; k=nk;
     const dp=parT.x-par.x, pMuove=Math.abs(dp)>.0015; par.x=pMuove?par.x+dp*.08:parT.x;
     const inMoto=muove||kMuove||pMuove;
-    if(inMoto||sporco||LQ){ LQ=inMoto&&!rid(); if(kMuove||sporco) rain(); draw(now); sporco=false; raf=requestAnimationFrame(frame); }
+    if(inMoto||sporco||LQ){ LQ=muove&&!rid(); if(kMuove||sporco) rain(); draw(now); sporco=false; raf=requestAnimationFrame(frame); }
   }
   const kick=()=>{sporco=true; if(!raf&&visible) raf=requestAnimationFrame(frame);};
   function size(){const rs=fondo.getBoundingClientRect(), rv=viewer.getBoundingClientRect();
@@ -180,8 +193,8 @@
   const segB=[...document.querySelectorAll('.n-seg button')];
   function modo(v,subito){kFrom=subito?(v==='con'?1:0):k; kTo=v==='con'?1:0; kT=subito?0:performance.now(); segB.forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===v)); kick();}
   segB.forEach(b=>b.addEventListener('click',()=>modo(b.dataset.modo)));
-  let mostrato=false;
-  new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting; if(visible){if(!mostrato&&!rid()){mostrato=true; modo('senza',true); setTimeout(()=>modo('con'),900);} kick();}}),{threshold:.3}).observe(viewer);
+  let mostrato=false, fuori=-1e9;
+  new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting; if(visible){if(!rid()&&!sel&&performance.now()-fuori>1500){mostrato=true; modo('senza',true); setTimeout(()=>modo('con'),700);} kick();} else fuori=performance.now();}),{threshold:.3}).observe(viewer);
 
   /* ---------- collegamento con mappa.js ---------- */
   /* la pagina scorre fino alla mappa solo quando la scelta arriva dalla ricerca, non da un clic sulla mappa o sul pannello */
@@ -210,7 +223,6 @@
     if(drag){const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.hypot(dx,dy)>4){moved=true; cv.classList.add('drag');}
       if(moved){const u=cam.d/F; cam.tx=Math.max(-520,Math.min(520,drag.tx-dx*u)); cam.tz=Math.max(-640,Math.min(520,drag.tz-dy*u/sp)); kick();} return;}
     if(e.target!==cv){if(hov>=0){hov=-1; tipEl&&tipEl.classList.remove('on'); kick();} return;}
-    parT.x=(e.clientX-r.left)/r.width-.5; if(!raf&&visible) raf=requestAnimationFrame(frame);
     const h=pick(e); if(h!==hov){hov=h; kick();}
     if(tipEl){if(h>=0){tipEl.textContent=`${NAMES[h]} · ${isP[h]?'zona protetta':'zona di compensazione'}`; tipEl.style.left=(e.clientX-r.left)+'px'; tipEl.style.top=(e.clientY-r.top)+'px'; tipEl.classList.add('on');} else tipEl.classList.remove('on');}
   });

@@ -167,7 +167,7 @@
     const mk=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.appendChild(n);return n;};
     function costruisci(){
       /* il centro è sempre il pulsante aperto (un cerchio di 56 px in alto a destra), dove sta la X */
-      const W=innerWidth,H=innerHeight, cx=W-16-28, cy=16+28;
+      const W=document.documentElement.clientWidth,H=innerHeight, cx=W-16-28, cy=16+28; /* senza la barra di scorrimento, che su Windows è larga 17 px */
       const mob=W<760, T=mob?58:84, R0=mob?36:40, fs=mob?18:26;
       svgN.setAttribute('viewBox',`0 0 ${W} ${H}`); svgN.innerHTML='';
       const velo=mk('rect',{x:0,y:0,width:W,height:H,class:'velo'},svgN); velo.addEventListener('click',chiudi);
