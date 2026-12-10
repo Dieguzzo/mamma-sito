@@ -186,3 +186,44 @@ body .collegamenti a::before{content:"";position:absolute;inset:6px -16px;border
 body .funzione{background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte);padding:18px 0 0}
 body .funzione .quadro-ico{display:none}
 body .funzione b{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em}
+
+/* settimana di un comune, chiara (Preavvisi): stessa grammatica della compensazione in home */
+.sett{margin-top:18px}
+.sett-t{margin:0 0 10px;font-weight:700;font-size:17px;color:var(--notte)}
+.sett ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sett li{display:flex;flex-direction:column;gap:6px}
+.sett .gg{display:flex;flex-direction:column;line-height:1.2;font-size:12px;color:#3A4A5E;text-transform:capitalize;white-space:nowrap}.sett .gg b{color:var(--notte);font-size:14px}
+.sett .cella{display:grid;place-items:center;height:56px;border-radius:8px;background:#F1F3F5;color:#9AA3AE;font-weight:700}
+.sett .cella svg{width:26px;height:26px}
+.sett .pioggia .cella,.sett .grandine .cella{background:var(--blu-vivo);color:#fff}
+.sett .sole .cella{background:var(--giallo);color:var(--notte)}
+.sett .sett-oggi .gg{color:var(--notte);font-weight:700}
+.sett .sett-oggi .cella{box-shadow:inset 0 0 0 2px var(--notte)}
+@media (max-width:760px){.sett ol{gap:3px}.sett .cella{height:44px;border-radius:6px}.sett .cella svg{width:20px;height:20px}.sett .gg{font-size:10px}.sett .gg b{font-size:12px}}
+
+/* segnalazioni: i motivi come righe, e il limite di cosa si può segnalare messo in evidenza */
+body .motivi{grid-template-columns:minmax(0,1fr);gap:0}
+body .motivo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 200px;gap:6px 28px;align-items:center;min-height:0;padding:22px 0;background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--notte)}
+body .motivo:last-child{border-bottom:2px solid var(--notte)}
+body .motivo .quadro-ico{display:none}
+body .motivo b{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.15;letter-spacing:-.015em}
+body .motivo p{font-size:16px}
+body .motivo .link-freccia{margin:0;white-space:nowrap;justify-self:end}
+@media (hover:hover) and (pointer:fine){body .motivo:hover b{text-decoration:underline;text-underline-offset:4px}}
+body .non-possibile{background:var(--notte);color:#fff;box-shadow:none;border-radius:var(--r);padding:clamp(22px,2.4vw,32px)}
+body .non-possibile .tit{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.01em;color:#fff}
+body .non-possibile .tit svg{color:var(--giallo)}
+body .non-possibile p{color:rgba(255,255,255,.88);font-size:16px;line-height:1.5}
+body .non-possibile small{color:rgba(255,255,255,.7)}
+@media (max-width:760px){body .motivo{grid-template-columns:minmax(0,1fr)}body .motivo .link-freccia{justify-self:start}}
+
+/* trasparenza: la pioggia spostata per coppia di regioni, in barre */
+.flussi>h2{font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.flussi .sotto{margin:0 0 20px;color:#3A4A5E;font-size:16px}
+.flussi-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flussi-l li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 56px;gap:16px;align-items:center}
+.flussi-l .cp{font-weight:700;font-size:16px}.flussi-l .fr{color:var(--blu-medio)}
+.flussi-l .barra{height:16px;border-radius:3px;background:#F1F3F5;overflow:hidden}
+.flussi-l .barra i{display:block;height:100%;width:var(--w);background:var(--blu-vivo);border-radius:3px}
+.flussi-l b{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
+@media (max-width:760px){.flussi-l li{grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px}.flussi-l .barra{grid-column:1/-1;grid-row:2}}

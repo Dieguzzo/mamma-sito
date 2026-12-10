@@ -585,7 +585,7 @@ body.nuova{
 }
 @media (max-width:760px){
   .riga-z{grid-template-columns:minmax(0,1fr)}
-  .riga-z .z{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.riga-z .cl{margin:0}
+  .riga-z .z{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:4px 8px;flex-wrap:wrap}.riga-z .cl{margin:0}
   .riga-z ol{gap:4px}.gg{font-size:11px}.gg b{font-size:13px}.cella{height:52px;border-radius:6px}.cella svg{width:22px}
 }
 

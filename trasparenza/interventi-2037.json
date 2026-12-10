@@ -78,8 +78,8 @@
   },
   {
    "data": "2037-11-15",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -150,8 +150,8 @@
   },
   {
    "data": "2037-11-13",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 62,
    "esito": "riuscito"
@@ -222,8 +222,8 @@
   },
   {
    "data": "2037-11-11",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -286,16 +286,16 @@
   },
   {
    "data": "2037-11-09",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 56,
    "esito": "riuscito"
   },
   {
    "data": "2037-11-09",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -350,8 +350,8 @@
   },
   {
    "data": "2037-11-07",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -454,8 +454,8 @@
   },
   {
    "data": "2037-11-03",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -542,16 +542,16 @@
   },
   {
    "data": "2037-10-31",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
   },
   {
    "data": "2037-10-31",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -582,8 +582,8 @@
   },
   {
    "data": "2037-10-30",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -662,16 +662,16 @@
   },
   {
    "data": "2037-10-28",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
   },
   {
    "data": "2037-10-28",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -718,8 +718,8 @@
   },
   {
    "data": "2037-10-26",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -750,8 +750,8 @@
   },
   {
    "data": "2037-10-25",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
@@ -798,16 +798,16 @@
   },
   {
    "data": "2037-10-24",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
   },
   {
    "data": "2037-10-24",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 48,
    "esito": "riuscito"
@@ -862,8 +862,8 @@
   },
   {
    "data": "2037-10-22",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 67,
    "esito": "riuscito"
@@ -942,8 +942,8 @@
   },
   {
    "data": "2037-10-20",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -966,8 +966,8 @@
   },
   {
    "data": "2037-10-19",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -998,8 +998,8 @@
   },
   {
    "data": "2037-10-18",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -1022,8 +1022,8 @@
   },
   {
    "data": "2037-10-17",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -1054,8 +1054,8 @@
   },
   {
    "data": "2037-10-16",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 56,
    "esito": "riuscito"
@@ -1094,8 +1094,8 @@
   },
   {
    "data": "2037-10-14",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
@@ -1110,8 +1110,8 @@
   },
   {
    "data": "2037-10-13",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -1134,8 +1134,8 @@
   },
   {
    "data": "2037-10-12",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -1158,8 +1158,8 @@
   },
   {
    "data": "2037-10-11",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -1214,8 +1214,8 @@
   },
   {
    "data": "2037-10-09",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -1278,8 +1278,8 @@
   },
   {
    "data": "2037-10-07",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -1342,16 +1342,16 @@
   },
   {
    "data": "2037-10-05",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 64,
    "esito": "riuscito"
   },
   {
    "data": "2037-10-05",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 46,
    "esito": "riuscito"
@@ -1382,8 +1382,8 @@
   },
   {
    "data": "2037-10-04",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -1422,8 +1422,8 @@
   },
   {
    "data": "2037-10-03",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -1446,8 +1446,8 @@
   },
   {
    "data": "2037-10-02",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -1502,8 +1502,8 @@
   },
   {
    "data": "2037-09-30",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -1574,8 +1574,8 @@
   },
   {
    "data": "2037-09-28",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -1630,8 +1630,8 @@
   },
   {
    "data": "2037-09-26",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
@@ -1694,8 +1694,8 @@
   },
   {
    "data": "2037-09-23",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -1806,8 +1806,8 @@
   },
   {
    "data": "2037-09-20",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
@@ -1838,8 +1838,8 @@
   },
   {
    "data": "2037-09-19",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
@@ -1886,8 +1886,8 @@
   },
   {
    "data": "2037-09-17",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -2030,8 +2030,8 @@
   },
   {
    "data": "2037-09-13",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -2054,8 +2054,8 @@
   },
   {
    "data": "2037-09-12",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -2094,16 +2094,16 @@
   },
   {
    "data": "2037-09-11",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
   },
   {
    "data": "2037-09-11",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 46,
    "esito": "riuscito"
@@ -2198,8 +2198,8 @@
   },
   {
    "data": "2037-09-08",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 43,
    "esito": "riuscito"
@@ -2302,8 +2302,8 @@
   },
   {
    "data": "2037-09-05",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -2366,8 +2366,8 @@
   },
   {
    "data": "2037-09-03",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -2430,8 +2430,8 @@
   },
   {
    "data": "2037-09-01",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -2502,8 +2502,8 @@
   },
   {
    "data": "2037-08-30",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -2542,8 +2542,8 @@
   },
   {
    "data": "2037-08-29",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 62,
    "esito": "riuscito"
@@ -2678,16 +2678,16 @@
   },
   {
    "data": "2037-08-25",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
   },
   {
    "data": "2037-08-25",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 46,
    "esito": "riuscito"
@@ -2702,8 +2702,8 @@
   },
   {
    "data": "2037-08-24",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -2742,8 +2742,8 @@
   },
   {
    "data": "2037-08-22",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -2798,8 +2798,8 @@
   },
   {
    "data": "2037-08-20",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -2838,8 +2838,8 @@
   },
   {
    "data": "2037-08-19",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 67,
    "esito": "riuscito"
@@ -2854,8 +2854,8 @@
   },
   {
    "data": "2037-08-18",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -2886,8 +2886,8 @@
   },
   {
    "data": "2037-08-17",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -2950,8 +2950,8 @@
   },
   {
    "data": "2037-08-15",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -2990,8 +2990,8 @@
   },
   {
    "data": "2037-08-14",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -3022,8 +3022,8 @@
   },
   {
    "data": "2037-08-13",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 47,
    "esito": "riuscito"
@@ -3070,8 +3070,8 @@
   },
   {
    "data": "2037-08-12",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -3134,8 +3134,8 @@
   },
   {
    "data": "2037-08-10",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 65,
    "esito": "riuscito"
@@ -3174,8 +3174,8 @@
   },
   {
    "data": "2037-08-09",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 48,
    "esito": "riuscito"
@@ -3222,8 +3222,8 @@
   },
   {
    "data": "2037-08-07",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -3302,16 +3302,16 @@
   },
   {
    "data": "2037-08-04",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 62,
    "esito": "riuscito"
   },
   {
    "data": "2037-08-04",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -3406,8 +3406,8 @@
   },
   {
    "data": "2037-07-31",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -3510,8 +3510,8 @@
   },
   {
    "data": "2037-07-28",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -3574,16 +3574,16 @@
   },
   {
    "data": "2037-07-26",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 65,
    "esito": "riuscito"
   },
   {
    "data": "2037-07-26",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -3678,8 +3678,8 @@
   },
   {
    "data": "2037-07-23",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -3702,8 +3702,8 @@
   },
   {
    "data": "2037-07-22",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -3814,8 +3814,8 @@
   },
   {
    "data": "2037-07-19",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -3870,16 +3870,16 @@
   },
   {
    "data": "2037-07-18",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
   },
   {
    "data": "2037-07-18",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -3926,16 +3926,16 @@
   },
   {
    "data": "2037-07-16",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
   },
   {
    "data": "2037-07-16",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 48,
    "esito": "riuscito"
@@ -4006,8 +4006,8 @@
   },
   {
    "data": "2037-07-14",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -4054,16 +4054,16 @@
   },
   {
    "data": "2037-07-12",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
   },
   {
    "data": "2037-07-12",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 43,
    "esito": "riuscito"
@@ -4118,8 +4118,8 @@
   },
   {
    "data": "2037-07-10",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -4166,8 +4166,8 @@
   },
   {
    "data": "2037-07-08",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -4190,8 +4190,8 @@
   },
   {
    "data": "2037-07-07",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -4222,16 +4222,16 @@
   },
   {
    "data": "2037-07-06",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 64,
    "esito": "riuscito"
   },
   {
    "data": "2037-07-06",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -4302,8 +4302,8 @@
   },
   {
    "data": "2037-07-04",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -4462,8 +4462,8 @@
   },
   {
    "data": "2037-06-29",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -4478,8 +4478,8 @@
   },
   {
    "data": "2037-06-28",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -4502,8 +4502,8 @@
   },
   {
    "data": "2037-06-27",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 48,
    "esito": "riuscito"
@@ -4526,8 +4526,8 @@
   },
   {
    "data": "2037-06-26",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -4718,8 +4718,8 @@
   },
   {
    "data": "2037-06-19",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -4758,8 +4758,8 @@
   },
   {
    "data": "2037-06-18",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -4822,8 +4822,8 @@
   },
   {
    "data": "2037-06-15",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -4854,16 +4854,16 @@
   },
   {
    "data": "2037-06-14",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
   },
   {
    "data": "2037-06-14",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -4958,8 +4958,8 @@
   },
   {
    "data": "2037-06-12",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -4998,8 +4998,8 @@
   },
   {
    "data": "2037-06-11",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -5014,8 +5014,8 @@
   },
   {
    "data": "2037-06-10",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -5046,8 +5046,8 @@
   },
   {
    "data": "2037-06-09",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 46,
    "esito": "riuscito"
@@ -5070,8 +5070,8 @@
   },
   {
    "data": "2037-06-08",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -5134,8 +5134,8 @@
   },
   {
    "data": "2037-06-07",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -5174,8 +5174,8 @@
   },
   {
    "data": "2037-06-05",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 62,
    "esito": "riuscito"
@@ -5230,8 +5230,8 @@
   },
   {
    "data": "2037-06-03",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
@@ -5358,8 +5358,8 @@
   },
   {
    "data": "2037-05-30",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 56,
    "esito": "riuscito"
@@ -5382,8 +5382,8 @@
   },
   {
    "data": "2037-05-29",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
@@ -5422,8 +5422,8 @@
   },
   {
    "data": "2037-05-28",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -5542,8 +5542,8 @@
   },
   {
    "data": "2037-05-23",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -5614,8 +5614,8 @@
   },
   {
    "data": "2037-05-21",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -5662,16 +5662,16 @@
   },
   {
    "data": "2037-05-20",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
   },
   {
    "data": "2037-05-20",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -5782,8 +5782,8 @@
   },
   {
    "data": "2037-05-16",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -5814,8 +5814,8 @@
   },
   {
    "data": "2037-05-15",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -5862,8 +5862,8 @@
   },
   {
    "data": "2037-05-14",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -5910,8 +5910,8 @@
   },
   {
    "data": "2037-05-13",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
@@ -5950,8 +5950,8 @@
   },
   {
    "data": "2037-05-12",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -5990,8 +5990,8 @@
   },
   {
    "data": "2037-05-11",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -6038,8 +6038,8 @@
   },
   {
    "data": "2037-05-10",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
@@ -6070,8 +6070,8 @@
   },
   {
    "data": "2037-05-09",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -6102,8 +6102,8 @@
   },
   {
    "data": "2037-05-08",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -6182,8 +6182,8 @@
   },
   {
    "data": "2037-05-06",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 67,
    "esito": "riuscito"
@@ -6230,16 +6230,16 @@
   },
   {
    "data": "2037-05-04",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 65,
    "esito": "riuscito"
   },
   {
    "data": "2037-05-04",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 45,
    "esito": "riuscito"
@@ -6286,8 +6286,8 @@
   },
   {
    "data": "2037-05-03",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 64,
    "esito": "riuscito"
@@ -6414,8 +6414,8 @@
   },
   {
    "data": "2037-04-27",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -6470,16 +6470,16 @@
   },
   {
    "data": "2037-04-25",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
   },
   {
    "data": "2037-04-25",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 48,
    "esito": "riuscito"
@@ -6526,16 +6526,16 @@
   },
   {
    "data": "2037-04-23",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
   },
   {
    "data": "2037-04-23",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -6646,8 +6646,8 @@
   },
   {
    "data": "2037-04-20",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
@@ -6694,8 +6694,8 @@
   },
   {
    "data": "2037-04-19",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -6726,8 +6726,8 @@
   },
   {
    "data": "2037-04-18",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -6750,8 +6750,8 @@
   },
   {
    "data": "2037-04-17",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
@@ -6846,16 +6846,16 @@
   },
   {
    "data": "2037-04-15",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
   },
   {
    "data": "2037-04-15",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 46,
    "esito": "riuscito"
@@ -6878,8 +6878,8 @@
   },
   {
    "data": "2037-04-14",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 65,
    "esito": "riuscito"
@@ -6966,8 +6966,8 @@
   },
   {
    "data": "2037-04-11",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -7062,8 +7062,8 @@
   },
   {
    "data": "2037-04-08",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 64,
    "esito": "riuscito"
@@ -7110,16 +7110,16 @@
   },
   {
    "data": "2037-04-07",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 65,
    "esito": "riuscito"
   },
   {
    "data": "2037-04-07",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -7158,16 +7158,16 @@
   },
   {
    "data": "2037-04-06",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
   },
   {
    "data": "2037-04-06",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -7222,8 +7222,8 @@
   },
   {
    "data": "2037-04-05",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -7254,8 +7254,8 @@
   },
   {
    "data": "2037-04-04",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -7374,8 +7374,8 @@
   },
   {
    "data": "2037-03-31",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -7390,8 +7390,8 @@
   },
   {
    "data": "2037-03-30",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -7422,8 +7422,8 @@
   },
   {
    "data": "2037-03-29",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -7502,8 +7502,8 @@
   },
   {
    "data": "2037-03-26",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -7558,16 +7558,16 @@
   },
   {
    "data": "2037-03-24",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
   },
   {
    "data": "2037-03-24",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -7630,16 +7630,16 @@
   },
   {
    "data": "2037-03-20",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
   },
   {
    "data": "2037-03-20",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -7686,8 +7686,8 @@
   },
   {
    "data": "2037-03-19",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 54,
    "esito": "riuscito"
@@ -7734,8 +7734,8 @@
   },
   {
    "data": "2037-03-17",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 62,
    "esito": "riuscito"
@@ -7766,8 +7766,8 @@
   },
   {
    "data": "2037-03-16",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -7790,16 +7790,16 @@
   },
   {
    "data": "2037-03-15",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
   },
   {
    "data": "2037-03-15",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 45,
    "esito": "riuscito"
@@ -7862,16 +7862,16 @@
   },
   {
    "data": "2037-03-13",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
   },
   {
    "data": "2037-03-13",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -7918,8 +7918,8 @@
   },
   {
    "data": "2037-03-12",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -7966,8 +7966,8 @@
   },
   {
    "data": "2037-03-11",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 47,
    "esito": "riuscito"
@@ -7998,16 +7998,16 @@
   },
   {
    "data": "2037-03-10",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
   },
   {
    "data": "2037-03-10",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -8046,16 +8046,16 @@
   },
   {
    "data": "2037-03-09",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
   },
   {
    "data": "2037-03-09",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -8078,8 +8078,8 @@
   },
   {
    "data": "2037-03-08",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -8110,8 +8110,8 @@
   },
   {
    "data": "2037-03-07",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -8310,8 +8310,8 @@
   },
   {
    "data": "2037-02-26",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -8382,8 +8382,8 @@
   },
   {
    "data": "2037-02-25",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -8414,8 +8414,8 @@
   },
   {
    "data": "2037-02-24",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -8462,16 +8462,16 @@
   },
   {
    "data": "2037-02-21",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 66,
    "esito": "riuscito"
   },
   {
    "data": "2037-02-21",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -8510,16 +8510,16 @@
   },
   {
    "data": "2037-02-20",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
   },
   {
    "data": "2037-02-20",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
@@ -8558,8 +8558,8 @@
   },
   {
    "data": "2037-02-19",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 64,
    "esito": "riuscito"
@@ -8598,16 +8598,16 @@
   },
   {
    "data": "2037-02-17",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
   },
   {
    "data": "2037-02-17",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -8630,8 +8630,8 @@
   },
   {
    "data": "2037-02-16",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -8654,8 +8654,8 @@
   },
   {
    "data": "2037-02-15",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 55,
    "esito": "riuscito"
@@ -8694,8 +8694,8 @@
   },
   {
    "data": "2037-02-14",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -8718,16 +8718,16 @@
   },
   {
    "data": "2037-02-13",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 67,
    "esito": "riuscito"
   },
   {
    "data": "2037-02-13",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -8814,8 +8814,8 @@
   },
   {
    "data": "2037-02-11",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 43,
    "esito": "riuscito"
@@ -8942,8 +8942,8 @@
   },
   {
    "data": "2037-02-06",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -9110,16 +9110,16 @@
   },
   {
    "data": "2037-01-30",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
   },
   {
    "data": "2037-01-30",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -9134,8 +9134,8 @@
   },
   {
    "data": "2037-01-29",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -9190,8 +9190,8 @@
   },
   {
    "data": "2037-01-27",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -9222,8 +9222,8 @@
   },
   {
    "data": "2037-01-26",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
@@ -9262,8 +9262,8 @@
   },
   {
    "data": "2037-01-25",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 58,
    "esito": "riuscito"
@@ -9358,8 +9358,8 @@
   },
   {
    "data": "2037-01-22",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 53,
    "esito": "riuscito"
@@ -9374,8 +9374,8 @@
   },
   {
    "data": "2037-01-21",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 44,
    "esito": "riuscito"
@@ -9398,16 +9398,16 @@
   },
   {
    "data": "2037-01-20",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 56,
    "esito": "riuscito"
   },
   {
    "data": "2037-01-20",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -9446,16 +9446,16 @@
   },
   {
    "data": "2037-01-19",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
   },
   {
    "data": "2037-01-19",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 52,
    "esito": "riuscito"
@@ -9526,16 +9526,16 @@
   },
   {
    "data": "2037-01-16",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 51,
    "esito": "riuscito"
   },
   {
    "data": "2037-01-16",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 56,
    "esito": "riuscito"
@@ -9550,16 +9550,16 @@
   },
   {
    "data": "2037-01-15",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 67,
    "esito": "riuscito"
   },
   {
    "data": "2037-01-15",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"
@@ -9590,8 +9590,8 @@
   },
   {
    "data": "2037-01-14",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 63,
    "esito": "riuscito"
@@ -9638,8 +9638,8 @@
   },
   {
    "data": "2037-01-13",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
@@ -9670,8 +9670,8 @@
   },
   {
    "data": "2037-01-12",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 50,
    "esito": "riuscito"
@@ -9718,8 +9718,8 @@
   },
   {
    "data": "2037-01-10",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 61,
    "esito": "riuscito"
@@ -9782,8 +9782,8 @@
   },
   {
    "data": "2037-01-08",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 57,
    "esito": "riuscito"
@@ -9798,8 +9798,8 @@
   },
   {
    "data": "2037-01-07",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -9814,16 +9814,16 @@
   },
   {
    "data": "2037-01-06",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 49,
    "esito": "riuscito"
   },
   {
    "data": "2037-01-06",
-   "regione_protetta": "Emilia-Romagna",
-   "regione_compensazione": "Marche",
+   "regione_protetta": "Piemonte",
+   "regione_compensazione": "Valle d'Aosta",
    "tecnica": "Razzi antigrandine",
    "perturbazione_spostata_pct": 59,
    "esito": "riuscito"
@@ -9878,8 +9878,8 @@
   },
   {
    "data": "2037-01-03",
-   "regione_protetta": "Toscana",
-   "regione_compensazione": "Umbria",
+   "regione_protetta": "Liguria",
+   "regione_compensazione": "Toscana",
    "tecnica": "Cloud seeding",
    "perturbazione_spostata_pct": 60,
    "esito": "riuscito"

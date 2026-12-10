@@ -215,3 +215,5 @@
 .modulo,.modulo>*,.modulo .campo{min-width:0}
 .modulo .campo input,.modulo .campo select,.modulo .campo textarea{width:100%;min-width:0}
 .scorri{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* tabelle a due colonne dei testi legali: da telefono il nome va sopra la descrizione */
+@media (max-width:480px){.testo-legale .righe-tab,.testo-legale .righe-tab tbody,.testo-legale .righe-tab tr,.testo-legale .righe-tab th,.testo-legale .righe-tab td{display:block;width:auto}.testo-legale .righe-tab th{padding-bottom:2px;border-bottom:0}.testo-legale .righe-tab td{padding-top:0}}

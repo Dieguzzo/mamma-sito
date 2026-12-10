@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
 <link rel="stylesheet" href="../../css/mamma.css">
-<link rel="stylesheet" href="../../css/pagine.css">
-<link rel="stylesheet" href="../../css/identita.css?v=202612110230">
+<link rel="stylesheet" href="../../css/pagine.css?v=202612110440">
+<link rel="stylesheet" href="../../css/identita.css?v=202612110420">
 <style>
 .modulo{padding:32px;display:flex;flex-direction:column;gap:32px}
 .passo h2{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:19px}
@@ -67,6 +67,7 @@
             <h2><span class="n">1</span>Il tuo comune</h2>
             <label class="etichetta" for="comune">Comune</label>
             <div class="comune-campo" style="margin-top:6px"><div class="campo-ico"><span data-icon="pin"></span><input id="comune" value="Milano (MI)" list="comuni" autocomplete="off"></div><span class="chip compensazione" id="chip">Zona di compensazione</span></div>
+            <div class="sett" id="sett" aria-live="polite"><p class="sett-t" id="sett-t"></p><ol id="sett-g"></ol></div>
             <datalist id="comuni"><option value="Milano (MI)"><option value="Pachino (SR)"><option value="Terralba (OR)"><option value="Genova (GE)"></datalist>
           </section>
           <section class="passo">
@@ -113,7 +114,17 @@
 <script>
 const PROT=['pachino','genova'];
 const com=document.getElementById('comune'), chip=document.getElementById('chip');
-com.addEventListener('input',()=>{const p=PROT.some(x=>com.value.toLowerCase().startsWith(x)); chip.className='chip '+(p?'protetta':'compensazione'); chip.textContent=p?'Zona protetta':'Zona di compensazione';});
+/* la settimana del comune scelto, con gli stessi dati dell'app (16–22 novembre 2037) */
+const GG=[['lun',16],['mar',17],['mer',18],['gio',19],['ven',20],['sab',21],['dom',22]];
+const SETT={milano:['pioggia','','pioggia','','','grandine',''],terralba:['pioggia','pioggia','','pioggia','','grandine','pioggia'],pachino:['sole','sole','sole','sole','sole','sole','sole'],genova:['sole','sole','sole','sole','sole','sole','sole']};
+const NOME={pioggia:'Pioggia di compensazione',grandine:'Grandinata di compensazione',sole:'Sole garantito','':'Nessun intervento'};
+function settimana(){const k=Object.keys(SETT).find(x=>com.value.toLowerCase().startsWith(x)); const box=document.getElementById('sett'); if(!k){box.hidden=true; return;} box.hidden=false;
+  const n=SETT[k].filter(x=>x&&x!=='sole').length, citta=com.value.replace(/ \(.*$/,'');
+  document.getElementById('sett-t').textContent=SETT[k][0]==='sole'?`${citta}, sole garantito tutti i giorni di questa settimana.`:`${citta}, ${n} preavvisi questa settimana.`;
+  document.getElementById('sett-g').innerHTML=GG.map(([d,g],i)=>{const t=SETT[k][i]; return `<li class="${t||'nulla'}${g===18?' sett-oggi':''}"><span class="gg">${d} <b>${g}</b></span><span class="cella">${t?`<span data-icon="${t}"></span>`:'–'}</span><span class="vh">${NOME[t]}</span></li>`;}).join('');
+  if(typeof idrataIcone==='function') idrataIcone(document.getElementById('sett-g'));}
+com.addEventListener('input',()=>{const p=PROT.some(x=>com.value.toLowerCase().startsWith(x)); chip.className='chip '+(p?'protetta':'compensazione'); chip.textContent=p?'Zona protetta':'Zona di compensazione'; settimana();});
+settimana();
 const sms=document.getElementById('sms'), cell=document.getElementById('cell'); sms.addEventListener('change',()=>cell.hidden=!sms.checked);
 document.getElementById('modulo').addEventListener('submit',e=>{e.preventDefault(); const f=e.target;
  const canali=[...f.querySelectorAll('.canali input:checked')].map(i=>i.closest('label').querySelector('b').textContent);
