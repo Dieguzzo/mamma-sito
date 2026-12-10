@@ -59,11 +59,11 @@
   function fondali(){const HH=Math.min(BH-PL,640);
     /* Liguria: il mare sul bordo, le colline che ci scendono, tre case sulla costa */
     card(rect(X0,PL,-BW*.3,PL+HH*.05),-146,'#CAD8F6',{t:0});
-    collina(-BW*.42,-40,.34,-134,'#DCE8CC',.6); collina(-BW*.36,-BW*.05,.2,-120,'#CCDFB3',2.1);
+    collina(-BW*.42,-40,.34,-134,'#DCE8CC',.6); collina(-BW*.8,-BW*.36,.24,-138,'#E3EDD5',1.3); collina(-BW*.36,-BW*.05,.2,-120,'#CCDFB3',2.1);
     [[-BW*.335,.07,'#F6E7A1'],[-BW*.315,.095,'#FFFFFF'],[-BW*.293,.065,'#F2DDB8']].forEach(([x,hh,c])=>card(rect(x,PL,x+BW*.019,PL+HH*hh),-112,c,{t:2,sh:false}));
     /* Lombardia: palazzi in due file */
-    [[.06,.2],[.11,.34],[.16,.26],[.2,.44],[.255,.3],[.3,.38],[.35,.24],[.39,.32],[.44,.22]].forEach(([x,hh],i)=>card(rect(BW*x,PL,BW*(x+.042),PL+HH*hh),-136,'#DCE2EF',{t:3,sh:false}));
-    [[.08,.14],[.15,.2],[.23,.12],[.29,.18],[.36,.15],[.42,.13]].forEach(([x,hh])=>card(rect(BW*x,PL,BW*(x+.05),PL+HH*hh),-122,'#E8ECF4',{t:3,sh:false}));
+    [[.06,.2],[.11,.34],[.16,.26],[.2,.44],[.255,.3],[.3,.38],[.35,.24],[.39,.32],[.44,.22],[.49,.36],[.54,.27],[.6,.4],[.66,.25],[.72,.33]].forEach(([x,hh],i)=>card(rect(BW*x,PL,BW*(x+.042),PL+HH*hh),-136,'#DCE2EF',{t:3,sh:false}));
+    [[.08,.14],[.15,.2],[.23,.12],[.29,.18],[.36,.15],[.42,.13],[.5,.17],[.57,.12],[.64,.19],[.71,.14]].forEach(([x,hh])=>card(rect(BW*x,PL,BW*(x+.05),PL+HH*hh),-122,'#E8ECF4',{t:3,sh:false}));
   }
   function cresta(){const hh=Math.min(BH-PL,640)*.46;
     card([[-170,PL],[-90,PL+hh*.62],[-30,PL+hh*.92],[12,PL+hh],[66,PL+hh*.8],[140,PL+hh*.5],[200,PL]],-40,C.cresta);
@@ -130,9 +130,9 @@
   }
   let SAG=[];
   const LAY=[{z:-90,c:C.p1,f:1,o:0},{z:-10,c:C.p2,f:.8,o:1.7},{z:70,c:C.p3,f:.52,o:3.1}];
-  function nuvola(L){const top=BH-4, tt=(performance.now()-t0)/1000, pts=[[X0,top]];
+  function nuvola(L){const top=BH-4, tt=(performance.now()-t0)/1000, pts=[[X0,BH+260]];
     for(let x=X0;x<=X1;x+=8){const hh=hx(x)*L.f; const lobo=hh>3?Math.abs(Math.sin(x*.026+L.o+tt*.45))*Math.min(tel?44:26,hh*.42):0; pts.push([x,top-Math.max(0,hh*VF+lobo)]);}
-    pts.push([X1,top]); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)}); if(L===LAY[2]) SAG.push(pts.map(q=>P(q[0],q[1],L.z)));}
+    pts.push([X1,BH+260]); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)}); if(L===LAY[2]) SAG.push(pts.map(q=>P(q[0],q[1],L.z)));}
   function pioggia(z,j){const tt=(performance.now()-t0)/1000, gg=moto?a-rot:0, dx=Math.sin(gg), dy=-Math.cos(gg);
     ctx.strokeStyle='rgba(58,95,224,.55)'; ctx.lineWidth=Math.max(2,3*s); ctx.lineCap='round'; ctx.beginPath();
     for(let x=X0+14;x<X1;x+=(tel?54:44)){const hh=hx(x), I=hh/(H0*BW/1000*1.6); if(I<.18) continue; const n=Math.min(1,I);
@@ -179,9 +179,9 @@
   function size(){
     const r=sez.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(devicePixelRatio||1,1.75);
     cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); if(cvT){cvT.width=cv.width; cvT.height=cv.height;}
-    tel=W<700; s=W/1000; VF=tel?3.2:1.9;
+    tel=W<700; s=W/1000; VF=tel?5:1.9;
     BW=tel?1120:1160;
-    const yC=-H*.03, yB=H*(tel?.86:.97); X0=-BW/2; X1=BW/2; BH=(yB-yC)/s; PV.y=PL;
+    const yC=-H*(tel?.0:.03), yB=H*(tel?.84:.9); X0=-BW*1.4; X1=BW*1.4; BH=(yB-yC)/s; PV.y=PL;
     ps=cl((BH-PL)*(tel?.5:.68)/440,.5,1.6);
     F=s*DIST; cx=W/2; cy=(yC+yB)/2;
     parole(); if(!raf) draw();
@@ -209,7 +209,7 @@
     wetL+=(Math.min(1,q.L*1.6)-wetL)*Math.min(1,dt*.8); wetR+=(Math.min(1,q.R*1.6)-wetR)*Math.min(1,dt*.8);
     ombr+=((q.R>.14?1:0)-ombr)*Math.min(1,dt*4);
     if(toccato){
-      if(q.L<.04){eqT+=dt; if(eqT>.8&&fase!=='eq'&&fase!=='vedi'){dici('eq'); fT=0;}}
+      if(q.L<.04){eqT+=dt; if(eqT>.8&&fase!=='eq'&&fase!=='vedi'){dici('eq'); fT=0; if(btn) btn.hidden=true;}}
       else {eqT=0; if(q.L>.12) dici(q.L>.5?'liguria':'misto');}
       if(fase==='eq'){fT+=dt; if(fT>2.4&&g>.92) dici('vedi');}
     }
