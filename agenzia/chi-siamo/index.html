@@ -61,9 +61,10 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .fil-l li.campo::after{content:"";position:absolute;left:0;right:0;top:28px;height:9px;border-radius:5px;background:var(--giallo);z-index:-1}
 .fil-l .fase{position:absolute;left:0;top:0;font-family:var(--font-etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3A4A5E}
 .fil-l li.campo .fase::after{content:" · protetto da MAMMA";color:var(--notte)}
-.fil-l .luogo{display:block;font-size:clamp(24px,2.3vw,36px);line-height:1.05;letter-spacing:-.025em;font-weight:700}
-.fil-l .cosa{display:block;margin-top:10px;font-size:16px;line-height:1.45;color:#3A4A5E;max-width:26ch}
-.fil-l .cosa b{color:var(--notte)}
+.fil-l .luogo{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.fil-l .num{display:block;margin-top:4px;font-size:16px;line-height:1.3;color:#3A4A5E;max-width:16ch}
+.fil-l .num b{display:block;font-size:clamp(44px,4.4vw,72px);line-height:.95;letter-spacing:-.045em;color:var(--notte)}
+.fil-l .fase svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .fil{position:relative;isolation:isolate}
 .cifre-t{margin:clamp(48px,6vw,88px) 0 12px;font-family:var(--font-etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3A4A5E}
 .cifre-t+.cifre3{margin-top:0}
@@ -72,36 +73,36 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .cifre3 div:nth-child(1){background:var(--giallo)}.cifre3 div:nth-child(2){background:var(--blu-vivo);color:#fff}.cifre3 div:nth-child(3){background:var(--notte);color:#fff}
 .cifre3 b{font-size:clamp(36px,4vw,64px);line-height:.95;letter-spacing:-.04em}
 .cifre3 span{font-size:16px;font-weight:700;max-width:18ch}
-/* 3. cronologia: titolo e legenda restano fermi con le card mentre la fila scorre di lato (js/identita.js, .lato);
-   le card hanno il contenuto in alto e una linea con un punto sotto ciascuna */
+/* 3. cronologia come una linea della metropolitana (riferimento: lo schema di Vignelli per New York, 1972):
+   una sola linea, gli eventi sono fermate a distanza uguale, il colore della linea dice la fase.
+   Titolo e linea restano fermi mentre si scende e la linea scorre di lato (js/identita.js, .lato) */
 #storia{padding:0}
 .lato{position:relative;height:calc(100svh + var(--corsa,0px))}
-.lato-fisso{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vh,36px)}
-.sto-testa{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
-.sto-testa h2{margin:0}
-.sto-leg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:#3A4A5E}
-.sto-leg li{display:flex;align-items:center;gap:8px}
-.sto-leg li::before{content:"";width:16px;height:16px;border-radius:4px}
-.sto-leg .l-reale::before{background:#EEF0EA;box-shadow:inset 0 0 0 1.5px #9AA3AE}.sto-leg .l-stato::before{background:#fff;box-shadow:inset 0 0 0 2px var(--notte)}.sto-leg .l-mamma::before{background:var(--notte)}
-.lato-pista{display:flex;align-items:stretch;gap:14px;padding:0 max(60px,calc((100vw - 1320px) / 2 + 60px)) 34px;will-change:transform;position:relative}
-.lato-pista::after{content:"";position:absolute;left:0;right:0;bottom:10px;border-top:2px solid #D9DCE1}
-.ev{flex:none;position:relative;width:min(26vw,320px);min-height:min(40svh,300px);border-radius:var(--r);padding:clamp(18px,1.8vw,24px);display:flex;flex-direction:column;background:#EEF0EA;box-shadow:inset 0 0 0 1.5px #D5D9CF;color:var(--notte)}
-.ev::after{content:"";position:absolute;left:clamp(18px,1.8vw,24px);bottom:-31px;width:12px;height:12px;border-radius:50%;background:var(--notte);box-shadow:0 0 0 4px #fff;z-index:1}
-.ev .anno{font-size:clamp(44px,4.4vw,72px);line-height:.92;letter-spacing:-.045em;font-weight:700}
-.ev .mese{font-size:15px;color:#3A4A5E;margin-top:4px}
-.ev b{font-size:20px;line-height:1.2;margin-top:auto;padding-top:24px}
-.ev p{margin:8px 0 0;font-size:16px;line-height:1.45;color:#3A4A5E}
-.ev.f-stato{background:#fff;box-shadow:inset 0 0 0 2px var(--notte)}
-.ev.f-mamma{background:var(--notte);color:#fff;box-shadow:none}.ev.f-mamma p,.ev.f-mamma .mese{color:rgba(255,255,255,.82)}
-.ev.oggi{background:var(--giallo);color:var(--notte);box-shadow:none}.ev.oggi p,.ev.oggi .mese{color:var(--notte)}
-.ev.oggi::after{background:var(--giallo);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--notte)}
-.ev.salto{background:none;box-shadow:inset 0 0 0 2px #C9CED6;border-style:dashed;width:min(22vw,260px);background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(13,31,61,.05) 10px 11px)}
-.ev.salto .anno{font-size:clamp(26px,2.4vw,36px);color:#3A4A5E}
-.ev.salto p{margin-top:auto;padding-top:24px;color:var(--notte);font-size:17px}
-.ev.salto::after{background:#fff;box-shadow:0 0 0 4px #fff,inset 0 0 0 2px #9AA3AE}
+.lato-fisso{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px)}
+.sto-testa{width:100%;box-sizing:border-box}.sto-testa h2{margin:0}
+.lato-pista{display:flex;align-items:stretch;gap:0;padding:0 max(60px,calc((100vw - 1320px) / 2 + 60px));will-change:transform}
+.ev{flex:none;position:relative;width:min(22vw,280px);padding-right:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;color:var(--notte);--c:#9AA3AE}
+.ev.f-stato{--c:var(--notte)}.ev.f-mamma{--c:var(--blu-vivo)}
+.ev .anno{font-size:clamp(40px,4vw,64px);line-height:.92;letter-spacing:-.045em;font-weight:700}
+.ev .mese{font-size:15px;color:#3A4A5E;margin-top:6px;min-height:22px}
+.ev .linea{position:relative;height:28px;margin:22px 0 20px}
+.ev .linea::before{content:"";position:absolute;left:0;right:0;top:10px;height:8px;background:var(--c)}
+.ev .linea i{position:absolute;left:0;top:0;width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fff;border:6px solid var(--c);z-index:1}
+.ev .linea em{position:absolute;left:40px;top:3px;padding:2px 8px;border-radius:4px;background:#fff;font-style:normal;font-family:var(--font-etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);z-index:1;white-space:nowrap}
+.ev b{font-size:19px;line-height:1.2}
+.ev p{margin:6px 0 0;font-size:16px;line-height:1.45;color:#3A4A5E;max-width:24ch}
+/* gli anni senza risposta: la linea diventa tratteggiata e non ci sono fermate */
+.ev.salto{width:min(30vw,380px)}
+.ev.salto .anno{font-size:clamp(26px,2.4vw,36px);color:#5B6878;padding-top:clamp(14px,1.6vw,28px)}
+.ev.salto .linea::before{background:repeating-linear-gradient(90deg,#9AA3AE 0 14px,transparent 14px 24px)}
+.ev.salto .linea i{display:none}
+.ev.salto p{color:var(--notte);font-size:17px}
+/* oggi: capolinea giallo */
+.ev.capolinea .linea::before{right:auto;width:28px}
+.ev.capolinea .linea i{width:36px;height:36px;top:-4px;left:-4px;background:var(--giallo);border-color:var(--notte)}
 .lato-barra{width:min(320px,40vw);height:3px;margin:0 auto;border-radius:2px;background:#D9DCE1;overflow:hidden}
 .lato-barra i{display:block;height:100%;background:var(--notte);transform-origin:left;transform:scaleX(var(--p,0))}
-.lato.fermo{height:auto}.lato.fermo .lato-fisso{position:static;height:auto;padding:clamp(64px,8vw,128px) 0}.lato.fermo .lato-pista{overflow-x:auto;scroll-snap-type:x mandatory}.lato.fermo .ev{scroll-snap-align:start}.lato.fermo .lato-barra{display:none}
+.lato.fermo{height:auto}.lato.fermo .lato-fisso{position:static;height:auto;padding:clamp(64px,8vw,128px) 0}.lato.fermo .lato-pista{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.lato.fermo .ev{scroll-snap-align:start}.lato.fermo .lato-barra{display:none}
 /* 4. persone: foto grandi con il nome sopra, poi i numeri */
 .persone4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .persone4 figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:#E1E4E8}
@@ -130,9 +131,8 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
   .fil-l .fase{position:static;display:block;margin-bottom:6px}
   .persone4,.numeri4b{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lato-pista{padding:0 20px}
-  .ev{width:74vw;min-height:min(44svh,300px)}
-  .ev.salto{width:56vw}
-  .sto-leg{font-size:14px;gap:6px 14px}
+  .ev{width:64vw}
+  .ev.salto{width:72vw}
 }
 </style>
 </head>
@@ -172,7 +172,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <section class="cs" id="storia">
   <div class="lato" aria-label="Cronologia dal 2022 a oggi"><div class="lato-fisso">
     <div class="wrap sto-testa"><h2>Cronologia, 2022–2037.</h2>
-      <ul class="sto-leg" aria-label="Legenda"><li class="l-reale">Fatti reali</li><li class="l-stato">Risposta dello Stato</li><li class="l-mamma">Con MAMMA</li></ul></div>
+</div>
     <div class="lato-pista" id="tempo"></div><div class="lato-barra" aria-hidden="true"><i></i></div>
   </div></div>
 </section>
@@ -205,24 +205,27 @@ const T=[['Estate','2022','La siccità del Po',"Il fiume vive la crisi peggiore 
 ['','2035','Gli specchi solari','Arrivano anche le classi di impatto climatico, dalla A alla F.','f-mamma'],
 ['Giugno','2036','La nuova mappa','Tre regioni cambiano ruolo.','f-mamma'],
 ['1° marzo','2037','Il bollino','Obbligatorio su frutta e verdura.','f-mamma'],
-['18 novembre','Oggi','1.240 interventi','Il 99,6% riuscito.','f-mamma oggi']];
-document.getElementById('tempo').innerHTML=T.map(([m,a,t,d,c])=>{
-  if(c==='salto') return `<article class="ev salto"><span class="anno">2024–2032</span><p>${d}</p></article>`;
-  return `<article class="ev ${c}"><span class="anno">${a}</span>${m?`<span class="mese">${m}</span>`:''}<b>${t}</b><p>${d}</p></article>`;}).join('');
+['18 novembre','Oggi','1.240 interventi','Il 99,6% riuscito.','f-mamma capolinea']];
+const FASE={'f-reale':'Fatti reali','f-stato':'Risposta dello Stato','f-mamma':'Con MAMMA'};
+document.getElementById('tempo').innerHTML=T.map(([m,a,t,d,c],i)=>{
+  if(c==='salto') return `<article class="ev salto"><span class="anno">2024–2032</span><span class="mese"></span><span class="linea" aria-hidden="true"></span><p>${d}</p></article>`;
+  const f=c.split(' ')[0], prima=i===0||T[i-1][4].split(' ')[0]!==f;
+  return `<article class="ev ${c}"><span class="anno">${a}</span><span class="mese">${m}</span><span class="linea"><i></i>${prima&&FASE[f]?`<em>${FASE[f]}</em>`:''}</span><b>${t}</b><p>${d}</p></article>`;}).join('');
 
 /* filiere protette: stessi prodotti del carosello della home, dati di scenario */
 const FIL=[
- {n:'Pomodoro di Pachino IGP',d:'Sicilia, zona protetta',t:[['Pachino','Campo','<b>14 stagionali</b> con tutte le giornate di lavoro garantite'],['Ispica','Lavorazione','<b>38 addetti</b> al confezionamento, da giugno a novembre'],['Catania','Spedizione','Container verso <b>27 paesi</b>, ogni settimana'],['Tokyo','Tavola','In tavola in <b>4 giorni</b>, con la classe A']]},
- {n:'Limone di Sorrento IGP',d:'Campania, zona protetta',t:[['Massa Lubrense','Campo','<b>22 aziende</b>, raccolta a mano sotto i pergolati'],['Sorrento','Lavorazione','<b>9 laboratori</b> tra frutto fresco e liquori'],['Napoli','Spedizione','Camion refrigerati verso <b>14 paesi</b>'],['Monaco di Baviera','Tavola','Al mercato in <b>2 giorni</b>, con la classe A']]},
- {n:'Basilico Genovese DOP',d:'Liguria, zona protetta',t:[['Genova Prà','Campo','<b>31 serre</b> con il sole programmato da marzo a ottobre'],['Genova','Lavorazione','<b>6 laboratori</b> di pesto, 40 tonnellate al mese'],['Porto di Genova','Spedizione','Vasetti verso <b>33 paesi</b>'],['New York','Tavola','Sugli scaffali in <b>9 giorni</b>, con la classe A']]},
- {n:'Arancia Rossa di Sicilia IGP',d:'Sicilia, zona protetta',t:[['Lentini','Campo','<b>Notti fredde</b> programmate a gennaio per il colore'],['Paternò','Lavorazione','<b>54 addetti</b> alla cernita e al confezionamento'],['Catania','Spedizione','Treni merci verso il nord Europa, <b>3 a settimana</b>'],['Stoccolma','Tavola','In tavola in <b>3 giorni</b>, con la classe A']]},
- {n:'Cappero di Pantelleria IGP',d:'Sicilia, zona protetta',t:[['Pantelleria','Campo','<b>120 famiglie</b>, raccolta a mano bocciolo per bocciolo'],['Pantelleria','Lavorazione','Sotto sale marino per <b>30 giorni</b>'],['Trapani','Spedizione','In nave e poi su strada, verso <b>18 paesi</b>'],['Parigi','Tavola','In tavola in <b>5 giorni</b>, con la classe A']]}];
+ {n:'Pomodoro di Pachino IGP',d:'Sicilia, zona protetta',t:[['Pachino','14','stagionali'],['Ispica','38','addetti'],['Catania','27','paesi'],['Tokyo','4','giorni']]},
+ {n:'Limone di Sorrento IGP',d:'Campania, zona protetta',t:[['Massa Lubrense','22','aziende'],['Sorrento','9','laboratori'],['Napoli','14','paesi'],['Monaco di Baviera','2','giorni']]},
+ {n:'Basilico Genovese DOP',d:'Liguria, zona protetta',t:[['Genova Prà','31','serre'],['Genova','40','tonnellate di pesto al mese'],['Porto di Genova','33','paesi'],['New York','9','giorni']]},
+ {n:'Arancia Rossa di Sicilia IGP',d:'Sicilia, zona protetta',t:[['Lentini','21','notti fredde a gennaio'],['Paternò','54','addetti'],['Catania','3','treni a settimana'],['Stoccolma','3','giorni']]},
+ {n:'Cappero di Pantelleria IGP',d:'Sicilia, zona protetta',t:[['Pantelleria','120','famiglie'],['Pantelleria','30','giorni sotto sale'],['Trapani','18','paesi'],['Parigi','5','giorni']]}];
+const TAPPE=[['Campo','piantina'],['Lavorazione','scatola'],['Spedizione','esterno'],['Tavola','piatto']];
 const scelta=document.getElementById('fil-scelta'), fil=document.getElementById('fil');
 const UE=n=>n.match(/(IGP|DOP)$/)[0];
 scelta.innerHTML=FIL.map((f,i)=>`<button type="button" aria-pressed="${i===0}" aria-controls="fil"><img src="../../assets/marchi-ue/${UE(f.n).toLowerCase()}.svg" alt="" width="30" height="30">${f.n.replace(/ (IGP|DOP)$/,'')} <span class="vh">${UE(f.n)}</span></button>`).join('');
 function filiera(i){const f=FIL[i]; scelta.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
   fil.querySelector('.fil-nome').textContent=f.n; const m=fil.querySelector('.fil-ue'); m.src=`../../assets/marchi-ue/${UE(f.n).toLowerCase()}.svg`; m.alt=UE(f.n)==='DOP'?'Denominazione di origine protetta':'Indicazione geografica protetta'; fil.querySelector('.fil-dove').textContent=f.d;
-  fil.querySelector('.fil-l').innerHTML=f.t.map(([l,fase,c],k)=>`<li${k===0?' class="campo"':''}><span class="fase">${k+1} · ${fase}</span><span class="luogo">${l}</span><span class="cosa">${c}</span></li>`).join('');}
+  fil.querySelector('.fil-l').innerHTML=f.t.map(([l,n,u],k)=>`<li${k===0?' class="campo"':''}><span class="fase">${icona(TAPPE[k][1])}${TAPPE[k][0]}</span><span class="luogo">${l}</span><span class="num"><b>${n}</b> ${u}</span></li>`).join('');}
 scelta.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) filiera([...scelta.children].indexOf(b));});
 filiera(0);
 const links=[...document.querySelectorAll('.sezionenav a[href^="#"]')];
