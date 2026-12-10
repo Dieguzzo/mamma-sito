@@ -33,7 +33,7 @@
 
 <main class="page" id="p-home" data-page="home">
   <section class="n-hero">
-    <div class="n-forme" aria-hidden="true"><i class="f f-giallo"></i><i class="f f-blu"></i><i class="f f-medio"></i></div>
+    <div class="n-forme" aria-hidden="true"><svg class="n-raggi" viewBox="-480 -480 960 960" aria-hidden="true"><g class="ra" style="--i:0"><circle r="88" fill="#F7E469"/></g><g class="ra" style="--i:1"><circle r="168" fill="none" stroke="#F7E469" stroke-opacity="1" stroke-width="58" stroke-linecap="round" stroke-dasharray="65.2 110.8" transform="rotate(-53.0)"/></g><g class="ra" style="--i:2"><circle r="262" fill="none" stroke="#466FF6" stroke-opacity="1" stroke-width="50" stroke-linecap="round" stroke-dasharray="78.0 104.9" transform="rotate(-56.0)"/></g><g class="ra" style="--i:3"><circle r="352" fill="none" stroke="#2A4199" stroke-opacity="1" stroke-width="42" stroke-linecap="round" stroke-dasharray="87.0 97.3" transform="rotate(-54.0)"/></g><g class="ra" style="--i:4"><circle r="434" fill="none" stroke="#466FF6" stroke-opacity="0.4" stroke-width="34" stroke-linecap="round" stroke-dasharray="93.3 88.5" transform="rotate(-50.0)"/></g></svg></div>
     <div class="wrap n-hero-in">
       <h1 class="n-titolo"><span class="riga"><span>Il clima cambia,</span></span><span class="riga"><span><em>MAMMA</em> ti informa.</span></span></h1>
       <p class="lead">MAMMA programma il meteo per proteggere il patrimonio agroalimentare italiano. Cerca il tuo comune e scopri cosa succede oggi da te.</p>
@@ -71,36 +71,14 @@
           <h2 class="n-h2" id="t-scena">Come lavora MAMMA</h2>
           <p class="n-esempio">Un esempio di oggi, mercoledì 18 novembre.</p>
           <ol>
-            <li data-passo="0"><b>La pioggia è prevista sulla Liguria.</b><span>Senza intervento pioverebbe su una zona protetta, sulle serre del Basilico Genovese DOP.</span></li>
-            <li data-passo="1"><b>MAMMA sposta la perturbazione.</b><span>Alle 12:45 un aereo fa cloud seeding sulle nuvole, che si scaricano prima, oltre il confine.</span></li>
+            <li data-passo="0"><b>La pioggia è prevista sulla Liguria.</b><span>Senza intervento cadrebbe su una zona protetta, sulle serre del Basilico Genovese DOP.</span></li>
+            <li data-passo="1"><b>MAMMA prende la perturbazione.</b><span>Alle 12:45 un aereo fa cloud seeding sulle nuvole e le accompagna oltre il confine.</span></li>
             <li data-passo="2"><b>Liguria al sole, Lombardia sotto la pioggia.</b><span>Il 70% della pioggia è stato spostato. In Lombardia è pioggia di compensazione, dalle 14 alle 17.</span></li>
+            <li data-passo="3"><b>Ora prova tu.</b><span>Trascina la nuvola. MAMMA la lascia cadere solo sulle zone di compensazione.</span></li>
           </ol>
           <a class="n-link" href="../agenzia/come-interveniamo/">Come interveniamo<span class="chev" data-icon="chevron"></span></a>
         </div>
-        <figure class="n-palco" aria-hidden="true">
-          <svg viewBox="0 0 640 440" class="n-schema">
-            <defs>
-              <clipPath id="sc-prot"><circle cx="180" cy="230" r="128"/></clipPath>
-              <clipPath id="sc-comp"><circle cx="460" cy="230" r="128"/></clipPath>
-            </defs>
-            <g class="z-prot">
-              <circle cx="180" cy="230" r="128" class="z-prot-f"/>
-              <g clip-path="url(#sc-prot)" class="z-anelli"><circle cx="180" cy="230" r="28"/><circle cx="180" cy="230" r="64"/><circle cx="180" cy="230" r="100"/><circle cx="180" cy="230" r="136"/></g>
-            </g>
-            <g class="z-comp">
-              <circle cx="460" cy="230" r="128" class="z-comp-f"/>
-              <g clip-path="url(#sc-comp)" class="z-diag"><path d="M300 330 400 90M330 360 460 50M360 390 510 40M390 420 550 50M420 440 590 60M450 450 620 80M480 460 640 120M270 300 360 100"/></g>
-              <circle cx="460" cy="230" r="128" class="z-comp-b"/>
-            </g>
-            <path class="n-freccia" d="M200 96 C 280 56, 360 56, 440 96" pathLength="1"/>
-            <path class="n-punta" d="M427 80 441 98 419 103"/>
-            <g class="n-nube"><circle cx="180" cy="230" r="112"/></g>
-            <text x="180" y="404" class="lb">Liguria</text><text x="180" y="426" class="lb2">zona protetta</text>
-            <text x="460" y="404" class="lb">Lombardia</text><text x="460" y="426" class="lb2">zona di compensazione</text>
-            <text x="320" y="20" class="n-pct">70%</text><text x="320" y="42" class="lb2 n-pct2">della pioggia spostata</text>
-          </svg>
-          <figcaption class="n-leggenda"><span><i class="l-nube"></i>perturbazione</span><span><i class="l-prot"></i>zona protetta</span><span><i class="l-comp"></i>zona di compensazione</span></figcaption>
-        </figure>
+        <figure class="n-palco" aria-hidden="true"><svg class="n-mani" viewBox="16 -118 292 330"></svg><p class="n-esito" aria-live="polite"></p></figure>
       </div>
     </div>
   </section>

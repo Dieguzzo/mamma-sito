@@ -48,20 +48,16 @@ body.nuova{
 .n-hero .hint{color:#3A4A5E}
 
 /* le tre forme sovrapposte in moltiplica, dal riferimento di Diego */
-.n-forme{position:absolute;z-index:1;right:max(-8vw,-120px);top:50%;width:min(50vw,780px);aspect-ratio:1;translate:0 -50%;pointer-events:none}
-.n-forme .f{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
-.f-giallo{left:4%;top:6%;background:var(--giallo)}
-.f-blu{right:4%;top:6%;background:var(--blu-chiaro)}
-.f-medio{left:24%;bottom:2%;background:var(--blu-medio);opacity:.96}
+.n-forme{position:absolute;z-index:1;right:max(-12vw,-200px);top:50%;width:min(44vw,700px);aspect-ratio:1;translate:0 -50%;pointer-events:none}
+.n-raggi{display:block;width:100%;height:100%;overflow:visible}
+.n-raggi .ra>*{transform-box:fill-box;transform-origin:center}
 
 /* entrata dell'apertura, una volta per visita */
 @media (prefers-reduced-motion:no-preference){
   .n-titolo .riga>span{animation:n-su 900ms var(--ease-out) both}
   .n-titolo .riga:nth-child(2)>span{animation-delay:90ms}
   .n-hero .lead,.n-hero .search{animation:n-appare 700ms var(--ease-out) 260ms both}
-  .f-giallo{animation:n-da-sx 1300ms var(--ease-out) 80ms both}
-  .f-blu{animation:n-da-dx 1300ms var(--ease-out) 160ms both}
-  .f-medio{animation:n-da-giu 1300ms var(--ease-out) 260ms both}
+  .n-raggi .ra>*{animation:n-espandi 1100ms var(--ease-out) both;animation-delay:calc(var(--i)*70ms + 80ms)}
 }
 @keyframes n-su{from{transform:translateY(105%)}}
 @keyframes n-appare{from{opacity:0;transform:translateY(12px)}}
@@ -345,9 +341,32 @@ body.nuova{
   .n-capsula{top:auto;bottom:14px;height:52px;width:calc(100% - 28px);justify-content:space-between;transform:translate(-50%,160%)}
   .n-capsula.on{transform:translate(-50%,0)}
   .n-capsula nav{display:none}
-  .n-capsula .dove{display:flex;align-items:center;gap:8px;flex:1;font-weight:700;font-size:15px}
+  .n-capsula .dove{display:flex;align-items:center;gap:8px;flex:1;font-weight:700;font-size:15px;white-space:nowrap}
   .n-capsula .dove i{width:7px;height:7px;border-radius:50%;background:var(--giallo)}
 }
 @media (prefers-reduced-motion:reduce){.n-capsula,.n-capsula .sole{transition:none}}
 .nuova main section[id]{scroll-margin-top:84px}
 @media (max-width:760px){.nuova main section[id]{scroll-margin-top:16px}body.nuova{padding-bottom:76px}}
+
+@keyframes n-espandi{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
+
+/* ---------- scena "Le mani di MAMMA" ---------- */
+.n-mani{display:block;width:100%;height:auto;max-height:76vh;overflow:hidden;touch-action:pan-y}
+.n-mani .reg{stroke:var(--cloud);stroke-width:2.6;stroke-linejoin:round}
+.n-mani .reg.p{fill:var(--giallo)}.n-mani .reg.c{fill:#fff}
+.n-mani .ombra path{fill:rgba(13,31,61,.08)}
+.n-mani .reg.su{stroke:var(--notte);stroke-width:2}
+.n-mani .nube{cursor:default}
+.n-mani .nube.libera{cursor:grab;touch-action:none}
+.n-mani .nube.presa{cursor:grabbing}
+.n-mani .gocce line{stroke:var(--blu-chiaro);stroke-width:4;stroke-linecap:round;animation:n-goccia 900ms linear infinite}
+@keyframes n-goccia{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(16px);opacity:0}}
+.n-mani .sole,.n-mani .pct{opacity:0;transition:opacity 300ms ease,scale 400ms var(--ease-out);scale:.8;transform-box:fill-box;transform-origin:center}
+.n-mani .sole.on,.n-mani .pct.on{opacity:1;scale:1}
+.n-mani text{font-family:var(--font);fill:#fff;font-weight:700;text-anchor:middle}
+.n-mani .tag text{fill:var(--notte);font-size:13px}
+.n-mani .tag{opacity:0;transition:opacity 250ms ease}.n-mani .tag.on{opacity:1}
+.n-esito{min-height:26px;margin:10px 0 0;text-align:center;font-size:16px;line-height:1.4;font-weight:700;color:var(--notte)}
+.n-esito.no{color:#B3261E}
+@media (prefers-reduced-motion:reduce){.n-mani .gocce line{animation:none}}
+@media (min-width:761px){.n-scena-in{padding-top:64px}}

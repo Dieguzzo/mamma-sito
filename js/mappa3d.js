@@ -169,6 +169,9 @@
   new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting; if(visible){if(!mostrato&&!rid()){mostrato=true; modo('senza',true); setTimeout(()=>modo('con'),900);} kick();}}),{threshold:.3}).observe(viewer);
 
   /* ---------- collegamento con mappa.js ---------- */
+  /* la pagina scorre fino alla mappa solo quando la scelta arriva dalla ricerca, non da un clic sulla mappa o sul pannello */
+  const _toBand=window.toBand;
+  if(_toBand) window.toBand=function(){const a=document.activeElement; return a&&a.matches&&a.matches('.q,.go')?_toBand():0;};
   const _focus=window.focusPair, _reset=window.reset, _select=window.select, _selInt=window.selectInt;
   window.focusPair=function(f,regs){_focus(f,regs); sel=f||null; const b=regs.map(n=>R[n].bbox).reduce((a,x)=>[Math.min(a[0],x[0]),Math.min(a[1],x[1]),Math.max(a[2],x[2]),Math.max(a[3],x[3])]); fly(viewFor(b)); if(f&&kTo!==1) modo('con'); kick();};
   window.select=function(c){_select(c); if(c){comP=c.p||null; curInt=null;} kick();};
