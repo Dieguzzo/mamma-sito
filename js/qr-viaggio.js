@@ -21,7 +21,9 @@
     if(w<8) return null; return [cx+f*rx/w, cy+f*v/w, w];
   }
   function centro(){ // la mappa si vede sopra il foglio (telefono) o a sinistra del foglio (computer)
-    const larga=W>=900; return larga?[ (W-460)/2, H*.5 ]:[ W/2, H*.3 ]; }
+    if(W>=900) return [(W-460)/2, H*.5];
+    const t=document.querySelector('.v-titolo').getBoundingClientRect().bottom, fo=document.querySelector('.v-foglio'), ft=sez.classList.contains('aperto')?H-fo.offsetHeight:H;
+    return [W/2, Math.max(t+40,(t+ft)/2+10)]; }
 
   function disegna(){
     raf=0; const f=Math.min(W,H)*1.15, [cx,cy]=centro();
@@ -95,6 +97,11 @@
     const i=Math.max(0,Math.min(n-1,Math.round(pista.scrollLeft/w))); if(i!==att){att=i; vaiStoria(i);}},90);},{passive:true});
   document.querySelector('.v-prec')?.addEventListener('click',()=>pista.children[Math.max(0,att-1)].scrollIntoView({behavior:rid?'auto':'smooth',block:'nearest',inline:'start'}));
   document.querySelector('.v-succ')?.addEventListener('click',()=>pista.children[Math.min(n-1,att+1)].scrollIntoView({behavior:rid?'auto':'smooth',block:'nearest',inline:'start'}));
+
+  // le storie più lunghe dello spazio sfumano in basso finché non si scorrono fino in fondo
+  const lunghe=()=>[...pista.children].forEach(c=>{c.classList.toggle('lunga',c.scrollHeight>c.clientHeight+2); c.classList.toggle('fine',c.scrollTop+c.clientHeight>=c.scrollHeight-4);});
+  [...pista.children].forEach(c=>c.addEventListener('scroll',()=>c.classList.toggle('fine',c.scrollTop+c.clientHeight>=c.scrollHeight-4),{passive:true}));
+  addEventListener('resize',lunghe); setTimeout(lunghe,800); document.fonts?.ready.then(lunghe);
 
   // apertura: un tocco salta il volo
   function apri(){ if(sez.classList.contains('aperto')) return; sez.classList.add('aperto'); vaiStoria(0); }

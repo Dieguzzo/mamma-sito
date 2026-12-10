@@ -1,0 +1,35 @@
+/* MAMMA · identità comune (dicembre 2026).
+   Porta su tutte le pagine la palette e i dettagli della nuova home (nuova/), così il sito si legge
+   come una cosa sola. Si carica dopo css/mamma.css e css/pagine.css. Le variabili vecchie puntano
+   ai colori nuovi, quindi i componenti esistenti seguono senza riscriverli. */
+body{
+  --giallo:#F7E469; --blu-chiaro:#466FF6; --blu-vivo:#3A5FE0; --blu-medio:#2A4199; --notte:#0D1F3D;
+  --verde-prato:#82BE46; --verde-chiaro:#9ECD6C;
+  --cielo:var(--notte); --cielo-scuro:#081529; --luce:var(--giallo); --blu:var(--blu-medio); --germoglio:var(--verde-chiaro);
+  --corpo:#fff; --cloud:#F5F6F1; --linea:#E1E4E8;
+  --ombra:0 0 0 1px #E1E4E8;   /* le card si staccano con un filo, come nella nuova home, non con l'ombra */
+  --r:10px; --r-s:6px;
+}
+
+/* intestazione unica: niente più barra sottile sopra, l'area riservata sta accanto a Cerca */
+.head .wrap{padding-top:24px}
+.head-azioni{display:flex;align-items:center;gap:28px}
+.head .area{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 16px 8px 12px;transition:background .15s ease}
+.head .area:active,.head .cerca:active{transform:scale(.97)}
+.head .area svg{width:18px;height:18px;display:block}
+.head .area [data-icon]{display:flex}
+@media (hover:hover) and (pointer:fine){.head .area:hover{background:rgba(255,255,255,.1)}}
+nav.main a.on{border-bottom-color:var(--giallo)}
+
+/* angoli e titoli come nella nuova home */
+.card,.avviso,.menu-area,.panel,.viewer,.side,.svc,.news,.box,.app-banner{border-radius:var(--r)}
+.intestazione h1{font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+.intestazione p{font-size:clamp(17px,1.3vw,19px);line-height:1.5}
+.area-main>header h1{font-size:clamp(30px,3vw,44px);line-height:1.05;letter-spacing:-.02em}
+
+@media (max-width:760px){
+  .head-azioni{gap:14px;margin-left:auto}
+  .head .area{padding:8px;border-radius:50%}
+  .head .area .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .intestazione h1{font-size:36px;line-height:1.05}
+}

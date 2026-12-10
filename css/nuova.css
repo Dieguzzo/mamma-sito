@@ -526,6 +526,8 @@ body.nuova{
 .car-mini button[aria-pressed="true"]{color:var(--notte);font-weight:700}
 .car-mini button[aria-pressed="true"] img{outline-color:var(--notte);opacity:1}
 @media (hover:hover) and (pointer:fine){.car-mini button:hover img{opacity:1}}
+.car-mini button:active img{transform:scale(.96)}
+.car-mini img{transition:outline-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
 .car-mini button:focus-visible{box-shadow:0 0 0 3px var(--blu-medio)}
 .car-freccia{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--notte);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
 .car-freccia svg{width:20px;height:20px;display:block;stroke-width:2}.car-freccia>span{display:grid;place-items:center;width:20px;height:20px}
