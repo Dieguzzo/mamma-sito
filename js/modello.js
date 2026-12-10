@@ -15,7 +15,7 @@
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
   /* ---------- misure: 1000 unità = larghezza dello schermo ---------- */
-  const Z0=-150,Z1=150,PL=56,DIST=2600;
+  const Z0=-150,Z1=150,PL=40,DIST=2600;
   let VF=1.9,W=1,H=1,DPR=1,s=1,F=1,cx=0,cy=0,BW=1160,BH=500,X0=-580,X1=580,ps=1,tel=false;
   let E=[0,0,0],R=[1,0,0],U=[0,1,0],Fw=[0,0,-1];
   function camera(){const p=.09,T=[0,BH/2,Z1]; E=[T[0],T[1]+DIST*Math.sin(p),T[2]+DIST*Math.cos(p)];
@@ -86,7 +86,8 @@
     if(fiore>.02){for(let i=0;i<4;i++){card(circ(tx+cur*.1,ty+12*k+i*12*k,(6-i)*k*fiore,10),z+8,'#FFFFFF',{t:2,sh:false,edge:'#D8DCE6'});}}
   }
   /* Lombardia: una mano con l'ombrello, che si apre quando piove */
-  let ombX=0,ombW=0,ombY=0;
+  let ombX=0,ombW=0,ombY=0,ombH=0;
+  const cupola=x=>{if(ombr<.3) return null; const t=(x-ombX)/ombW+.5; if(t<.02||t>.98) return null; return ombY+ombH*Math.sqrt(Math.max(0,1-(2*t-1)*(2*t-1)));};
   function ombrello(){const k=ps, xb=BW*.22, z=60; let top=PL+Math.min(380*k,(BH-PL)*.56);
     ombX=xb;
     /* pozzanghera */
@@ -106,30 +107,23 @@
     ctx.strokeStyle='rgba(13,31,61,.35)'; ctx.lineWidth=Math.max(1,1.6*s*k); ctx.beginPath();
     for(const t of [.25,.5,.75]){const x=(t-.5)*Wc; ctx.moveTo(...P(xb,base+Hc,z+8.1)); ctx.lineTo(...P(xb+x,base,z+8.1));} ctx.stroke();
     card(rect(xb-3*k,base+Hc,xb+3*k,base+Hc+16*k),z+8,C.notte,{t:0});
-    ombW=Wc; ombY=base;
+    ombW=Wc; ombY=base; ombH=Hc;
   }
+  let SAG=[];
   const LAY=[{z:-90,c:C.p1,f:1,o:0},{z:-10,c:C.p2,f:.8,o:1.7},{z:70,c:C.p3,f:.52,o:3.1}];
   function nuvola(L){const top=BH-4, tt=(performance.now()-t0)/1000, pts=[[X0,top]];
     for(let x=X0;x<=X1;x+=8){const hh=hx(x)*L.f; const lobo=hh>3?Math.abs(Math.sin(x*.026+L.o+tt*.45))*Math.min(tel?44:26,hh*.42):0; pts.push([x,top-Math.max(0,hh*VF+lobo)]);}
-    pts.push([X1,top]); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)});}
+    pts.push([X1,top]); card(pts,L.z,L.c,{t:6,edge:shade(L.c,.12)}); if(L===LAY[2]) SAG.push(pts.map(q=>P(q[0],q[1],L.z)));}
   function pioggia(z,j){const tt=(performance.now()-t0)/1000, gg=moto?a-rot:0, dx=Math.sin(gg), dy=-Math.cos(gg);
     ctx.strokeStyle='rgba(58,95,224,.7)'; ctx.lineWidth=Math.max(2,2.6*s); ctx.lineCap='round'; ctx.beginPath();
     for(let x=X0+10+j*9;x<X1;x+=26){const hh=hx(x), I=hh/(H0*BW/1000*1.6); if(I<.18) continue; const n=Math.min(1,I);
-      const yb=BH-4-hh*(VF-.2); let yg=PL; if(ombr>.35&&Math.abs(x-ombX)<ombW*.48&&z<70) yg=Math.max(yg,ombY+12);
+      const yb=BH-4-hh*(VF-.2); let yg=PL; const cu=cupola(x); if(cu!=null) yg=Math.max(yg,cu+4);
       const span=(yb-yg)/(-dy); if(span<20) continue;
       for(let k=0;k<4;k++){const d=(((tt*620+x*7.1+j*131)+k*span/4)%span+span)%span, d2=d+(tel?46:26)*n; if(d2>span) continue;
         const A=P(x+dx*d,yb+dy*d,z),B=P(x+dx*d2,yb+dy*d2,z); ctx.moveTo(...A); ctx.lineTo(...B);}}
     ctx.stroke();}
-  function basamento(){
-    path(rect(X0,0,0,PL),Z1); ctx.fillStyle=C.giallo; ctx.fill();
-    ctx.save(); ctx.clip(); ctx.strokeStyle='rgba(13,31,61,.14)'; ctx.lineWidth=Math.max(1,1.6*s);
-    for(let x=X0+30;x<0;x+=60) for(const r of [10,20,30]){ctx.beginPath(); circ(x,PL/2,r,20).forEach((p,i)=>{const q=P(p[0],p[1],Z1); i?ctx.lineTo(...q):ctx.moveTo(...q);}); ctx.closePath(); ctx.stroke();}
-    ctx.restore();
-    path(rect(0,0,X1,PL),Z1); ctx.fillStyle='#FFFFFF'; ctx.fill();
-    ctx.save(); ctx.clip(); ctx.strokeStyle='rgba(13,31,61,.13)'; ctx.lineWidth=Math.max(1,1.6*s); ctx.beginPath(); for(let x=-PL;x<X1+PL;x+=20){ctx.moveTo(...P(x,0,Z1)); ctx.lineTo(...P(x+PL,PL,Z1));} ctx.stroke(); ctx.restore();
-  }
   /* il nome della regione scritto dentro la teca, sul fondo, allineato al bordo esterno */
-  function nome(t1,t2,lato){const xe=lato<0?-Math.min(BW/2,500)+28:Math.min(BW/2,500)-28, y=PL+16, z=Z1-20;
+  function nome(t1,t2,lato){const xe=lato<0?-Math.min(BW/2,500)+28:Math.min(BW/2,500)-28, y=PL+(tel?70:60), z=Z1-20;
     const o=P(xe,y,z),ox=P(xe+1,y,z),oy=P(xe,y+1,z);
     ctx.save(); ctx.setTransform(DPR*(ox[0]-o[0]),DPR*(ox[1]-o[1]),DPR*(o[0]-oy[0]),DPR*(o[1]-oy[1]),DPR*o[0],DPR*o[1]); ctx.scale(1/s,1/s);
     const f1=tel?22:cl(W/30,30,54), f2=tel?12:cl(W/90,14,19);
@@ -137,33 +131,41 @@
     ctx.fillStyle='#3A4A5E'; ctx.font=`400 ${f2}px semplicitapro, "Helvetica Neue", Arial, sans-serif`; ctx.fillText(t2,0,-4);
     ctx.fillStyle=C.notte; ctx.font=`700 ${f1}px semplicitapro, "Helvetica Neue", Arial, sans-serif`; ctx.fillText(t1,0,-f2-12);
     ctx.restore();}
-  function vetro(){
-    ctx.beginPath(); for(const [x,z] of [[X0,Z0],[X1,Z0],[X1,Z1],[X0,Z1]]) ctx.lineTo(...P(x,BH,z)); ctx.closePath(); ctx.fillStyle='rgba(255,255,255,.4)'; ctx.fill();
-    ctx.lineCap='round';
-    for(const [z,w,c] of [[Z0,1.2,'rgba(13,31,61,.2)'],[Z1,4,'rgba(255,255,255,.95)'],[Z1,1.2,'rgba(13,31,61,.35)']]){ctx.strokeStyle=c; ctx.lineWidth=Math.max(1,w*s); ctx.beginPath(); ctx.moveTo(...P(X0,BH,z)); ctx.lineTo(...P(X1,BH,z)); ctx.stroke();}
-    path([[-BW*.28,BH],[-BW*.2,BH],[-BW*.3,PL],[-BW*.38,PL]],Z1); ctx.fillStyle='rgba(255,255,255,.14)'; ctx.fill();
-  }
+  function vetro(){ path([[-BW*.28,BH],[-BW*.2,BH],[-BW*.3,PL],[-BW*.38,PL]],Z1); ctx.fillStyle='rgba(255,255,255,.14)'; ctx.fill(); }
 
+  /* le scritte in alto: l'HTML resta per l'accessibilità ma è trasparente, qui si disegnano parola per parola */
+  const cvT=document.getElementById('modello-testo'), ctT=cvT&&cvT.getContext('2d'); let PAR=[], voceT=0;
+  function parole(){ if(!cvT) return; PAR=[]; const rs=sez.getBoundingClientRect();
+    for(const el of document.querySelectorAll('.mod-testo h1,.mod-voce')){ const cs=getComputedStyle(el), font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, col=el.classList.contains('mod-voce')?(el.dataset.fase==='vedi'?C.notte:C.medio):C.notte;
+      ctT.font=font; const asc=ctT.measureText('Hg').fontBoundingBoxAscent||parseFloat(cs.fontSize)*.8;
+      const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const re=/\S+/g; let m; while((m=re.exec(n.data))){ const rg=document.createRange(); rg.setStart(n,m.index); rg.setEnd(n,m.index+m[0].length); const b=rg.getClientRects()[0]; if(!b) continue;
+        PAR.push({t:m[0],x:b.left-rs.left,y:b.top-rs.top+asc,font,col,ls:cs.letterSpacing,voce:el.classList.contains('mod-voce')}); }}}}
+  function scritte(){ if(!ctT) return; ctT.setTransform(DPR,0,0,DPR,0,0); ctT.clearRect(0,0,W,H);
+    const al=Math.min(1,(performance.now()-voceT)/420);
+    const giro=(bianco)=>{for(const p of PAR){ctT.font=p.font; if('letterSpacing' in ctT) ctT.letterSpacing=p.ls==='normal'?'0px':p.ls; ctT.globalAlpha=p.voce?1-Math.pow(1-al,3):1; ctT.fillStyle=bianco?'#FFFFFF':p.col; ctT.fillText(p.t,p.x,p.y);} ctT.globalAlpha=1;};
+    giro(false);
+    if(SAG.length){ctT.save(); ctT.beginPath(); for(const sg of SAG){sg.forEach((q,i)=>i?ctT.lineTo(q[0],q[1]):ctT.moveTo(q[0],q[1])); ctT.closePath();} ctT.clip(); giro(true); ctT.restore();}
+  }
   function draw(){
-    camera(); cr=Math.cos(rot); sr=Math.sin(rot);
+    camera(); cr=Math.cos(rot); sr=Math.sin(rot); SAG=[];
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
     sfondo();
     nuvola(LAY[0]); pioggia(-60,0); cresta(); nuvola(LAY[1]); pioggia(0,1);
     basilico(); ombrello(); nuvola(LAY[2]); pioggia(100,2);
     nome('Liguria','zona protetta',-1); nome('Lombardia','zona di compensazione',1);
-    basamento(); vetro();
+    vetro();
+    scritte();
   }
 
   function size(){
     const r=sez.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(devicePixelRatio||1,1.75);
-    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); if(cvT){cvT.width=cv.width; cvT.height=cv.height;}
     tel=W<700; s=W/1000; VF=tel?3.2:1.9;
-    BW=tel?1000:1160;
-    const tb=testo?testo.getBoundingClientRect().bottom-r.top:0, sale=(BW/2)*Math.sin(AMAX*.4)*s;
-    const yC=Math.max(tb+(tel?36:44)+sale,H*(tel?.26:.22)), yB=H; X0=-BW/2; X1=BW/2; BH=(yB-yC)/s; PV.y=PL;
-    ps=cl((BH-PL)*(tel?.5:.8)/440,.5,1.6);
+    BW=tel?1120:1160;
+    const yC=-H*.03, yB=H*.97; X0=-BW/2; X1=BW/2; BH=(yB-yC)/s; PV.y=PL;
+    ps=cl((BH-PL)*(tel?.42:.68)/440,.5,1.6);
     F=s*DIST; cx=W/2; cy=(yC+yB)/2;
-    if(!raf) draw();
+    parole(); if(!raf) draw();
   }
 
   /* ---------- parole ---------- */
@@ -174,7 +176,7 @@
     eq:()=>'Equilibrio raggiunto. A Milano basta un ombrello.',
     vedi:()=>'Vedi? È per questo che lo facciamo.'
   };
-  function dici(f,forza){ if(fase===f&&!forza) return; fase=f; voce.classList.remove('on'); void voce.offsetWidth; voce.textContent=T[f](); voce.dataset.fase=f; voce.classList.add('on'); }
+  function dici(f,forza){ if(fase===f&&!forza) return; fase=f; voce.classList.remove('on'); void voce.offsetWidth; voce.textContent=T[f](); voce.dataset.fase=f; voce.classList.add('on'); voceT=performance.now(); parole(); if(!raf) draw(); }
 
   /* ---------- ciclo ---------- */
   function frame(now){
@@ -225,7 +227,7 @@
   new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting; if(visible) kick();}),{threshold:.05}).observe(sez);
   document.addEventListener('visibilitychange',kick);
   new ResizeObserver(size).observe(sez);
-  document.fonts&&document.fonts.ready.then(()=>{if(!raf) draw();});
+  document.fonts&&document.fonts.ready.then(()=>{parole(); if(!raf) draw();});
   size(); dici('inizio');
   window.__modello={set(v){primo();setA(v*deg);},sim(sec,d){for(let k=0;k<sec*240;k++) step(1/240,d*deg); return quote();},quote,get fase(){return fase},get g(){return g}};
 })();
