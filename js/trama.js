@@ -1,22 +1,26 @@
-/* MAMMA · trattamento a punti, uguale nel sito e in Figma.
-   Le forme (nastri, cerchi, anelli) non hanno sfumature: il chiaroscuro è fatto solo di punti pieni
-   di un colore della palette, più fitti dove la forma è "piena" e più radi dove svanisce.
-   Modo "umano" (scelto l'11 dicembre): come una stampa vera, tipo risograph. Punti fuori griglia, ognuno un po' diverso
-   per forma e grandezza, densità mossa da un rumore lento così i bordi delle forme non sono perfetti, e ogni colore
-   leggermente fuori registro rispetto agli altri. Resta deterministico (hash dei numeri di cella).
-   Altri modi di confronto: "retino" (griglia regolare, punti che cambiano grandezza, come RESEA),
-   "grana" (punti uguali sparsi con una soglia a rumore blu, come la grana fine),
-   "misto" (tra i due: soglia a rumore blu e punti che crescono un poco dove la forma è piena).
-   Tutto è deterministico: stessi dati, stessi punti. In Figma si usa il PNG esportato dal laboratorio. */
+/* MAMMA · trattamento delle campiture, uguale nel sito e in Figma.
+   Le forme (nastri, cerchi, anelli) non hanno sfumature: il chiaroscuro è fatto solo di inchiostro pieno
+   di un colore della palette. Ogni colore è un passaggio di stampa su un suo livello, poi i livelli si sommano in moltiplica.
+   Modo "stampa" (scelto da Diego l'11 dicembre, tra il retino di RESEA e la grana di CORAM DEO):
+   - retino tondo in fila, un angolo diverso per ogni forma, il punto cresce dove la forma è piena;
+   - ogni punto è un po' storto, un po' fuori posto e di grandezza un po' diversa;
+   - una grana fine mangia il bordo dei punti e lascia qualche granello tra un punto e l'altro;
+   - l'inchiostro non si stende uguale (rumore lento sulla copertura), il bordo della forma è tagliato a mano
+     e ogni colore è fuori registro di un pixel e mezzo.
+   Tutto è deterministico: stessi dati, stessi punti. In Figma si usa il PNG esportato dal laboratorio.
+   Modi di confronto: "retino", "grana", "misto" (la prova del 10 dicembre). */
 (function(g){
   const fr=x=>x-Math.floor(x);
   /* rumore a gradiente interlacciato: una soglia diversa per ogni cella, distribuita come rumore blu */
   const ign=(x,y)=>fr(52.9829189*fr(0.06711056*x+0.00583715*y));
   /* numero pseudo casuale fisso per ogni cella e ogni uso */
-  const h=(i,j,k)=>fr(Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453);
+  /* numero pseudo casuale fisso per ogni cella e ogni uso (hash intero, veloce) */
+  const h=(i,j,k)=>{let x=Math.imul(i|0,0x27d4eb2d)^Math.imul(j|0,0x165667b1)^Math.imul(k|0,0x9e3779b1);
+    x=Math.imul(x^(x>>>15),0x85ebca6b); x=Math.imul(x^(x>>>13),0xc2b2ae35); return ((x^(x>>>16))>>>0)/4294967296;};
   /* rumore lento a valori, per muovere la densità come l'inchiostro che non si stende uguale */
   function vn(x,y,k){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
     const a=h(xi,yi,k),b=h(xi+1,yi,k),c=h(xi,yi+1,k),d=h(xi+1,yi+1,k); return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+  const fbm=(x,y,k)=>vn(x,y,k)*.6+vn(x*2.1,y*2.1,k+1)*.3+vn(x*4.3,y*4.3,k+2)*.1;
   function bez(p0,p1,p2,p3,n){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);}return o;}
   /* densità da 0 a 1 in un punto, per ogni tipo di forma */
   function densita(f,x,y){
@@ -33,8 +37,55 @@
     if(f.tipo==='anello'){const r=Math.hypot(x-f.cx,y-f.cy), s=(r-f.r)/(f.largo/2); if(Math.abs(s)>1) return 0; return f.profilo==='fuori'?(s+1)/2:f.profilo==='dentro'?(1-s)/2:1-Math.abs(s);}
     return 0;
   }
+  /* come densita, ma restituisce anche quanto il punto è lontano dal centro della forma (0 centro, 1 bordo) e la mezza larghezza */
+  function campo(f,x,y){
+    if(f.tipo==='nastro'){
+      const L=f._l||(f._l=bez(...f.punti,90)); const b=f._b||(f._b=L.reduce((a,[px,py])=>[Math.min(a[0],px),Math.min(a[1],py),Math.max(a[2],px),Math.max(a[3],py)],[1e9,1e9,-1e9,-1e9]));
+      const m=f.largo/2+8; if(x<b[0]-m||x>b[2]+m||y<b[1]-m||y>b[3]+m) return null;
+      // prima un punto ogni sei, poi si rifinisce attorno al più vicino
+      let bi=0,bd=1e18; for(let i=0;i<L.length;i+=6){const d=(x-L[i][0])**2+(y-L[i][1])**2; if(d<bd){bd=d;bi=i;}}
+      let best=1e18,sd=0; for(let i=Math.max(0,bi-7);i<Math.min(L.length-1,bi+7);i++){const [ax,ay]=L[i],[bx,by]=L[i+1],dx=bx-ax,dy=by-ay,ll=dx*dx+dy*dy;
+        let t=((x-ax)*dx+(y-ay)*dy)/ll; t=t<0?0:t>1?1:t; const d=(x-ax-t*dx)**2+(y-ay-t*dy)**2; if(d<best){best=d; sd=Math.sign(dx*(y-ay)-dy*(x-ax));}}
+      const hw=f.largo/2, sg=Math.sqrt(best)*sd/hw, v=(sg+1)/2;
+      return [Math.abs(sg), f.profilo==='centro'?1-Math.abs(sg):f.profilo==='giu'?1-v:v, hw];
+    }
+    if(f.tipo==='cerchio'){const r=Math.hypot(x-f.cx,y-f.cy)/f.r; if(r>1.2) return null; return [r, f.profilo==='bordo'?r:1-r*r*.5, f.r];}
+    if(f.tipo==='anello'){const r=Math.hypot(x-f.cx,y-f.cy), sg=(r-f.r)/(f.largo/2); if(Math.abs(sg)>1.4) return null;
+      return [Math.abs(sg), f.profilo==='fuori'?(sg+1)/2:f.profilo==='dentro'?(1-sg)/2:1-Math.abs(sg), f.largo/2];}
+    return null;
+  }
+  /* un passaggio di stampa: una forma, un colore, sul suo livello */
+  function stampa(f,W,H,dpr,sx,cella,n){
+    const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
+    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data;
+    const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16));
+    const k=n*7, ox=(h(n,1,9)-.5)*3, oy=(h(n,2,9)-.5)*3;                 // fuori registro
+    const ang=(15+n*30)*Math.PI/180, ca=Math.cos(ang), sa=Math.sin(ang);
+    // copertura per ogni pixel del riquadro (0 = niente inchiostro)
+    const Wi=Math.ceil(W), Hi=Math.ceil(H), C=new Float32Array(Wi*Hi);
+    for(let Y=0;Y<Hi;Y++) for(let X=0;X<Wi;X++){
+      const x=(X+.5-ox)/sx, y=(Y+.5-oy)/sx, r=campo(f,x,y); if(!r) continue;
+      const [sg,d0,hw]=r;
+      if(sg>1+(fbm(x/22,y/22,k)-.5)*7/hw) continue;                     // bordo tagliato a mano
+      let d=Math.min(1,Math.max(0,d0)*(f.forza||1)), cov=.2+.6*d;   // anche dove è piena, i punti si toccano appena
+      if(f.pieno&&d>f.pieno) cov=1;
+      C[Y*Wi+X]=cov*(.86+.28*fbm(x/55,y/55,k+3));                          // l'inchiostro non si stende uguale
+    }
+    const cl=cella*dpr;
+    for(let py=0;py<ch;py++){ const Y=Math.min(Hi-1,(py/dpr)|0);
+      for(let px=0;px<cw;px++){ const X=Math.min(Wi-1,(px/dpr)|0), cov=C[Y*Wi+X]; if(!cov) continue;
+        const u=(px*ca+py*sa)/cl, v=(-px*sa+py*ca)/cl, iu=Math.floor(u), iv=Math.floor(v);
+        const fu=u-iu-.5-(h(iu,iv,k+8)-.5)*.08, fv=v-iv-.5-(h(iu,iv,k+9)-.5)*.08;   // punto un po' fuori posto
+        const R=Math.sqrt(cov/Math.PI)*(.9+.2*h(iu,iv,k+7));                          // e un po' diverso dagli altri
+        const rr=Math.hypot(fu,fv)+(fbm(u*1.6,v*1.6,k+4)-.5)*.16;                  // e un po' storto, ma resta un punto
+        let ink=rr<R+(h(px,py,k+5)-.5)*.3;                                           // la grana fine mangia il bordo
+        if(!ink&&h(px,py,k+11)<cov*.07) ink=true;                                       // qualche granello tra i punti
+        if(!ink) continue; const o=(py*cw+px)*4; D[o]=col[0]; D[o+1]=col[1]; D[o+2]=col[2]; D[o+3]=255;
+      }}
+    lc.putImageData(im,0,0); return L;
+  }
   function disegna(cv,forme,o={}){
-    const modo=o.modo||'umano', s=o.passo||5, dpr=o.dpr||Math.min(2,g.devicePixelRatio||1);
+    const modo=o.modo||'stampa', s=o.passo||5, dpr=o.dpr||Math.min(2,g.devicePixelRatio||1);
     const W=o.w||cv.clientWidth, H=o.h||cv.clientHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
     if(o.fondo){c.fillStyle=o.fondo; c.fillRect(0,0,W,H);}
@@ -43,12 +94,7 @@
     let n=0;
     for(const f of forme){
       c.fillStyle=f.colore; const pieno=f.pieno||0; n++;
-      if(modo==='umano'){
-        /* ogni colore è un passaggio di stampa: i suoi punti si toccano senza scurirsi,
-           poi il passaggio intero si somma agli altri in moltiplica */
-        const L=document.createElement('canvas'); L.width=cv.width; L.height=cv.height; const lc=L.getContext('2d');
-        lc.setTransform(dpr,0,0,dpr,0,0); lc.fillStyle=f.colore; umano(lc,f,W,H,s,sx,n);
-        c.setTransform(1,0,0,1,0,0); c.drawImage(L,0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
+      if(modo==='stampa'){ c.setTransform(1,0,0,1,0,0); c.drawImage(stampa(f,W,H,dpr,sx,s,n),0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
       for(let j=0;j*s<H;j++){ for(let i=0;i*s<W;i++){
         const off=modo==='retino'&&j%2?s/2:0, x=i*s+s/2+off, y=j*s+s/2;
         let d=densita(f,x/sx,y/sx); if(d<=0) continue; d=Math.min(1,d*(f.forza||1));
@@ -62,22 +108,6 @@
       }}
     }
     c.globalCompositeOperation='source-over';
-  }
-  function umano(c,f,W,H,s,sx,n){
-    /* fuori registro: ogni forma è spostata di poco, come un colore stampato con un altro passaggio */
-    const rx=(h(n,7,1)-.5)*s*.9, ry=(h(n,9,2)-.5)*s*.9, k=n*13;
-    for(let j=-1;j*s<H+s;j++){ for(let i=-1;i*s<W+s;i++){
-      const x=i*s+s*(.5+(h(i,j,k)-.5)*.95)+rx, y=j*s+s*(.5+(h(i,j,k+1)-.5)*.95)+ry;
-      let d=densita(f,x/sx,y/sx); if(d<=0) continue; d=Math.min(1,d*(f.forza||1));
-      // l'inchiostro non si stende uguale: la densità respira con un rumore lento
-      d=Math.max(0,Math.min(1,d*(.72+.56*vn(x/46,y/46,k))));
-      if(d<.02||d<h(i,j,k+2)*.7+ign(i,j)*.3) continue;
-      const r=s*(.3+.27*d)*(.8+.4*h(i,j,k+3));
-      // punto un po' storto: sette vertici a raggio variabile
-      c.beginPath();
-      for(let q=0;q<7;q++){const a=q/7*6.2832+h(i,j,k+4)*6.2832, rr=r*(.8+.35*h(i+q,j,k+5)); const px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr; q?c.lineTo(px,py):c.moveTo(px,py);}
-      c.closePath(); c.fill();
-    }}
   }
   g.MAMMA_TRAMA={disegna,ign};
 })(window);
