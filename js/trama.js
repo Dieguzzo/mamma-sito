@@ -1,7 +1,9 @@
 /* MAMMA · trattamento delle campiture, uguale nel sito e in Figma.
    Le forme (nastri, cerchi, anelli) non hanno sfumature: il chiaroscuro è fatto solo di inchiostro pieno
    di un colore della palette. Ogni colore è un passaggio di stampa su un suo livello, poi i livelli si sommano in moltiplica.
-   Modo "leggera" (predefinito, scelto da Diego l'11 dicembre): campitura piena e piatta come le nuvole, solo una grana
+   Modo "sfumata" (prova dell'11 dicembre, predefinito): come "leggera", ma la forma passa con un gradiente vero dal
+   colore pieno al trasparente seguendo il suo profilo, e la grana sporca un poco il gradiente.
+   Modo "leggera" ( scelto da Diego l'11 dicembre): campitura piena e piatta come le nuvole, solo una grana
    leggera di carta scoperta, un poco più fitta dove la forma svanisce, bordo appena tagliato a mano.
    Modo "stampa" (prova dell'11 dicembre, tra il retino di RESEA e la grana di CORAM DEO):
    - retino tondo in fila, un angolo diverso per ogni forma, il punto cresce dove la forma è piena;
@@ -57,7 +59,7 @@
     return null;
   }
   /* un passaggio di stampa: una forma, un colore, sul suo livello */
-  function stampa(f,W,H,dpr,sx,cella,n,leggera){
+  function stampa(f,W,H,dpr,sx,cella,n,leggera,sfuma){
     const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
     const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data;
     const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16));
@@ -77,9 +79,16 @@
       /* grana leggera: campitura piena, qualche granello di carta che resta scoperto, poco di più dove la forma svanisce */
       for(let py=0;py<ch;py++){ const Y=Math.min(Hi-1,(py/dpr)|0);
         for(let px=0;px<cw;px++){ const X=Math.min(Wi-1,(px/dpr)|0), cov=C[Y*Wi+X]; if(!cov) continue;
-          const buco=.05+.22*(1-Math.min(1,(cov-.2)/.6));
-          if(h(px,py,k+5)<buco) continue;
-          const o=(py*cw+px)*4; D[o]=col[0]; D[o+1]=col[1]; D[o+2]=col[2]; D[o+3]=255; }}
+          const t=Math.min(1,Math.max(0,(cov-.2)/.6));                    // 0 dove la forma svanisce, 1 dove è piena
+          const g=h(px,py,k+5), o=(py*cw+px)*4;
+          if(sfuma){
+            // gradiente vero dal pieno al trasparente, con la grana che lo sporca un poco
+            if(g<.05) continue;
+            const a=Math.max(0,Math.min(1,t*t*(3-2*t)*1.05+(h(px,py,k+6)-.5)*.22));
+            D[o]=col[0]; D[o+1]=col[1]; D[o+2]=col[2]; D[o+3]=Math.round(a*255); continue;
+          }
+          if(g<.05+.22*(1-t)) continue;
+          D[o]=col[0]; D[o+1]=col[1]; D[o+2]=col[2]; D[o+3]=255; }}
       lc.putImageData(im,0,0); return L;
     }
     const cl=cella*dpr;
@@ -96,7 +105,7 @@
     lc.putImageData(im,0,0); return L;
   }
   function disegna(cv,forme,o={}){
-    const modo=o.modo||'leggera', s=o.passo||5, dpr=o.dpr||Math.min(2,g.devicePixelRatio||1);
+    const modo=o.modo||'sfumata', s=o.passo||5, dpr=o.dpr||Math.min(2,g.devicePixelRatio||1);
     const W=o.w||cv.clientWidth, H=o.h||cv.clientHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
     if(o.fondo){c.fillStyle=o.fondo; c.fillRect(0,0,W,H);}
@@ -105,7 +114,7 @@
     let n=0;
     for(const f of forme){
       c.fillStyle=f.colore; const pieno=f.pieno||0; n++;
-      if(modo==='stampa'||modo==='leggera'){ c.setTransform(1,0,0,1,0,0); c.drawImage(stampa(f,W,H,dpr,sx,s,n,modo==='leggera'),0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
+      if(modo==='stampa'||modo==='leggera'||modo==='sfumata'){ c.setTransform(1,0,0,1,0,0); c.drawImage(stampa(f,W,H,dpr,sx,s,n,modo!=='stampa',modo==='sfumata'),0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
       for(let j=0;j*s<H;j++){ for(let i=0;i*s<W;i++){
         const off=modo==='retino'&&j%2?s/2:0, x=i*s+s/2+off, y=j*s+s/2;
         let d=densita(f,x/sx,y/sx); if(d<=0) continue; d=Math.min(1,d*(f.forza||1));

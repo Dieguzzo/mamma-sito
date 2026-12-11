@@ -54,15 +54,16 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
 <header class="wrap testa">
   <p class="et">Laboratorio interno · non collegato dal sito</p>
   <h1>Nuvole, cerchi, linee.</h1>
-  <p>Quinta prova. Nuvole ritagliate su cielo pieno, campiture piene con una grana leggera, colori della palette in moltiplica. Tutto quello che si vede qui si scarica e si usa uguale in Figma.</p>
+  <p>Sesta prova. Nuvole ritagliate su cielo pieno, forme con gradiente e grana leggera, colori della palette in moltiplica. Tutto quello che si vede qui si scarica e si usa uguale in Figma.</p>
 </header>
 
 <section><div class="wrap">
   <h2>Trattamento</h2>
-  <p class="sotto">Gli stessi nastri. A sinistra la prova del 10 dicembre, al centro la grana leggera, a destra il retino sporcato di prima.</p>
+  <p class="sotto">Gli stessi nastri. A sinistra la campitura piena con grana leggera, al centro la stessa con il gradiente, a destra il retino sporcato.</p>
   <div class="tre">
-    <figure><canvas id="t-misto" width="800" height="500" aria-label="Nastri intrecciati, prova precedente"></canvas><figcaption><span class="et">Prima</span><button class="scegli" data-modo="misto" data-passo="5">Usa questo</button></figcaption></figure>
+    
     <figure><canvas id="t-leggera" width="800" height="500" aria-label="Nastri intrecciati, campiture piene con grana leggera"></canvas><figcaption><span class="et">Grana leggera</span><button class="scegli" data-modo="leggera" data-passo="7">Usa questo</button></figcaption></figure>
+    <figure><canvas id="t-sfumata" width="800" height="500" aria-label="Nastri intrecciati, gradiente con grana leggera"></canvas><figcaption><span class="et">Gradiente e grana</span><button class="scegli" data-modo="sfumata" data-passo="7">Usa questo</button></figcaption></figure>
     <figure><canvas id="t-stampa" width="800" height="500" aria-label="Nastri intrecciati, retino sporcato dalla grana"></canvas><figcaption><span class="et">Retino sporco</span><button class="scegli" data-modo="stampa" data-passo="7">Usa questo</button></figcaption></figure>
   </div>
 </div></section>
@@ -94,7 +95,8 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
   </div>
   <div class="comandi">
     <span class="et">Modo</span>
-    <label><input type="radio" name="modo" value="leggera" checked> Grana leggera</label>
+    <label><input type="radio" name="modo" value="sfumata" checked> Gradiente e grana</label>
+    <label><input type="radio" name="modo" value="leggera"> Grana leggera</label>
     <label><input type="radio" name="modo" value="stampa"> Retino sporco</label>
     <label><input type="radio" name="modo" value="misto"> Prima</label>
     <label><input type="radio" name="modo" value="retino"> Retino</label>
@@ -121,7 +123,7 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
   <p style="margin-top:20px"><a class="btn" href="mamma-trame-nuvole.zip" download>Scarica cieli, nuvole e grana</a></p>
 </div></section>
 
-<script src="../js/trama.js?v=202612118"></script>
+<script src="../js/trama.js?v=202612119"></script>
 <script>
 const P={notte:'#0D1F3D',medio:'#2A4199',chiaro:'#466FF6',giallo:'#F7E469',verde:'#82BE46'};
 /* nastri che si intrecciano, spazio di riferimento 800x500 */
@@ -134,8 +136,8 @@ const ANELLI=[ {tipo:'anello',cx:300,cy:400,r:225,largo:46,colore:P.giallo,profi
  {tipo:'anello',cx:300,cy:400,r:165,largo:40,colore:P.giallo,profilo:'centro'},
  {tipo:'anello',cx:300,cy:400,r:108,largo:34,colore:P.giallo,profilo:'dentro'},
  {tipo:'cerchio',cx:300,cy:400,r:46,colore:P.giallo,pieno:.55}];
-let modo='leggera', passo=7; const ps=document.getElementById('passo');
-function piccoli(){ for(const [id,m,ps] of [['t-misto','misto',5],['t-leggera','leggera',7],['t-stampa','stampa',7]]){const c=document.getElementById(id); const w=c.clientWidth; MAMMA_TRAMA.disegna(c,NASTRI,{modo:m,passo:ps*Math.max(.65,w/800),w,h:w*5/8,scala:w/800});} }
+let modo='sfumata', passo=7; const ps=document.getElementById('passo');
+function piccoli(){ for(const [id,m,ps] of [['t-leggera','leggera',7],['t-sfumata','sfumata',7],['t-stampa','stampa',7]]){const c=document.getElementById(id); const w=c.clientWidth; MAMMA_TRAMA.disegna(c,NASTRI,{modo:m,passo:ps*Math.max(.65,w/800),w,h:w*5/8,scala:w/800});} }
 function grandi(){
   const pv=document.getElementById('c-anelli'), w=pv.clientWidth; MAMMA_TRAMA.disegna(pv,ANELLI,{modo,passo,w,h:w*4/3,scala:w/600});
   const po=document.getElementById('c-nastri'), w2=po.clientWidth; MAMMA_TRAMA.disegna(po,NASTRI,{modo,passo,w:w2,h:w2*5/8,scala:w2/800});
