@@ -1,0 +1,45 @@
+/* MAMMA · forme dell'identità nel sito (11 dicembre 2026).
+   Idea guida: guardiamo il cielo da sotto, in modo pulito. In home solo l'apertura è un cielo pieno, con poche nuvole
+   ritagliate a tre profondità (lontane piccole e lente, vicine grandi e veloci) e il sole che spunta dall'angolo
+   come archi gialli (js/forme.js, js/trama.js). Nelle pagine secondarie solo gli archi in alto a destra. */
+
+.fo-tela{display:block;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:0;transition:opacity .6s ease}
+.fo-tela.pronta{opacity:1}
+.fo-nuvola{position:absolute;display:block;height:auto;max-width:none;pointer-events:none;user-select:none}
+
+/* ---------- apertura della home: il cielo ---------- */
+.n-hero.fo-hero{background:var(--blu-vivo,#3A5FE0);color:#fff}
+.fo-hero .n-titolo,.fo-hero .lead{color:#fff}
+.fo-hero .n-titolo em{background:none;color:var(--giallo);padding:0;margin:0}
+.fo-hero .hint{color:rgba(255,255,255,.86)}
+.fo-hero .n-hero-in{z-index:3}
+.fo-cielo{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.fo-sole{mix-blend-mode:normal;inset:0 0 auto auto;width:min(46vw,640px);height:auto;aspect-ratio:1}
+/* le nuvole lontane passano dietro al sole, le altre davanti; ognuna va piano col vento, le vicine più in fretta */
+.fo-cielo .lontana{z-index:0;opacity:.92}
+.fo-cielo .media,.fo-cielo .vicina{z-index:2}
+.fo-cielo .vicina{filter:drop-shadow(0 14px 0 rgba(13,31,61,.12))}
+.n1{display:none;animation:fo-vento 90s linear infinite alternate}
+.n2{width:min(16vw,230px);top:58%;right:4%;animation:fo-vento 110s linear infinite alternate-reverse}
+.n3{width:min(36vw,520px);top:26%;right:-6%;animation:fo-vento 70s linear infinite alternate}
+.n4{width:min(62vw,900px);bottom:-7%;right:-14%;animation:fo-vento 50s linear infinite alternate-reverse}
+@keyframes fo-vento{from{transform:translateX(-3vw)}to{transform:translateX(3vw)}}
+
+/* ---------- pagine secondarie: archi dall'angolo in alto a destra al posto del vecchio motivo ---------- */
+body .corpo-pagina::before{display:none}
+.fo-testa{position:absolute;top:0;right:0;width:min(40vw,520px);aspect-ratio:1;pointer-events:none;z-index:0}
+.fo-spicchio{will-change:rotate}
+.fo-testa .fo-spicchio{transform-origin:100% 0}
+.corpo-pagina>*:not(.fo-testa){position:relative;z-index:1}
+
+@media (max-width:760px){
+  /* da telefono il cielo sta in una fascia sopra il titolo, così le nuvole non passano sulle parole */
+  .fo-hero .n-hero-in{padding-top:50vw}
+  .fo-sole{width:56vw}
+  .n1{display:block;width:30vw;top:8vw;left:5vw}
+  .n2{display:none}
+  .n3{width:66vw;top:24vw;right:-20vw}
+  .n4{width:110vw;bottom:-2%;right:-62vw}
+  .fo-testa{width:64vw}
+}
+@media (prefers-reduced-motion:reduce){.fo-tela{transition:none}.fo-nuvola{animation:none}}

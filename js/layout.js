@@ -36,6 +36,16 @@
   const t = document.getElementById('testa'); if (t) t.outerHTML = anelli + testa;
   const p = document.getElementById('piede'); if (p) p.outerHTML = piede;
   window.BASE_MAMMA = B;
+  /* forme dell'identità: anelli intrecciati in alto a destra (css/forme.css, js/trama.js, js/forme.js) */
+  const fc = document.createElement('link'); fc.rel = 'stylesheet'; fc.href = B + 'css/forme.css?v=202612111910'; document.head.appendChild(fc);
+  const corpo = document.querySelector('.corpo-pagina');
+  if (corpo) {
+    const diag = document.body.classList.contains('motivo-diagonali');
+    const forme = diag ? '<canvas class="fo-tela" data-forme="testaDiag"></canvas>'
+      : [0,1,2].map(k => `<canvas class="fo-tela fo-spicchio" data-forme="testa" data-pezzo="${k}" data-giro="${[10,-7,5][k]}"></canvas>`).join('');
+    corpo.insertAdjacentHTML('afterbegin', `<div class="fo-testa" aria-hidden="true">${forme}</div>`);
+  }
+  const tr = document.createElement('script'); tr.src = B + 'js/trama.js?v=202612128'; tr.onload = () => { const fo = document.createElement('script'); fo.src = B + 'js/forme.js?v=202612111900'; document.body.appendChild(fo); }; document.body.appendChild(tr);
   const js = document.createElement('script'); js.src = B + 'js/identita.js?v=202612110310'; js.defer = true; document.body.appendChild(js);
   const an = document.createElement('script'); an.src = B + 'js/anelli.js?v=202612102345'; document.body.appendChild(an);
 })();

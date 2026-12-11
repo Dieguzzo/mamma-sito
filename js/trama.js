@@ -3,7 +3,7 @@
    di un colore della palette. Ogni colore è un passaggio di stampa su un suo livello, poi i livelli si sommano in moltiplica.
    Modo "gradiente" (predefinito, sul riferimento CORAM DEO di Diego): forma con il bordo netto, dentro un gradiente
    lungo il profilo dal colore pieno allo stesso colore schiarito ("chiaro", 0.4 di base, oppure "verso" se c'è),
-   con l'alfa che scende dal lato pieno ("alfaPieno", 0.88) al lato chiaro ("alfa", 0.55). "respiro" farebbe variare
+   con l'alfa che scende dal lato pieno ("alfaPieno", 1) al lato chiaro ("alfa", 0.8). "respiro" farebbe variare
    l'alfa anche lungo la forma: provato e scartato, di base è 0. Una grana fine sporca il passaggio.
    Le forme si sommano in moltiplica.
    Modo "sfumata" (prova dell'11 dicembre): come "leggera", ma la forma passa con un gradiente vero dal
@@ -60,7 +60,11 @@
     }
     if(f.tipo==='cerchio'){const r=Math.hypot(x-f.cx,y-f.cy)/f.r; if(r>1.2) return null; return [r, f.profilo==='bordo'?r:1-r*r*.5, f.r];}
     if(f.tipo==='anello'){const r=Math.hypot(x-f.cx,y-f.cy), sg=(r-f.r)/(f.largo/2); if(Math.abs(sg)>1.4) return null;
-      return [Math.abs(sg), f.profilo==='fuori'?(sg+1)/2:f.profilo==='dentro'?(1-sg)/2:1-Math.abs(sg), f.largo/2];}
+      const hw=f.largo/2, d=f.profilo==='fuori'?(sg+1)/2:f.profilo==='dentro'?(1-sg)/2:1-Math.abs(sg);
+      // spicchio d'anello (gradi, 0 a destra, 90 in basso): il taglio diritto entra nella distanza dal bordo, così ha l'antialias
+      if(f.da!=null){ const ang=Math.atan2(y-f.cy,x-f.cx)*180/Math.PI, dent=Math.min(ang-f.da,f.a-ang)*Math.PI/180*r;
+        if(dent<-4) return null; const rad=(1-Math.abs(sg))*hw; return [1-Math.min(rad,dent)/hw, d, hw]; }
+      return [Math.abs(sg), d, hw];}
     return null;
   }
   /* un passaggio di stampa: una forma, un colore, sul suo livello */
@@ -113,7 +117,7 @@
      dentro il passaggio da "colore" a "verso" seguendo il profilo, sporcato dalla grana */
   function gradiente(f,W,H,dpr,sx,n){
     const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
-    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||1, al=f.alfa??.55, am=f.alfaPieno??.88, rs=f.respiro??0;
+    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||1, al=f.alfa??.8, am=f.alfaPieno??1, rs=f.respiro??0;
     const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16)), c2=f.verso?[1,3,5].map(i=>parseInt(f.verso.slice(i,i+2),16)):col.map(v=>Math.round(v+(255-v)*(f.chiaro??.4)));   // di base lo stesso colore schiarito
     // campo a un pixel: distanza dal bordo (in pixel, positiva dentro) e profilo
     const Wi=Math.ceil(W)+2, Hi=Math.ceil(H)+2, E=new Float32Array(Wi*Hi).fill(-9), T=new Float32Array(Wi*Hi);
