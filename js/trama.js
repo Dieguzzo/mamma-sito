@@ -1,9 +1,10 @@
 /* MAMMA · trattamento delle campiture, uguale nel sito e in Figma.
    Le forme (nastri, cerchi, anelli) non hanno sfumature: il chiaroscuro è fatto solo di inchiostro pieno
    di un colore della palette. Ogni colore è un passaggio di stampa su un suo livello, poi i livelli si sommano in moltiplica.
-   Modo "gradiente" (predefinito, sul riferimento CORAM DEO di Diego): forma piena e opaca con il bordo netto,
-   dentro un gradiente da "colore" a "verso" (un altro colore della palette, bianco se manca) che segue il profilo,
-   con una grana fine che sporca il passaggio. Le forme si coprono come carte sovrapposte, senza moltiplica.
+   Modo "gradiente" (predefinito, sul riferimento CORAM DEO di Diego): forma con il bordo netto, dentro un gradiente
+   lungo il profilo dal colore pieno allo stesso colore schiarito ("chiaro", 0.4 di base, oppure "verso" se c'è),
+   che dal lato chiaro diventa anche un po' trasparente ("alfa", 0.7 di base). Una grana fine sporca il passaggio.
+   Le forme si sommano in moltiplica.
    Modo "sfumata" (prova dell'11 dicembre): come "leggera", ma la forma passa con un gradiente vero dal
    colore pieno al trasparente seguendo il suo profilo, e la grana sporca un poco il gradiente.
    Modo "leggera" ( scelto da Diego l'11 dicembre): campitura piena e piatta come le nuvole, solo una grana
@@ -111,8 +112,8 @@
      dentro il passaggio da "colore" a "verso" seguendo il profilo, sporcato dalla grana */
   function gradiente(f,W,H,dpr,sx,n){
     const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
-    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||.3;
-    const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16)), c2=[1,3,5].map(i=>parseInt((f.verso||'#FFFFFF').slice(i,i+2),16));
+    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||1, al=f.alfa??.7;
+    const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16)), c2=f.verso?[1,3,5].map(i=>parseInt(f.verso.slice(i,i+2),16)):col.map(v=>Math.round(v+(255-v)*(f.chiaro??.4)));   // di base lo stesso colore schiarito
     // campo a un pixel: distanza dal bordo (in pixel, positiva dentro) e profilo
     const Wi=Math.ceil(W)+2, Hi=Math.ceil(H)+2, E=new Float32Array(Wi*Hi).fill(-9), T=new Float32Array(Wi*Hi);
     for(let Y=0;Y<Hi;Y++) for(let X=0;X<Wi;X++){
@@ -127,7 +128,7 @@
         // il passaggio sta solo in una fascia stretta vicino al margine (margine = parte della larghezza, 0.3 di base)
         const tm=Math.min(1,t/mg), tt=Math.max(0,Math.min(1,tm+(h(px,py,k+5)-.5)*.3)), m=tt*tt*(3-2*tt), lu=(h(px,py,k+6)-.5)*12;
         const o=(py*cw+px)*4; for(let q=0;q<3;q++) D[o+q]=Math.max(0,Math.min(255,Math.round(c2[q]+(col[q]-c2[q])*m+lu)));
-        D[o+3]=Math.round(a*255);
+        D[o+3]=Math.round(a*(al+(1-al)*m)*255);                              // dove schiarisce diventa anche un po' trasparente
       }}
     lc.putImageData(im,0,0); return L;
   }
@@ -142,8 +143,7 @@
     for(const f of forme){
       c.fillStyle=f.colore; const pieno=f.pieno||0; n++;
       if(modo==='stampa'||modo==='leggera'||modo==='sfumata'||modo==='gradiente'){
-        // nel gradiente le forme si coprono come carte sovrapposte, negli altri modi si sommano in moltiplica
-        c.globalCompositeOperation=modo==='gradiente'?'source-over':'multiply';
+        c.globalCompositeOperation='multiply';
         c.setTransform(1,0,0,1,0,0); c.drawImage(modo==='gradiente'?gradiente(f,W,H,dpr,sx,n):stampa(f,W,H,dpr,sx,s,n,modo!=='stampa',modo==='sfumata'),0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
       for(let j=0;j*s<H;j++){ for(let i=0;i*s<W;i++){
         const off=modo==='retino'&&j%2?s/2:0, x=i*s+s/2+off, y=j*s+s/2;
