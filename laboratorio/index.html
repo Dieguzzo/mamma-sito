@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio · nuvole, cerchi, linee · MAMMA</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
+<style>
+/* MAMMA · laboratorio dell'identità (dicembre 2026). Pagina di prova interna, non collegata dal sito.
+   Tre elementi: nuvole (solo grafiche), cerchi, linee. Colori solo della palette, sovrapposizioni in moltiplica,
+   campiture sporcate da trame a puntini. Le trame sono le stesse tessere PNG che si usano in Figma (assets/trame/). */
+:root{--notte:#0D1F3D;--medio:#2A4199;--vivo:#3A5FE0;--chiaro:#466FF6;--giallo:#F7E469;--verde:#82BE46;--verde2:#9ECD6C;
+ --font:"semplicitapro","Segoe UI",system-ui,sans-serif;--etich:"sole-sans-variable","semplicitapro",system-ui,sans-serif;--T:128px}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--notte);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,60px)}
+h1{font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
+.et{font-family:var(--etich);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3A4A5E}
+p{font-size:17px;line-height:1.5;max-width:62ch;margin:0}
+section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
+.testa{padding:clamp(40px,6vw,88px) 0 clamp(32px,4vw,56px)}
+.testa p{margin-top:16px;color:#3A4A5E}
+.sotto{color:#3A4A5E;margin-bottom:clamp(24px,3vw,40px)}
+
+/* trame: una campitura piena, sopra la tessera ripetuta a 128 px (in Figma: riempimento immagine, Tile, scala 100%) */
+.tr{background-repeat:repeat;background-size:var(--T) var(--T)}
+.griglia{display:grid;grid-template-columns:140px repeat(6,minmax(0,1fr));gap:10px;align-items:center}
+.griglia .q{aspect-ratio:1}
+.griglia .lab{font-size:14px;font-weight:700}
+.griglia .col{font-size:12px;color:#3A4A5E;line-height:1.3}
+
+/* nuvole: il tracciato SVG fa da maschera, dentro colore pieno e trama */
+.nuvole{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:end}
+.nv{aspect-ratio:var(--ar);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.nuvole figcaption{margin-top:10px}
+
+/* moltiplica */
+.molt{position:relative;height:min(52vw,520px);overflow:hidden;background:#fff}
+.molt>*{position:absolute;mix-blend-mode:multiply}
+.molt .c1{width:46%;aspect-ratio:1;border-radius:50%;left:8%;top:8%}
+.molt .c2{width:38%;aspect-ratio:1;border-radius:50%;left:36%;top:24%}
+.molt .n1{width:44%;left:44%;top:6%}
+.molt .l1{left:-10%;top:58%;width:130%;height:14px;transform:rotate(-12deg)}
+
+/* composizione: anelli concentrici, nuvole che passano, una sola diagonale, parole che corrono sull'anello */
+.comp{position:relative;aspect-ratio:16/10;max-height:86vh;width:100%;overflow:hidden;background:#fff}
+.comp svg{position:absolute;inset:0;width:100%;height:100%}
+.comp .nuv{position:absolute;mix-blend-mode:multiply}
+@media (prefers-reduced-motion:no-preference){
+ .comp .scorre{animation:passa var(--d,60s) linear infinite}
+ .comp .gira{transform-origin:50% 50%;transform-box:fill-box;animation:gira 80s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.comp .scorre{left:var(--x)}}
+@keyframes passa{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+@keyframes gira{to{transform:rotate(-360deg)}}
+
+.figma{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.figma ol{margin:0;padding-left:20px;font-size:17px;line-height:1.6}
+.figma code{font-size:14px;background:#F1F3F5;padding:1px 5px;border-radius:3px}
+.scarica{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 18px;border-radius:999px;background:var(--notte);color:#fff;text-decoration:none;font-weight:700}
+.scarica:focus-visible{outline:3px solid var(--chiaro);outline-offset:3px}
+@media (max-width:860px){.griglia{grid-template-columns:90px repeat(3,minmax(0,1fr))}.griglia .solo-largo{display:none}.nuvole{grid-template-columns:repeat(2,minmax(0,1fr))}.figma{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap testa">
+  <p class="et">Laboratorio interno · non collegato dal sito</p>
+  <h1>Nuvole, cerchi, linee.</h1>
+  <p>Prove del nuovo trattamento di MAMMA. Solo colori della palette, sovrapposizioni in moltiplica, campiture sporcate da trame a puntini, bordi netti, niente sfumature. Le trame e le nuvole sono gli stessi file da usare in Figma.</p>
+</header>
+
+<section><div class="wrap">
+  <h2>Campiture</h2>
+  <p class="sotto">Quattro trame su sei coppie di colori. Scegliamo una trama, al massimo due.</p>
+  <div class="griglia" id="griglia"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Nuvole</h2>
+  <p class="sotto">Astrazione media, bordi netti. Le prime tre viste da sotto, con la base piatta, le ultime due viste dall'alto.</p>
+  <div class="nuvole" id="nuvole"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Moltiplica</h2>
+  <p class="sotto">Cerchi, una nuvola e una linea netta. Dove si sovrappongono i colori si sommano.</p>
+  <div class="molt" id="molt"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Composizione</h2>
+  <p class="sotto">MAMMA guarda dall'alto. Anelli concentrici, nuvole che passano, una sola diagonale e le parole che corrono sull'anello.</p>
+</div>
+  <div class="comp" id="comp"></div>
+</section>
+
+<section><div class="wrap figma">
+  <div>
+    <h2>Uguale in Figma</h2>
+    <p>Le trame sono tessere PNG da 128 px che si ripetono senza giunture. Usate le stesse tessere alla stessa scala e il risultato è identico al sito.</p>
+    <a class="scarica" href="mamma-trame-nuvole.zip" download>Scarica trame e nuvole</a>
+  </div>
+  <ol>
+    <li>Forma con il colore della palette come primo riempimento.</li>
+    <li>Secondo riempimento: immagine, la tessera di <code>assets/trame/</code>, modalità <b>Tile</b>, scala <b>100%</b>.</li>
+    <li>Per sovrapporre forme diverse, livello in <b>Moltiplica</b>.</li>
+    <li>Le nuvole sono gli SVG di <code>assets/nuvole/</code>, si trascinano in Figma e si ricolorano.</li>
+    <li>Bordi netti: niente sfocature, ombre o gradienti sulle forme.</li>
+  </ol>
+</div></section>
+
+<script>
+const R='../assets/', tile=(t,c)=>`url(${R}trame/${t}-${c}.png)`;
+const HEX={notte:'#0D1F3D','blu-medio':'#2A4199','blu-chiaro':'#466FF6',giallo:'#F7E469',verde:'#82BE46',bianco:'#FFFFFF'};
+const TRAME=[['grana-fine','Grana fine'],['grana-grossa','Grana grossa'],['dither-bayer','Dither Bayer'],['dither-blu','Dither blue noise']];
+const COPPIE=[['blu-chiaro','notte'],['giallo','blu-medio'],['notte','bianco'],['blu-medio','giallo'],['verde','notte'],['giallo','bianco']];
+/* campiture */
+document.getElementById('griglia').innerHTML='<span></span>'+COPPIE.map(([f,p],i)=>`<span class="col ${i>2?'solo-largo':''}">${f} con ${p}</span>`).join('')+
+  TRAME.map(([t,n])=>`<span class="lab">${n}</span>`+COPPIE.map(([f,p],i)=>`<span class="q tr ${i>2?'solo-largo':''}" style="background-color:${HEX[f]};background-image:${tile(t,p)}" role="img" aria-label="${n}, ${f} con puntini ${p}"></span>`).join('')).join('');
+/* nuvole */
+const NV=[[910,472],[791,420],[652,367],[707,563],[630,515]];
+const COLN=[['blu-chiaro','notte','grana-fine'],['giallo','blu-medio','dither-bayer'],['blu-medio','giallo','grana-grossa'],['verde','notte','dither-blu'],['notte','bianco','grana-fine']];
+document.getElementById('nuvole').innerHTML=NV.map(([w,h],i)=>{const [f,p,t]=COLN[i];
+  return `<figure style="margin:0"><div class="nv tr" style="--ar:${w}/${h};--m:url(${R}nuvole/nuvola-${i+1}.svg);background-color:${HEX[f]};background-image:${tile(t,p)}" role="img" aria-label="Nuvola ${i+1}"></div><figcaption class="et">nuvola-${i+1} · ${t}</figcaption></figure>`;}).join('');
+/* moltiplica */
+const nvEl=(i,f,p,t,cls,st='')=>`<div class="${cls} nv tr" style="--ar:${NV[i-1][0]}/${NV[i-1][1]};--m:url(${R}nuvole/nuvola-${i}.svg);background-color:${HEX[f]};background-image:${tile(t,p)};${st}"></div>`;
+document.getElementById('molt').innerHTML=`<div class="c1 tr" style="background-color:${HEX.giallo};background-image:${tile('grana-fine','blu-medio')}"></div>
+  <div class="c2 tr" style="background-color:${HEX['blu-chiaro']};background-image:${tile('grana-fine','notte')}"></div>
+  ${nvEl(1,'verde','notte','grana-fine','n1')}
+  <div class="l1" style="background:${HEX.notte}"></div>`;
+/* composizione: SVG per anelli, diagonale e testo sull'anello; nuvole come livelli in moltiplica */
+const W=1600,H=1000,cx=1020,cy=470;
+const anelli=[90,160,230,300,370,440,510].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i%2?HEX['blu-chiaro']:HEX.giallo}" stroke-width="${i<2?34:26}"/>`).join('');
+const frase='IL CLIMA CAMBIA, MAMMA TI INFORMA · IL CLIMA CAMBIA, MAMMA TI INFORMA · ';
+document.getElementById('comp').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-label="Anelli concentrici con le parole Il clima cambia, MAMMA ti informa che corrono sull'anello esterno" role="img">
+  <defs><path id="giro" d="M${cx-585} ${cy}a585 585 0 1 1 1170 0a585 585 0 1 1-1170 0"/></defs>
+  <g style="mix-blend-mode:multiply">${anelli}</g>
+  <g class="gira"><text font-family="sole-sans-variable,semplicitapro,sans-serif" font-weight="600" font-size="34" letter-spacing="6" fill="${HEX.notte}"><textPath href="#giro">${frase}</textPath></text></g>
+  <line x1="-40" y1="${H+40}" x2="${W*0.62}" y2="-40" stroke="${HEX.notte}" stroke-width="12"/>
+  <text x="80" y="${H-90}" font-family="semplicitapro,sans-serif" font-weight="700" font-size="120" letter-spacing="-4" fill="${HEX.notte}">MAMMA</text>
+</svg>
+${[[1,'blu-chiaro','notte','grana-fine',8,'60s','42%','-20s','46%'],[4,'blu-medio','giallo','dither-bayer',44,'85s','30%','-14s','8%'],[2,'verde','notte','grana-grossa',66,'70s','26%','-40s','64%']].map(([i,f,p,t,top,d,w,del,x])=>nvEl(i,f,p,t,'nuv scorre',`top:${top}%;width:${w};--d:${d};animation-delay:${del};--x:${x}`)).join('')}`;
+</script>
+</body>
+</html>
