@@ -89,7 +89,7 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
     </figure>
     <figure class="poster oriz" id="po">
       <canvas id="c-nastri" aria-hidden="true" style="width:100%;height:100%"></canvas>
-      <svg viewBox="0 0 800 500" aria-label="Nastri di punti gialli, blu e verdi che si intrecciano, con la parola MAMMA" role="img"><text x="430" y="478" font-family="semplicitapro,sans-serif" font-weight="700" font-size="96" letter-spacing="-3" fill="#2A4199">MAMMA</text></svg>
+      <svg viewBox="0 0 800 500" aria-label="Nastri di punti gialli, blu e verdi che si intrecciano, con la parola MAMMA" role="img"><text x="430" y="478" font-family="semplicitapro,sans-serif" font-weight="700" font-size="96" letter-spacing="-3" fill="#FFFFFF">MAMMA</text></svg>
     </figure>
   </div>
   <div class="comandi">
@@ -123,24 +123,24 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
   <p style="margin-top:20px"><a class="btn" href="mamma-trame-nuvole.zip" download>Scarica cieli, nuvole e grana</a></p>
 </div></section>
 
-<script src="../js/trama.js?v=202612121"></script>
+<script src="../js/trama.js?v=202612122"></script>
 <script>
 const P={notte:'#0D1F3D',medio:'#2A4199',chiaro:'#466FF6',giallo:'#F7E469',verde:'#82BE46'};
 /* nastri che si intrecciano, spazio di riferimento 800x500 */
 const NASTRI=[
  {tipo:'nastro',punti:[[-80,330],[180,-60],[480,520],[880,80]],largo:140,colore:P.giallo,verso:'#FFFFFF',profilo:'su'},
- {tipo:'nastro',punti:[[-80,120],[260,560],[520,-80],[880,360]],largo:130,colore:P.chiaro,verso:'#FFFFFF',profilo:'giu'},
- {tipo:'nastro',punti:[[-80,470],[260,200],[560,620],[880,300]],largo:120,colore:P.verde,verso:P.giallo,profilo:'centro'},
- {tipo:'nastro',punti:[[-80,30],[300,280],[560,-70],[880,210]],largo:80,colore:P.medio,verso:P.chiaro,profilo:'su'}];
+ {tipo:'nastro',punti:[[-80,120],[260,560],[520,-80],[880,360]],largo:130,colore:P.chiaro,verso:'#FFFFFF',profilo:'su'},
+ {tipo:'nastro',punti:[[-80,470],[260,200],[560,620],[880,300]],largo:120,colore:P.verde,verso:'#FFFFFF',profilo:'su'},
+ {tipo:'nastro',punti:[[-80,30],[300,280],[560,-70],[880,210]],largo:80,colore:P.medio,verso:'#FFFFFF',profilo:'su'}];
 const ANELLI=[ {tipo:'anello',cx:300,cy:400,r:225,largo:46,colore:P.giallo,profilo:'fuori'},
  {tipo:'anello',cx:300,cy:400,r:165,largo:40,colore:P.giallo,profilo:'centro'},
  {tipo:'anello',cx:300,cy:400,r:108,largo:34,colore:P.giallo,profilo:'dentro'},
  {tipo:'cerchio',cx:300,cy:400,r:46,colore:P.giallo,pieno:.55}];
 let modo='gradiente', passo=7; const ps=document.getElementById('passo');
-function piccoli(){ for(const [id,m,ps] of [['t-leggera','leggera',7],['t-gradiente','gradiente',7],['t-sfumata','sfumata',7]]){const c=document.getElementById(id); const w=c.clientWidth; MAMMA_TRAMA.disegna(c,NASTRI,{modo:m,passo:ps*Math.max(.65,w/800),w,h:w*5/8,scala:w/800});} }
+function piccoli(){ for(const [id,m,ps] of [['t-leggera','leggera',7],['t-gradiente','gradiente',7],['t-sfumata','sfumata',7]]){const c=document.getElementById(id); const w=c.clientWidth; MAMMA_TRAMA.disegna(c,NASTRI,{modo:m,passo:ps*Math.max(.65,w/800),w,h:w*5/8,scala:w/800,fondo:m==='gradiente'?P.notte:null});} }
 function grandi(){
   const pv=document.getElementById('c-anelli'), w=pv.clientWidth; MAMMA_TRAMA.disegna(pv,ANELLI,{modo,passo,w,h:w*4/3,scala:w/600});
-  const po=document.getElementById('c-nastri'), w2=po.clientWidth; MAMMA_TRAMA.disegna(po,NASTRI,{modo,passo,w:w2,h:w2*5/8,scala:w2/800});
+  const po=document.getElementById('c-nastri'), w2=po.clientWidth; MAMMA_TRAMA.disegna(po,NASTRI,{modo,passo,w:w2,h:w2*5/8,scala:w2/800,fondo:P.notte});
 }
 function tutto(){piccoli(); grandi();}
 document.querySelectorAll('input[name=modo]').forEach(r=>r.onchange=()=>{modo=r.value; grandi();});

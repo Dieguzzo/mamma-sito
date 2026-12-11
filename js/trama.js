@@ -111,7 +111,7 @@
      dentro il passaggio da "colore" a "verso" seguendo il profilo, sporcato dalla grana */
   function gradiente(f,W,H,dpr,sx,n){
     const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
-    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7;
+    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||.3;
     const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16)), c2=[1,3,5].map(i=>parseInt((f.verso||'#FFFFFF').slice(i,i+2),16));
     // campo a un pixel: distanza dal bordo (in pixel, positiva dentro) e profilo
     const Wi=Math.ceil(W)+2, Hi=Math.ceil(H)+2, E=new Float32Array(Wi*Hi).fill(-9), T=new Float32Array(Wi*Hi);
@@ -124,7 +124,8 @@
         const e=(E[i]*(1-fx)+E[i+1]*fx)*(1-fy)+(E[i+Wi]*(1-fx)+E[i+Wi+1]*fx)*fy;
         const a=Math.max(0,Math.min(1,e*dpr+.5)); if(a<=0) continue;           // bordo liscio
         const t=(T[i]*(1-fx)+T[i+1]*fx)*(1-fy)+(T[i+Wi]*(1-fx)+T[i+Wi+1]*fx)*fy;
-        const tt=Math.max(0,Math.min(1,t+(h(px,py,k+5)-.5)*.3)), m=tt*tt*(3-2*tt), lu=(h(px,py,k+6)-.5)*12;
+        // il passaggio sta solo in una fascia stretta vicino al margine (margine = parte della larghezza, 0.3 di base)
+        const tm=Math.min(1,t/mg), tt=Math.max(0,Math.min(1,tm+(h(px,py,k+5)-.5)*.3)), m=tt*tt*(3-2*tt), lu=(h(px,py,k+6)-.5)*12;
         const o=(py*cw+px)*4; for(let q=0;q<3;q++) D[o+q]=Math.max(0,Math.min(255,Math.round(c2[q]+(col[q]-c2[q])*m+lu)));
         D[o+3]=Math.round(a*255);
       }}
