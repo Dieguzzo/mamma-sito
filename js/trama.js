@@ -1,7 +1,10 @@
 /* MAMMA · trattamento delle campiture, uguale nel sito e in Figma.
    Le forme (nastri, cerchi, anelli) non hanno sfumature: il chiaroscuro è fatto solo di inchiostro pieno
    di un colore della palette. Ogni colore è un passaggio di stampa su un suo livello, poi i livelli si sommano in moltiplica.
-   Modo "sfumata" (prova dell'11 dicembre, predefinito): come "leggera", ma la forma passa con un gradiente vero dal
+   Modo "gradiente" (predefinito, sul riferimento CORAM DEO di Diego): forma piena e opaca con il bordo netto,
+   dentro un gradiente da "colore" a "verso" (un altro colore della palette, bianco se manca) che segue il profilo,
+   con una grana fine che sporca il passaggio. Le forme si coprono come carte sovrapposte, senza moltiplica.
+   Modo "sfumata" (prova dell'11 dicembre): come "leggera", ma la forma passa con un gradiente vero dal
    colore pieno al trasparente seguendo il suo profilo, e la grana sporca un poco il gradiente.
    Modo "leggera" ( scelto da Diego l'11 dicembre): campitura piena e piatta come le nuvole, solo una grana
    leggera di carta scoperta, un poco più fitta dove la forma svanisce, bordo appena tagliato a mano.
@@ -104,8 +107,31 @@
       }}
     lc.putImageData(im,0,0); return L;
   }
+  /* gradiente pieno, come CORAM DEO: forma opaca con bordo liscio e netto (con antialias),
+     dentro il passaggio da "colore" a "verso" seguendo il profilo, sporcato dalla grana */
+  function gradiente(f,W,H,dpr,sx,n){
+    const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
+    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7;
+    const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16)), c2=[1,3,5].map(i=>parseInt((f.verso||'#FFFFFF').slice(i,i+2),16));
+    // campo a un pixel: distanza dal bordo (in pixel, positiva dentro) e profilo
+    const Wi=Math.ceil(W)+2, Hi=Math.ceil(H)+2, E=new Float32Array(Wi*Hi).fill(-9), T=new Float32Array(Wi*Hi);
+    for(let Y=0;Y<Hi;Y++) for(let X=0;X<Wi;X++){
+      const r=campo(f,X/sx,Y/sx); if(!r) continue;
+      const [sg,d0,hw]=r; E[Y*Wi+X]=(1-sg)*hw*sx; T[Y*Wi+X]=Math.min(1,Math.max(0,d0*(f.forza||1)));
+    }
+    for(let py=0;py<ch;py++){ const y=py/dpr, Y=Math.min(Hi-2,y|0), fy=y-Y;
+      for(let px=0;px<cw;px++){ const x=px/dpr, X=Math.min(Wi-2,x|0), fx=x-X, i=Y*Wi+X;
+        const e=(E[i]*(1-fx)+E[i+1]*fx)*(1-fy)+(E[i+Wi]*(1-fx)+E[i+Wi+1]*fx)*fy;
+        const a=Math.max(0,Math.min(1,e*dpr+.5)); if(a<=0) continue;           // bordo liscio
+        const t=(T[i]*(1-fx)+T[i+1]*fx)*(1-fy)+(T[i+Wi]*(1-fx)+T[i+Wi+1]*fx)*fy;
+        const tt=Math.max(0,Math.min(1,t+(h(px,py,k+5)-.5)*.3)), m=tt*tt*(3-2*tt), lu=(h(px,py,k+6)-.5)*12;
+        const o=(py*cw+px)*4; for(let q=0;q<3;q++) D[o+q]=Math.max(0,Math.min(255,Math.round(c2[q]+(col[q]-c2[q])*m+lu)));
+        D[o+3]=Math.round(a*255);
+      }}
+    lc.putImageData(im,0,0); return L;
+  }
   function disegna(cv,forme,o={}){
-    const modo=o.modo||'sfumata', s=o.passo||5, dpr=o.dpr||Math.min(2,g.devicePixelRatio||1);
+    const modo=o.modo||'gradiente', s=o.passo||5, dpr=o.dpr||Math.min(2,g.devicePixelRatio||1);
     const W=o.w||cv.clientWidth, H=o.h||cv.clientHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
     if(o.fondo){c.fillStyle=o.fondo; c.fillRect(0,0,W,H);}
@@ -114,7 +140,10 @@
     let n=0;
     for(const f of forme){
       c.fillStyle=f.colore; const pieno=f.pieno||0; n++;
-      if(modo==='stampa'||modo==='leggera'||modo==='sfumata'){ c.setTransform(1,0,0,1,0,0); c.drawImage(stampa(f,W,H,dpr,sx,s,n,modo!=='stampa',modo==='sfumata'),0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
+      if(modo==='stampa'||modo==='leggera'||modo==='sfumata'||modo==='gradiente'){
+        // nel gradiente le forme si coprono come carte sovrapposte, negli altri modi si sommano in moltiplica
+        c.globalCompositeOperation=modo==='gradiente'?'source-over':'multiply';
+        c.setTransform(1,0,0,1,0,0); c.drawImage(modo==='gradiente'?gradiente(f,W,H,dpr,sx,n):stampa(f,W,H,dpr,sx,s,n,modo!=='stampa',modo==='sfumata'),0,0); c.setTransform(dpr,0,0,dpr,0,0); continue; }
       for(let j=0;j*s<H;j++){ for(let i=0;i*s<W;i++){
         const off=modo==='retino'&&j%2?s/2:0, x=i*s+s/2+off, y=j*s+s/2;
         let d=densita(f,x/sx,y/sx); if(d<=0) continue; d=Math.min(1,d*(f.forza||1));
