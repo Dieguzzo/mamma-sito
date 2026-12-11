@@ -3,7 +3,8 @@
    di un colore della palette. Ogni colore è un passaggio di stampa su un suo livello, poi i livelli si sommano in moltiplica.
    Modo "gradiente" (predefinito, sul riferimento CORAM DEO di Diego): forma con il bordo netto, dentro un gradiente
    lungo il profilo dal colore pieno allo stesso colore schiarito ("chiaro", 0.4 di base, oppure "verso" se c'è),
-   che dal lato chiaro diventa anche un po' trasparente ("alfa", 0.7 di base). Una grana fine sporca il passaggio.
+   che dal lato chiaro diventa anche un po' trasparente ("alfa", 0.7 di base); lungo la forma l'alfa varia piano
+   con un rumore lento ("respiro", fino al 55% in meno di base, 0 per toglierlo). Una grana fine sporca il passaggio.
    Le forme si sommano in moltiplica.
    Modo "sfumata" (prova dell'11 dicembre): come "leggera", ma la forma passa con un gradiente vero dal
    colore pieno al trasparente seguendo il suo profilo, e la grana sporca un poco il gradiente.
@@ -112,7 +113,7 @@
      dentro il passaggio da "colore" a "verso" seguendo il profilo, sporcato dalla grana */
   function gradiente(f,W,H,dpr,sx,n){
     const cw=Math.round(W*dpr), ch=Math.round(H*dpr), L=document.createElement('canvas'); L.width=cw; L.height=ch;
-    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||1, al=f.alfa??.7;
+    const lc=L.getContext('2d'), im=lc.createImageData(cw,ch), D=im.data, k=n*7, mg=f.margine||1, al=f.alfa??.7, rs=f.respiro??.55;
     const col=[1,3,5].map(i=>parseInt(f.colore.slice(i,i+2),16)), c2=f.verso?[1,3,5].map(i=>parseInt(f.verso.slice(i,i+2),16)):col.map(v=>Math.round(v+(255-v)*(f.chiaro??.4)));   // di base lo stesso colore schiarito
     // campo a un pixel: distanza dal bordo (in pixel, positiva dentro) e profilo
     const Wi=Math.ceil(W)+2, Hi=Math.ceil(H)+2, E=new Float32Array(Wi*Hi).fill(-9), T=new Float32Array(Wi*Hi);
@@ -128,7 +129,9 @@
         // il passaggio sta solo in una fascia stretta vicino al margine (margine = parte della larghezza, 0.3 di base)
         const tm=Math.min(1,t/mg), tt=Math.max(0,Math.min(1,tm+(h(px,py,k+5)-.5)*.3)), m=tt*tt*(3-2*tt), lu=(h(px,py,k+6)-.5)*12;
         const o=(py*cw+px)*4; for(let q=0;q<3;q++) D[o+q]=Math.max(0,Math.min(255,Math.round(c2[q]+(col[q]-c2[q])*m+lu)));
-        D[o+3]=Math.round(a*(al+(1-al)*m)*255);                              // dove schiarisce diventa anche un po' trasparente
+        // dove schiarisce diventa anche trasparente, e lungo la forma l'alfa respira piano (più piena qui, più velata là)
+        const rsp=1-rs*vn(x/170+n*3.1,y/170,k+12);
+        D[o+3]=Math.round(a*(al+(1-al)*m)*rsp*255);
       }}
     lc.putImageData(im,0,0); return L;
   }
