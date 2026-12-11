@@ -54,16 +54,16 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
 <header class="wrap testa">
   <p class="et">Laboratorio interno · non collegato dal sito</p>
   <h1>Nuvole, cerchi, linee.</h1>
-  <p>Seconda prova. Nuvole ritagliate su cielo pieno, chiaroscuro fatto solo di punti, colori della palette in moltiplica. Tutto quello che si vede qui si scarica e si usa uguale in Figma.</p>
+  <p>Terza prova. Nuvole ritagliate su cielo pieno, chiaroscuro fatto solo di punti stampati a mano, colori della palette in moltiplica. Tutto quello che si vede qui si scarica e si usa uguale in Figma.</p>
 </header>
 
 <section><div class="wrap">
   <h2>Trattamento</h2>
-  <p class="sotto">Gli stessi nastri in tre modi. A sinistra il retino regolare, a destra la grana sparsa, al centro una via di mezzo. Nessuna sfumatura, solo punti pieni più o meno fitti.</p>
+  <p class="sotto">Gli stessi nastri. A sinistra la prova di prima, poi la versione umana, come una stampa vera: punti fuori griglia e un po' storti, bordi che respirano, colori leggermente fuori registro. Fine e grossa.</p>
   <div class="tre">
-    <figure><canvas id="t-retino" width="800" height="500" aria-label="Nastri intrecciati resi con un retino regolare"></canvas><figcaption><span class="et">Retino</span><button class="scegli" data-modo="retino">Usa questo</button></figcaption></figure>
-    <figure><canvas id="t-misto" width="800" height="500" aria-label="Nastri intrecciati resi tra retino e grana"></canvas><figcaption><span class="et">Tra i due</span><button class="scegli" data-modo="misto">Usa questo</button></figcaption></figure>
-    <figure><canvas id="t-grana" width="800" height="500" aria-label="Nastri intrecciati resi con grana sparsa"></canvas><figcaption><span class="et">Grana</span><button class="scegli" data-modo="grana">Usa questo</button></figcaption></figure>
+    <figure><canvas id="t-misto" width="800" height="500" aria-label="Nastri intrecciati, prova precedente"></canvas><figcaption><span class="et">Prima</span><button class="scegli" data-modo="misto" data-passo="5">Usa questo</button></figcaption></figure>
+    <figure><canvas id="t-umano" width="800" height="500" aria-label="Nastri intrecciati resi a mano, punti fini"></canvas><figcaption><span class="et">Umano, fine</span><button class="scegli" data-modo="umano" data-passo="5">Usa questo</button></figcaption></figure>
+    <figure><canvas id="t-umano-g" width="800" height="500" aria-label="Nastri intrecciati resi a mano, punti grossi"></canvas><figcaption><span class="et">Umano, grosso</span><button class="scegli" data-modo="umano" data-passo="8">Usa questo</button></figcaption></figure>
   </div>
 </div></section>
 
@@ -94,10 +94,11 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
   </div>
   <div class="comandi">
     <span class="et">Modo</span>
+    <label><input type="radio" name="modo" value="umano" checked> Umano</label>
+    <label><input type="radio" name="modo" value="misto"> Prima</label>
     <label><input type="radio" name="modo" value="retino"> Retino</label>
-    <label><input type="radio" name="modo" value="misto" checked> Tra i due</label>
     <label><input type="radio" name="modo" value="grana"> Grana</label>
-    <label>Punto <input type="range" id="passo" min="3" max="9" value="5" aria-label="Grandezza del punto"> <span id="passo-v">5 px</span></label>
+    <label>Punto <input type="range" id="passo" min="3" max="10" value="5" aria-label="Grandezza del punto"> <span id="passo-v">5 px</span></label>
     <button class="btn" id="scarica">Scarica i PNG per Figma</button>
   </div>
 </div></section>
@@ -119,7 +120,7 @@ section{padding:clamp(48px,7vw,104px) 0;border-top:1px solid #E1E4E8}
   <p style="margin-top:20px"><a class="btn" href="mamma-trame-nuvole.zip" download>Scarica cieli, nuvole e grana</a></p>
 </div></section>
 
-<script src="../js/trama.js?v=202612111"></script>
+<script src="../js/trama.js?v=202612113"></script>
 <script>
 const P={notte:'#0D1F3D',medio:'#2A4199',chiaro:'#466FF6',giallo:'#F7E469',verde:'#82BE46'};
 /* nastri che si intrecciano, spazio di riferimento 800x500 */
@@ -132,16 +133,16 @@ const ANELLI=[ {tipo:'anello',cx:300,cy:400,r:225,largo:46,colore:P.giallo,profi
  {tipo:'anello',cx:300,cy:400,r:165,largo:40,colore:P.giallo,profilo:'centro'},
  {tipo:'anello',cx:300,cy:400,r:108,largo:34,colore:P.giallo,profilo:'dentro'},
  {tipo:'cerchio',cx:300,cy:400,r:46,colore:P.giallo,pieno:.55}];
-let modo='misto', passo=5;
-function piccoli(){ for(const m of ['retino','misto','grana']){const c=document.getElementById('t-'+m); const w=c.clientWidth; MAMMA_TRAMA.disegna(c,NASTRI,{modo:m,passo:passo*Math.max(.65,w/800),w,h:w*5/8,scala:w/800});} }
+let modo='umano', passo=5; const ps=document.getElementById('passo');
+function piccoli(){ for(const [id,m,ps] of [['t-misto','misto',5],['t-umano','umano',5],['t-umano-g','umano',8]]){const c=document.getElementById(id); const w=c.clientWidth; MAMMA_TRAMA.disegna(c,NASTRI,{modo:m,passo:ps*Math.max(.65,w/800),w,h:w*5/8,scala:w/800});} }
 function grandi(){
   const pv=document.getElementById('c-anelli'), w=pv.clientWidth; MAMMA_TRAMA.disegna(pv,ANELLI,{modo,passo,w,h:w*4/3,scala:w/600});
   const po=document.getElementById('c-nastri'), w2=po.clientWidth; MAMMA_TRAMA.disegna(po,NASTRI,{modo,passo,w:w2,h:w2*5/8,scala:w2/800});
 }
 function tutto(){piccoli(); grandi();}
 document.querySelectorAll('input[name=modo]').forEach(r=>r.onchange=()=>{modo=r.value; grandi();});
-document.querySelectorAll('.scegli').forEach(b=>b.onclick=()=>{modo=b.dataset.modo; document.querySelector(`input[name=modo][value=${modo}]`).checked=true; grandi(); document.getElementById('pv').scrollIntoView({behavior:'smooth',block:'center'});});
-const ps=document.getElementById('passo'); ps.oninput=()=>{passo=+ps.value; document.getElementById('passo-v').textContent=passo+' px'; tutto();};
+document.querySelectorAll('.scegli').forEach(b=>b.onclick=()=>{modo=b.dataset.modo; passo=+b.dataset.passo; ps.value=passo; document.getElementById('passo-v').textContent=passo+' px'; document.querySelector(`input[name=modo][value=${modo}]`).checked=true; grandi(); document.getElementById('pv').scrollIntoView({behavior:'smooth',block:'center'});});
+ps.oninput=()=>{passo=+ps.value; document.getElementById('passo-v').textContent=passo+' px'; tutto();};
 let t; addEventListener('resize',()=>{clearTimeout(t); t=setTimeout(tutto,150);});
 tutto();
 /* esportazione: stesse forme, stesso modo, grandezza fissa a doppia risoluzione */
