@@ -24,14 +24,21 @@ body.aperto{overflow:hidden}
 .anelli{position:absolute;right:0;top:0;width:calc(1862 * var(--u));aspect-ratio:1;z-index:3}
 .anelli svg{display:block;width:100%;height:100%;overflow:visible}
 .anelli a{cursor:pointer;outline:none}
-.anelli circle{fill:none;transition:filter 160ms ease}
+.anelli .banda{fill:none;stroke:var(--c);transition:stroke 160ms ease}
+.anelli .pieno{fill:var(--c);transition:fill 160ms ease}
 .anelli text{font-family:semplicitapro,sans-serif;font-weight:700;font-size:72.4px;pointer-events:none}
-@media (hover:hover) and (pointer:fine){.anelli a:hover circle{filter:brightness(1.1)}}
+.anelli .sole-a{fill:var(--giallo);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity 160ms ease,transform 200ms var(--e-out);pointer-events:none}
 .anelli a:focus-visible text{text-decoration:underline;text-decoration-thickness:5px}
+.anelli a:focus-visible .sole-a{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .anelli a:hover .banda{stroke:var(--h)}
+  .anelli a:hover .pieno{fill:var(--h)}
+  .anelli a:hover .sole-a{opacity:1;transform:none}
+}
 
 /* logo e nome dell'agenzia */
 .lockup{position:absolute;left:calc(128 * var(--u));top:calc(120 * var(--u));width:calc(1621 * var(--u));z-index:4;display:block}
-.lockup svg{display:block;width:100%;height:auto}
+.lockup svg{display:block;width:100%;height:auto;fill:var(--nero)}
 .agenzia{position:absolute;left:calc(128 * var(--u));top:calc(441 * var(--u));margin:0;z-index:4;font-weight:700;font-size:calc(60 * var(--u));line-height:1.2;color:var(--nero);white-space:nowrap}
 
 /* slogan con la sottolineatura gialla del sito */
@@ -49,7 +56,9 @@ body.aperto{overflow:hidden}
 .gira-antiorario{animation-duration:200s;animation-direction:reverse}
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes respiro{from{opacity:.5}to{opacity:1}}
-body.aperto .gira,body.aperto .invito{animation-play-state:paused}
+body.aperto .gira,body.aperto .invito,.cielo.fermo .gira,.cielo.fermo .invito{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.cerchi:hover .gira{animation-play-state:paused}}
+.cerchi:focus-within .gira{animation-play-state:paused}
 .disco{position:absolute;left:25.555%;top:25.555%;width:48.89%;aspect-ratio:1;border-radius:50%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .disco:focus-visible{outline:4px solid #fff;outline-offset:-14px}
 @media (hover:hover) and (pointer:fine){.disco:hover{background:rgba(255,255,255,.06)}.cerchi:has(.disco:hover) .invito{animation-play-state:paused;opacity:1}}
@@ -83,8 +92,6 @@ body.con-griglia .griglia{display:block}
 /* telefono */
 @media (max-width:760px){
   .cielo{height:auto;padding-bottom:12cqw}
-  .anelli{width:56cqw}
-  .anelli text{font-size:96px}
   .lockup{position:relative;left:auto;top:auto;margin:6cqw 0 0 5cqw;width:38cqw}
   .agenzia{position:relative;left:auto;top:auto;margin:3.2cqw 0 0 5cqw;font-size:3.3cqw;max-width:38cqw;white-space:normal}
   .agenzia br{display:none}
@@ -156,3 +163,52 @@ body.con-griglia .griglia{display:block}
 @media (prefers-reduced-motion:reduce){
   .gira,.invito,.flusso path,.pin-comune .alone{animation:none}
 }
+
+/* capsula: compare quando gli anelli escono dallo schermo, il sole segue la voce sotto il puntatore */
+.capsula{position:fixed;top:14px;left:50%;z-index:40;display:flex;align-items:center;gap:4px;height:56px;padding:0 8px 0 10px;border-radius:999px;background:var(--grana-chiara),var(--notte);background-size:180px,auto;color:#fff;box-shadow:0 10px 30px rgba(13,31,61,.22);transform:translate(-50%,-140%);transition:transform 420ms var(--e-out)}
+.capsula.on{transform:translate(-50%,0)}
+.c-marchio{display:flex;width:44px;height:40px;align-items:center;justify-content:center;border-radius:20px;margin-right:6px}
+.c-marchio svg{width:34px;height:auto;fill:#fff}
+.c-voci{position:relative;display:flex}
+.c-voci a{position:relative;white-space:nowrap;color:rgba(255,255,255,.78);text-decoration:none;font-weight:700;font-size:15px;line-height:1;padding:14px 14px 18px;border-radius:999px;transition:color 160ms ease}
+.c-voci a[aria-current="page"]{color:#fff}
+@media (hover:hover) and (pointer:fine){.c-voci a:hover{color:#fff}}
+.sole{position:absolute;left:0;bottom:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--giallo);opacity:0;transition:transform 320ms var(--e-out),opacity 160ms ease;pointer-events:none}
+.c-cerca{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin-left:6px;border-radius:999px;background:var(--giallo-campo);color:var(--notte);font-weight:700;font-size:14px;text-decoration:none;transition:transform 160ms var(--e-out)}
+.c-cerca svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.c-cerca:active{transform:scale(.97)}
+.capsula a:focus-visible{outline:2px solid var(--giallo);outline-offset:2px}
+
+/* menu da telefono: pillola Menu e anelli a tutto schermo */
+.menu-btn{display:none;position:fixed;top:14px;right:14px;z-index:46;height:52px;border-radius:26px;border:0;padding:0 6px 0 18px;background:var(--notte);color:#fff;align-items:center;gap:10px;cursor:pointer;font:700 16px/1 semplicitapro,sans-serif;box-shadow:0 8px 24px rgba(13,31,61,.25);transition:transform 160ms var(--e-out),padding 240ms var(--e-out),gap 240ms var(--e-out)}
+.menu-btn .et{display:block;max-width:60px;overflow:hidden;transition:max-width 240ms var(--e-out),opacity 160ms ease}
+.menu-btn svg{width:40px;height:40px;padding:8px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.menu-btn .ic-x{opacity:0;transition:opacity 160ms ease}.menu-btn .ic-a{transition:opacity 160ms ease}
+.menu-btn[aria-expanded="true"]{padding:0 6px;gap:0}
+.menu-btn[aria-expanded="true"] .et{max-width:0;opacity:0}
+.menu-btn[aria-expanded="true"] .ic-x{opacity:1}.menu-btn[aria-expanded="true"] .ic-a{opacity:0}
+.menu-btn:active{transform:scale(.96)}
+.menu-btn:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+.menu-anelli{position:fixed;inset:0;z-index:45}
+.menu-anelli[hidden]{display:none}
+.menu-anelli svg{display:block;width:100%;height:100%}
+.menu-anelli .velo{fill:rgba(255,255,255,.55)}
+.menu-anelli a{outline:none;opacity:0;transform:scale(.7);transition:transform 320ms var(--e-out),opacity 200ms ease;transition-delay:calc(var(--i) * 35ms)}
+.menu-anelli.on a{opacity:1;transform:none}
+.menu-anelli .banda{fill:none;stroke:var(--c)}
+.menu-anelli .pieno{fill:var(--c)}
+.menu-anelli text{font:700 18px semplicitapro,sans-serif;fill:var(--t);pointer-events:none}
+.menu-anelli a:focus-visible text{text-decoration:underline}
+
+/* passaggio: l'anello scelto si allarga fino a coprire lo schermo, poi si apre la pagina */
+.passaggio{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden}
+
+@media (max-width:760px){
+  .anelli{display:none}
+  .capsula{display:none}
+  .menu-btn{display:flex}
+  .lockup{width:46cqw}
+  .agenzia{max-width:60cqw}
+  .slogan{margin-top:12cqw}
+}
+@media (prefers-reduced-motion:reduce){.capsula,.sole,.menu-anelli a{transition:none}}
