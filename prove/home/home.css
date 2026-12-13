@@ -26,15 +26,12 @@ body.aperto{overflow:hidden}
 .anelli a{cursor:pointer;outline:none}
 .anelli .banda{fill:none;stroke:var(--c);transition:stroke 160ms ease}
 .anelli .pieno{fill:var(--c);transition:fill 160ms ease}
-.anelli text{font-family:semplicitapro,sans-serif;font-weight:700;font-size:72.4px;pointer-events:none}
-.anelli .sole-a{fill:var(--giallo);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity 160ms ease,transform 200ms var(--e-out);pointer-events:none}
-.anelli a:focus-visible text{text-decoration:underline;text-decoration-thickness:5px}
-.anelli a:focus-visible .sole-a{opacity:1;transform:none}
-@media (hover:hover) and (pointer:fine){
-  .anelli a:hover .banda{stroke:var(--h)}
-  .anelli a:hover .pieno{fill:var(--h)}
-  .anelli a:hover .sole-a{opacity:1;transform:none}
-}
+.anelli text{font-family:semplicitapro,sans-serif;font-weight:700;font-size:72.4px;pointer-events:none;transition:fill 160ms ease}
+/* come nel menu del sito di prima: l'anello sotto il puntatore diventa giallo, Cerca diventa bianco */
+.anelli a:hover .banda,.anelli a:focus-visible .banda{stroke:var(--giallo)}
+.anelli a:hover text,.anelli a:focus-visible text{fill:var(--notte)}
+.anelli a.cerca:hover .banda,.anelli a.cerca:focus-visible .banda{stroke:#fff}
+.anelli a.cerca:hover .pieno,.anelli a.cerca:focus-visible .pieno{fill:#fff}
 
 /* logo e nome dell'agenzia */
 .lockup{position:absolute;left:calc(128 * var(--u));top:calc(120 * var(--u));width:calc(1621 * var(--u));z-index:4;display:block}
@@ -164,51 +161,39 @@ body.con-griglia .griglia{display:block}
   .gira,.invito,.flusso path,.pin-comune .alone{animation:none}
 }
 
-/* capsula: compare quando gli anelli escono dallo schermo, il sole segue la voce sotto il puntatore */
-.capsula{position:fixed;top:14px;left:50%;z-index:40;display:flex;align-items:center;gap:4px;height:56px;padding:0 8px 0 10px;border-radius:999px;background:var(--grana-chiara),var(--notte);background-size:180px,auto;color:#fff;box-shadow:0 10px 30px rgba(13,31,61,.22);transform:translate(-50%,-140%);transition:transform 420ms var(--e-out)}
-.capsula.on{transform:translate(-50%,0)}
-.c-marchio{display:flex;width:44px;height:40px;align-items:center;justify-content:center;border-radius:20px;margin-right:6px}
-.c-marchio svg{width:34px;height:auto;fill:#fff}
-.c-voci{position:relative;display:flex}
-.c-voci a{position:relative;white-space:nowrap;color:rgba(255,255,255,.78);text-decoration:none;font-weight:700;font-size:15px;line-height:1;padding:14px 14px 18px;border-radius:999px;transition:color 160ms ease}
-.c-voci a[aria-current="page"]{color:#fff}
-@media (hover:hover) and (pointer:fine){.c-voci a:hover{color:#fff}}
-.sole{position:absolute;left:0;bottom:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--giallo);opacity:0;transition:transform 320ms var(--e-out),opacity 160ms ease;pointer-events:none}
-.c-cerca{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;margin-left:6px;border-radius:999px;background:var(--giallo-campo);color:var(--notte);font-weight:700;font-size:14px;text-decoration:none;transition:transform 160ms var(--e-out)}
-.c-cerca svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.c-cerca:active{transform:scale(.97)}
-.capsula a:focus-visible{outline:2px solid var(--giallo);outline-offset:2px}
-
-/* menu da telefono: pillola Menu e anelli a tutto schermo */
-.menu-btn{display:none;position:fixed;top:14px;right:14px;z-index:46;height:52px;border-radius:26px;border:0;padding:0 6px 0 18px;background:var(--notte);color:#fff;align-items:center;gap:10px;cursor:pointer;font:700 16px/1 semplicitapro,sans-serif;box-shadow:0 8px 24px rgba(13,31,61,.25);transition:transform 160ms var(--e-out),padding 240ms var(--e-out),gap 240ms var(--e-out)}
+/* pillola Menu: compare quando gli anelli escono dallo schermo (da telefono c'è sempre) e apre gli anelli a tutto schermo */
+.menu-btn{display:flex;position:fixed;top:16px;right:16px;z-index:46;height:56px;border-radius:28px;opacity:0;pointer-events:none;transform:translateY(-12px) scale(.9);border:0;padding:0 6px 0 18px;background:var(--notte);color:#fff;align-items:center;gap:10px;cursor:pointer;font:700 16px/1 semplicitapro,sans-serif;box-shadow:0 8px 24px rgba(13,31,61,.25);transition:transform 300ms var(--e-out),opacity 200ms ease,padding 240ms var(--e-out),gap 240ms var(--e-out)}
+.menu-btn.on{opacity:1;pointer-events:auto;transform:none}
 .menu-btn .et{display:block;max-width:60px;overflow:hidden;transition:max-width 240ms var(--e-out),opacity 160ms ease}
 .menu-btn svg{width:40px;height:40px;padding:8px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .menu-btn .ic-x{opacity:0;transition:opacity 160ms ease}.menu-btn .ic-a{transition:opacity 160ms ease}
 .menu-btn[aria-expanded="true"]{padding:0 6px;gap:0}
 .menu-btn[aria-expanded="true"] .et{max-width:0;opacity:0}
 .menu-btn[aria-expanded="true"] .ic-x{opacity:1}.menu-btn[aria-expanded="true"] .ic-a{opacity:0}
-.menu-btn:active{transform:scale(.96)}
+.menu-btn.on:active{transform:scale(.96)}
 .menu-btn:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
 .menu-anelli{position:fixed;inset:0;z-index:45}
 .menu-anelli[hidden]{display:none}
 .menu-anelli svg{display:block;width:100%;height:100%}
-.menu-anelli .velo{fill:rgba(255,255,255,.55)}
-.menu-anelli a{outline:none;opacity:0;transform:scale(.7);transition:transform 320ms var(--e-out),opacity 200ms ease;transition-delay:calc(var(--i) * 35ms)}
-.menu-anelli.on a{opacity:1;transform:none}
-.menu-anelli .banda{fill:none;stroke:var(--c)}
-.menu-anelli .pieno{fill:var(--c)}
-.menu-anelli text{font:700 18px semplicitapro,sans-serif;fill:var(--t);pointer-events:none}
-.menu-anelli a:focus-visible text{text-decoration:underline}
+.menu-anelli .velo{fill:rgba(13,31,61,.18);opacity:0;transition:opacity 300ms ease}
+.menu-anelli.on .velo{opacity:1}
+/* gli anelli si allargano dalla pillola uno dopo l'altro, come nel menu del sito di prima */
+.menu-anelli a{outline:none;cursor:pointer;transform-box:view-box;transform:scale(0);transition:transform 220ms var(--e-out);transition-delay:calc((6 - var(--i)) * 20ms)}
+.menu-anelli.on a{transform:none;transition:transform 560ms var(--e-out);transition-delay:calc(var(--i) * 45ms)}
+.menu-anelli .banda{fill:none;stroke:var(--c);transition:stroke 160ms ease}
+.menu-anelli text{font-family:semplicitapro,sans-serif;font-weight:700;fill:var(--t);pointer-events:none;transition:fill 160ms ease}
+.menu-anelli a:hover .banda,.menu-anelli a:focus-visible .banda{stroke:var(--giallo)}
+.menu-anelli a:hover text,.menu-anelli a:focus-visible text{fill:var(--notte)}
+.menu-anelli a.cerca:hover .banda,.menu-anelli a.cerca:focus-visible .banda{stroke:#fff}
 
 /* passaggio: l'anello scelto si allarga fino a coprire lo schermo, poi si apre la pagina */
 .passaggio{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden}
 
 @media (max-width:760px){
   .anelli{display:none}
-  .capsula{display:none}
-  .menu-btn{display:flex}
+  .menu-btn{top:14px;right:14px;height:52px;border-radius:26px;opacity:1;pointer-events:auto;transform:none}
   .lockup{width:46cqw}
   .agenzia{max-width:60cqw}
   .slogan{margin-top:12cqw}
 }
-@media (prefers-reduced-motion:reduce){.capsula,.sole,.menu-anelli a{transition:none}}
+@media (prefers-reduced-motion:reduce){.menu-btn,.menu-anelli a,.menu-anelli.on a,.menu-anelli .velo{transition:none}.menu-anelli a{transform:none}}
