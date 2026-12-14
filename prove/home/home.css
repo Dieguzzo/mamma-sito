@@ -197,3 +197,18 @@ body.con-griglia .griglia{display:block}
   .slogan{margin-top:12cqw}
 }
 @media (prefers-reduced-motion:reduce){.menu-btn,.menu-anelli a,.menu-anelli.on a,.menu-anelli .velo{transition:none}.menu-anelli a{transform:none}}
+
+/* sezione del frutto: il nastro avvolge il pomodoro (frutto.js) */
+.frutto{position:relative;height:420vh}
+.frutto.fermo{height:auto}
+.f-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.frutto.fermo .f-palco{position:relative}
+.f-palco canvas{display:block;width:100%;height:100%}
+.f-vai{position:absolute;left:50%;bottom:clamp(24px,6vh,56px);transform:translate(-50%,8px);opacity:0;pointer-events:none;
+  font-weight:700;font-size:17px;white-space:nowrap;color:var(--notte);text-decoration:none;padding:14px 22px;border-radius:999px;background:var(--giallo);
+  transition:opacity 260ms var(--e-out),transform 260ms var(--e-out),background 160ms ease,color 160ms ease}
+.frutto.finito .f-vai,.f-vai:focus-visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.f-vai:focus-visible{outline:3px solid var(--notte);outline-offset:3px}
+.f-vai:active{transform:translate(-50%,0) scale(.97)}
+@media (hover:hover) and (pointer:fine){.f-vai:hover{background:var(--notte);color:#fff}}
+@media (prefers-reduced-motion:reduce){.f-vai{transition:none}}
