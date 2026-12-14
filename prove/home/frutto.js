@@ -1,6 +1,6 @@
 /* MAMMA · prova della nuova home, sezione del frutto (14 dicembre 2026)
    Dallo sketch prove/frutto/, versione "Avvolge" scelta da Diego.
-   Un nastro passa davanti al pomodoro rovinato, si stringe e lo copre; sotto la benda il pomodoro torna sano;
+   Un nastro passa davanti alla mela rovinata, si stringe e lo copre; sotto la benda la mela torna sana;
    alla fine il nastro si scioglie in un anello con l'etichetta.
    Il nastro è una fascia che gira attorno a un asse verticale: ogni mezzo giro è un solo poligono, così non ha tagli. */
 (function(){
@@ -13,13 +13,13 @@ let ctx=cF;
 const riduci=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* mondo disegnato: 1440 x 900, frutto al centro */
-const CX=720, CY=450, IMG={x:268.75,y:13,s:950};
+const CX=720, CY=450, IMG={x:236,y:-14,s:968}; // la mela è larga circa 600 nel mondo, centrata a 470
 const senza=new Image(), con=new Image();
-senza.src='../frutto/pachino-senza.webp'; con.src='../frutto/pachino-con.webp';
+senza.src='../frutto/mela-senza.webp'; con.src='../frutto/mela-con.webp';
 /* tre momenti, una frase ciascuno */
 const INIZIO='Il cibo che arriva sulle nostre tavole dipende dal cielo';
 const STRETTA='Qui non grandina';
-const FINE='Pomodoro di Pachino IGP · classe A · protetto da MAMMA';
+const FINE='Mela Val di Non DOP · classe A · protetta da MAMMA';
 const FONT='700 {s}px semplicitapro, system-ui, sans-serif';
 
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -70,7 +70,7 @@ const tessera=document.createElement('canvas'); tessera.width=tessera.height=160
   for(let i=0;i<im.data.length;i+=4){const v=r(),a=r();const c=v<.5?[13,31,61]:[255,255,255];im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=Math.round(a*a*(v<.5?70:90));}
   t.putImageData(im,0,0);})();
 const grane=new Map();
-function grana(){let g=grane.get(ctx);if(!g){g=ctx.createPattern(tessera,'repeat');grane.set(ctx,g);}g.setTransform(new DOMMatrix().scale(1/(sc*(stretto?.9:.84))));return g;}
+function grana(){let g=grane.get(ctx);if(!g){g=ctx.createPattern(tessera,'repeat');grane.set(ctx,g);}g.setTransform(new DOMMatrix().scale(1/(sc*(stretto?.86:.84))));return g;}
 function elica(h,lato){for(const tr of tratti(h)) if(tr.davanti===(lato==='davanti')) riempiFascia(tr.pts,h.w,tr.davanti);}
 /* lettere una per una lungo il nastro, strette dove il nastro gira */
 function scriviLungo(pts,testo,size,inizio,alfa){
@@ -107,12 +107,12 @@ const KA=[
   {p:-.32,R:1250,N:1.0,passo:0,  w:150,e:.30,off:-430,rot:-17}, // entrata: il nastro scende dai cerchi
   {p:0,   R:1100,N:1.0,passo:0,  w:150,e:.28,off:-250,rot:-10},
   {p:.12, R:1000,N:1.2,passo:120,w:150,e:.26,off:-200,rot:-9},
-  {p:.46, R:262, N:5.5,passo:122,w:128,e:.18,off:30,  rot:-4},
-  {p:.62, R:262, N:5.5,passo:122,w:128,e:.18,off:30,  rot:-4},
+  {p:.46, R:312, N:4.5,passo:134,w:138,e:.18,off:20,  rot:-4}, // la mela è tonda: giri più larghi e meno numerosi
+  {p:.62, R:312, N:4.5,passo:134,w:138,e:.18,off:20,  rot:-4},
   {p:1,   R:470, N:1.0,passo:0,  w:78, e:.30,off:40,  rot:-9}
 ];
 /* da telefono l'anello finale è più stretto, così resta dentro lo schermo */
-const KM=KA.map((k,i)=>i===KA.length-1?Object.assign({},k,{R:300,w:66}):k);
+const KM=KA.map((k,i)=>i===KA.length-1?Object.assign({},k,{R:340,w:66}):k);
 function scena(p){
   const s=chiavi(stretto?KM:KA,p), mid=Math.PI/2, span=Math.PI*s.N;
   const h={cx:CX,R:s.R,e:s.e,passo:s.passo,w:s.w,t0:mid-span,t1:mid+span+(p>.95?.002:0)};
@@ -120,7 +120,8 @@ function scena(p){
   const ruota=()=>{ctx.translate(CX,CY);ctx.rotate(s.rot*Math.PI/180);ctx.translate(-CX,-CY);};
   ctx=cD; ctx.save(); ruota(); elica(h,'dietro'); ctx.restore();
   ctx=cF;
-  frutto(senza,1); frutto(con,sm(.44,.62,p));
+  // la mela rovinata se ne va mentre è coperta, così non resta il suo picciolo sotto quella sana
+  frutto(senza,1-sm(.5,.6,p)); frutto(con,sm(.44,.56,p));
   ctx.save(); ruota(); elica(h,'davanti');
   const c=frontaleCentrale(h,mid);
   if(c){
@@ -143,7 +144,7 @@ function misura(){
 }
 function disegna(p){
   // la scena è un po' più piccola della vista e, finché entra, sta più in basso: il pomodoro lascia respirare la mappa
-  const k=stretto?.9:.84, dy=sm(.08,P0,p)*(stretto?260:340);
+  const k=stretto?.86:.84, dy=sm(.08,P0,p)*(stretto?260:340);
   for(const c of [cD,cF]){c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,teleF.width,teleF.height); c.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
     c.translate(CX,CY+dy); c.scale(k,k); c.translate(-CX,-CY);}
   scena(p);
