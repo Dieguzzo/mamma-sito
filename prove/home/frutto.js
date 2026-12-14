@@ -6,7 +6,10 @@
 (function(){
 'use strict';
 const sez=document.getElementById('frutto'); if(!sez) return;
-const tela=sez.querySelector('canvas'), ctx=tela.getContext('2d'), vai=sez.querySelector('.f-vai');
+/* due tele: dietro sta sotto i cerchi della mappa, davanti sopra; così il nastro si intreccia con i cerchi */
+const teleD=sez.querySelector('.dietro canvas'), teleF=sez.querySelector('.davanti canvas');
+const cD=teleD.getContext('2d'), cF=teleF.getContext('2d');
+let ctx=cF;
 const riduci=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* mondo disegnato: 1440 x 900, frutto al centro */
@@ -34,7 +37,8 @@ function tratti(h){
     const s=Math.max(a,k*Math.PI), f=Math.min(b,(k+1)*Math.PI);
     if(f-s>1e-4){
       const n=Math.max(2,Math.ceil((f-s)/.03)), pts=[];
-      for(let i=0;i<=n;i++){const t=s+(f-s)*i/n;pts.push({t,p:puntoE(h,t)});}
+      const s2=Math.max(a,s-.006), f2=Math.min(b,f+.006); // un filo di sovrapposizione, niente riga tra due pezzi
+      for(let i=0;i<=n;i++){const t=s2+(f2-s2)*i/n;pts.push({t,p:puntoE(h,t)});}
       out.push({davanti:Math.sin((s+f)/2)>0,pts});
     }
     k++;
@@ -57,7 +61,16 @@ function riempiFascia(pts,w,davanti){
       o.addColorStop(cl((q.p[0]-x0)/(x1-x0)),`rgba(13,31,61,${((1-f)*(davanti?.42:.3)).toFixed(3)})`);}
     ctx.fillStyle=o; ctx.fill();
   }
+  ctx.fillStyle=grana(); ctx.fill();
 }
+/* grana come quella dei cerchi (Noise di Figma): una tessera di puntini chiari e scuri, solo sul nastro, mai sui testi */
+const tessera=document.createElement('canvas'); tessera.width=tessera.height=160;
+(()=>{const t=tessera.getContext('2d'),im=t.createImageData(160,160);let x=2463534242;
+  const r=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;};
+  for(let i=0;i<im.data.length;i+=4){const v=r(),a=r();const c=v<.5?[13,31,61]:[255,255,255];im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=Math.round(a*a*(v<.5?70:90));}
+  t.putImageData(im,0,0);})();
+const grane=new Map();
+function grana(){let g=grane.get(ctx);if(!g){g=ctx.createPattern(tessera,'repeat');grane.set(ctx,g);}g.setTransform(new DOMMatrix().scale(1/sc));return g;}
 function elica(h,lato){for(const tr of tratti(h)) if(tr.davanti===(lato==='davanti')) riempiFascia(tr.pts,h.w,tr.davanti);}
 /* lettere una per una lungo il nastro, strette dove il nastro gira */
 function scriviLungo(pts,testo,size,inizio,alfa){
@@ -91,6 +104,7 @@ function frutto(img,alfa){
 }
 
 const KA=[
+  {p:-.32,R:1250,N:1.0,passo:0,  w:150,e:.30,off:-430,rot:-17}, // entrata: il nastro scende dai cerchi
   {p:0,   R:1100,N:1.0,passo:0,  w:150,e:.28,off:-250,rot:-10},
   {p:.12, R:1000,N:1.2,passo:120,w:150,e:.26,off:-200,rot:-9},
   {p:.46, R:262, N:5.5,passo:122,w:128,e:.18,off:30,  rot:-4},
@@ -104,7 +118,8 @@ function scena(p){
   const h={cx:CX,R:s.R,e:s.e,passo:s.passo,w:s.w,t0:mid-span,t1:mid+span+(p>.95?.002:0)};
   h.y0=CY+s.off-(mid-h.t0)/(2*Math.PI)*s.passo;
   const ruota=()=>{ctx.translate(CX,CY);ctx.rotate(s.rot*Math.PI/180);ctx.translate(-CX,-CY);};
-  ctx.save(); ruota(); elica(h,'dietro'); ctx.restore();
+  ctx=cD; ctx.save(); ruota(); elica(h,'dietro'); ctx.restore();
+  ctx=cF;
   frutto(senza,1); frutto(con,sm(.44,.62,p));
   ctx.save(); ruota(); elica(h,'davanti');
   const c=frontaleCentrale(h,mid);
@@ -117,25 +132,26 @@ function scena(p){
 }
 
 /* tela e scorrimento */
-let vista, sc=1, ox=0, oy=0, dpr=1, stretto=false;
+let vista, sc=1, ox=0, oy=0, dpr=1, stretto=false, P0=-.32;
 function misura(){
   dpr=Math.min(2,devicePixelRatio||1);
-  const W=tela.clientWidth, H=tela.clientHeight;
-  tela.width=Math.round(W*dpr); tela.height=Math.round(H*dpr);
-  stretto=W<760;
+  const W=teleF.clientWidth, H=teleF.clientHeight;
+  for(const t of [teleD,teleF]){t.width=Math.round(W*dpr); t.height=Math.round(H*dpr);}
+  stretto=W<760||H>W*1.1; // telefono e tablet in verticale
   vista = stretto ? {x:390,y:10,w:660,h:880} : {x:0,y:0,w:1440,h:900};
   sc=Math.min(W/vista.w,H/vista.h); ox=(W-vista.w*sc)/2-vista.x*sc; oy=(H-vista.h*sc)/2-vista.y*sc;
 }
 function disegna(p){
-  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,tela.width,tela.height);
-  ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+  for(const c of [cD,cF]){c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,teleF.width,teleF.height); c.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);}
   scena(p);
   sez.classList.toggle('finito',p>.9);
 }
-let bersaglio=0, ora=0, giro=0, visibile=false;
+let bersaglio=-.32, ora=-.32, giro=0, visibile=false;
 function leggi(){
   const b=sez.getBoundingClientRect(), corsa=b.height-innerHeight;
-  bersaglio=cl(-b.top/corsa);
+  // prima di fermarsi la scena sale sopra la fine della mappa: lì p è negativo e il nastro entra
+  P0=Math.max(-.32,-innerHeight/corsa);
+  bersaglio=cl(-b.top/corsa,P0,1);
   if(visibile&&!giro) giro=requestAnimationFrame(passo);
 }
 function passo(){
