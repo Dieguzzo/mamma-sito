@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAMMA · sketch del frutto avvolto dal nastro</title>
+<title>MAMMA · sketch del frutto e del nastro</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
@@ -11,11 +11,13 @@
   :root{--fondo:#EFF1F3;--notte:#0D1F3D}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--fondo);color:var(--notte);font-family:semplicitapro,system-ui,sans-serif}
-  .frutto{position:relative;height:460vh}
+  .frutto{position:relative;height:480vh}
   .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-  .palco svg{display:block;width:100%;height:100%}
-  .nastro path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
-  .scritta{font-family:semplicitapro,sans-serif;font-weight:700;fill:#fff}
+  .palco canvas{display:block;width:100%;height:100%}
+  .modi{position:absolute;top:16px;left:16px;display:flex;gap:6px;z-index:2}
+  .modi a{font-weight:700;font-size:14px;text-decoration:none;color:var(--notte);padding:9px 14px;border-radius:999px;border:1.5px solid var(--notte);background:transparent;transition:background 160ms ease,color 160ms ease}
+  .modi a[aria-current="page"]{background:var(--notte);color:#fff}
+  .modi a:focus-visible{outline:3px solid #F7E469;outline-offset:2px}
   .scorri{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;transition:opacity 200ms ease}
   .nota{max-width:640px;margin:0 auto;padding:80px 24px 120px;font-size:17px;line-height:1.5}
   .nota h2{font-size:28px;margin:0 0 12px}
@@ -25,122 +27,211 @@
 <body>
 <section class="frutto" id="frutto" aria-labelledby="frutto-tit">
   <h2 class="nascosto" id="frutto-tit">Cosa fa MAMMA per il cibo che arriva sulle nostre tavole</h2>
-  <p class="nascosto">Un nastro avvolge un grappolo di Pomodoro di Pachino rovinato, lo stringe e lo copre. Quando si scioglie in due anelli il pomodoro è sano. Pomodoro di Pachino IGP, classe A, protetto da MAMMA.</p>
-  <div class="palco" aria-hidden="true">
-    <svg id="scena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="g-davanti" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2A4199" stop-opacity=".95"/>
-          <stop offset="1" stop-color="#8A9DEA" stop-opacity=".84"/>
-        </linearGradient>
-        <linearGradient id="g-dietro" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1B2C6E"/>
-          <stop offset="1" stop-color="#3C52A8"/>
-        </linearGradient>
-        <path id="filo-testo"/>
-        <path id="filo-fine"/>
-      </defs>
-      <g id="dietro" class="nastro"></g>
-      <image id="img-senza" href="pachino-senza.webp" x="268.75" y="13" width="950" height="950"/>
-      <image id="img-con" href="pachino-con.webp" x="268.75" y="13" width="950" height="950" opacity="0"/>
-      <g id="davanti" class="nastro"></g>
-      <text class="scritta" id="t-inizio" font-size="30"><textPath href="#filo-testo" id="tp-inizio">Cosa fa MAMMA per il cibo che arriva sulle nostre tavole</textPath></text>
-      <text class="scritta" id="t-fine" font-size="22" opacity="0"><textPath href="#filo-fine" startOffset="50%" text-anchor="middle">Pomodoro di Pachino IGP · classe A · protetto da MAMMA</textPath></text>
-    </svg>
-    <div class="scorri" id="scorri">Scorri</div>
+  <p class="nascosto" id="frutto-desc"></p>
+  <div class="palco">
+    <nav class="modi" aria-label="Versioni dello sketch">
+      <a href="?modo=avvolge" id="m-avvolge">Avvolge</a>
+      <a href="?modo=gira" id="m-gira">Fa girare</a>
+    </nav>
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div class="scorri" id="scorri" aria-hidden="true">Scorri</div>
   </div>
 </section>
 <div class="nota">
   <h2>Sketch, 14 dicembre 2026</h2>
-  <p>Prova di movimento per la sezione del frutto della nuova home. Le foto sono quelle provvisorie del Pomodoro di Pachino già nel sito; le mele di Figma si mettono al loro posto quando ci sono i file.</p>
+  <p>Due versioni della sezione del frutto. In "Avvolge" il nastro si stringe attorno al frutto e lo copre; quando si scioglie il frutto è sano. In "Fa girare" il nastro è avvolto in vita al frutto come la corda di una trottola: tirandolo il frutto gira su se stesso e si ferma sano. Foto provvisorie del Pomodoro di Pachino.</p>
 </div>
 <script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const NS='http://www.w3.org/2000/svg';
-const sez=$('frutto'), scena=$('scena'), dietro=$('dietro'), davanti=$('davanti');
-const imgCon=$('img-con'), tIn=$('t-inizio'), tpIn=$('tp-inizio'), tFi=$('t-fine'), scorri=$('scorri');
+const tela=$('tela'), ctx=tela.getContext('2d'), sez=$('frutto'), scorri=$('scorri');
 const riduci=matchMedia('(prefers-reduced-motion: reduce)');
-const CX=720, CY=450;
+const MODO=new URLSearchParams(location.search).get('modo')==='gira'?'gira':'avvolge';
+$(MODO==='gira'?'m-gira':'m-avvolge').setAttribute('aria-current','page');
+$('frutto-desc').textContent = MODO==='gira'
+  ? 'Un nastro avvolto in vita a un grappolo di Pomodoro di Pachino rovinato viene tirato: il grappolo gira su se stesso e si ferma sano, poi il nastro torna come un anello. Pomodoro di Pachino IGP, classe A, protetto da MAMMA.'
+  : 'Un nastro avvolge un grappolo di Pomodoro di Pachino rovinato, lo stringe e lo copre. Quando si scioglie in un anello il pomodoro è sano. Pomodoro di Pachino IGP, classe A, protetto da MAMMA.';
 
-/* il nastro è un'elica attorno al frutto vista appena dall'alto:
-   R raggio, N giri, passo tra un giro e l'altro, w larghezza, e schiacciamento, off spostamento, rot inclinazione */
-const K=[
+/* mondo disegnato: 1440 x 900, frutto al centro */
+const CX=720, CY=450, IMG={x:268.75,y:13,s:950};
+const senza=new Image(), con=new Image();
+senza.src='pachino-senza.webp'; con.src='pachino-con.webp';
+const FRASE='Cosa fa MAMMA per il cibo che arriva sulle nostre tavole';
+const FINE='Pomodoro di Pachino IGP · classe A · protetto da MAMMA';
+const FONT='700 {s}px semplicitapro, system-ui, sans-serif';
+
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t);};
+const mix=(a,b,t)=>a+(b-a)*t;
+function chiavi(K,p){let i=0;while(i<K.length-2&&p>K[i+1].p)i++;const a=K[i],b=K[i+1],t=io(cl((p-a.p)/(b.p-a.p))),o={};for(const k in a)o[k]=mix(a[k],b[k],t);return o;}
+
+/* ---------- il nastro: una fascia alta w che gira attorno a un asse verticale ----------
+   punto(θ): x = cx + R cos θ, y = y0 + (θ - t0)/2π · passo + e R sin θ. Davanti quando sin θ > 0.
+   Ogni mezzo giro è un solo poligono (bordo alto e bordo basso), così il nastro non ha tagli. */
+function puntoE(h,t){return [h.cx+h.R*Math.cos(t), h.y0+(t-h.t0)/(2*Math.PI)*h.passo+h.e*h.R*Math.sin(t)];}
+function tratti(h){
+  const out=[], a=Math.min(h.t0,h.t1), b=Math.max(h.t0,h.t1);
+  let k=Math.floor(a/Math.PI);
+  while(k*Math.PI<b){
+    const s=Math.max(a,k*Math.PI), f=Math.min(b,(k+1)*Math.PI);
+    if(f-s>1e-4){
+      const n=Math.max(2,Math.ceil((f-s)/.03)), pts=[];
+      for(let i=0;i<=n;i++){const t=s+(f-s)*i/n;pts.push({t,p:puntoE(h,t)});}
+      out.push({davanti:Math.sin((s+f)/2)>0,pts});
+    }
+    k++;
+  }
+  return out;
+}
+function riempiFascia(pts,w,davanti,ombra){
+  // pts: centro della fascia; il bordo alto e quello basso stanno a ±w/2 in verticale
+  let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9;
+  ctx.beginPath();
+  pts.forEach((q,i)=>{const [x,y]=q.p;(i?ctx.lineTo:ctx.moveTo).call(ctx,x,y-w/2);y0=Math.min(y0,y-w/2);y1=Math.max(y1,y+w/2);x0=Math.min(x0,x);x1=Math.max(x1,x);});
+  for(let i=pts.length-1;i>=0;i--){const [x,y]=pts[i].p;ctx.lineTo(x,y+w/2);}
+  ctx.closePath();
+  const g=ctx.createLinearGradient(0,y0,0,y1);
+  if(davanti){g.addColorStop(0,'rgba(42,65,153,.96)');g.addColorStop(1,'rgba(138,157,234,.88)');}
+  else{g.addColorStop(0,'#16245E');g.addColorStop(1,'#33489C');}
+  ctx.fillStyle=g; ctx.fill();
+  if(ombra&&x1-x0>2){ // più scuro dove la fascia gira e si allontana
+    const o=ctx.createLinearGradient(x0,0,x1,0);
+    for(let i=0;i<=8;i++){const q=pts[Math.round(i/8*(pts.length-1))];const f=Math.abs(Math.sin(q.t));
+      o.addColorStop(cl((q.p[0]-x0)/(x1-x0)),`rgba(13,31,61,${((1-f)*(davanti?.42:.3)).toFixed(3)})`);}
+    ctx.fillStyle=o; ctx.fill();
+  }
+}
+function elica(h,lato){
+  for(const tr of tratti(h)) if(tr.davanti===(lato==='davanti')) riempiFascia(tr.pts,h.w,tr.davanti,true);
+}
+/* lettere lungo una linea di punti; scorcio: la lettera si stringe dove il nastro gira */
+function scriviLungo(pts,testo,size,inizio,alfa,scorcio){
+  const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i].p[0]-pts[i-1].p[0],pts[i].p[1]-pts[i-1].p[1]));
+  ctx.font=FONT.replace('{s}',size); ctx.fillStyle='#fff'; ctx.textBaseline='middle';
+  let s=inizio, j=0;
+  for(const ch of testo){
+    const wch=ctx.measureText(ch).width, m=s+wch/2;
+    if(m>=0&&m<=L[L.length-1]){
+      while(j<L.length-2&&L[j+1]<m)j++; while(j>0&&L[j]>m)j--;
+      const a=pts[j],b=pts[j+1]||a,t=(m-L[j])/Math.max(1e-6,(L[j+1]||L[j])-L[j]);
+      const x=mix(a.p[0],b.p[0],t), y=mix(a.p[1],b.p[1],t), ang=Math.atan2(b.p[1]-a.p[1],b.p[0]-a.p[0]);
+      const f=scorcio?Math.abs(Math.sin(mix(a.t,b.t,t))):1;
+      if(f>.12){ctx.save();ctx.globalAlpha=alfa*cl((f-.12)*2.2);ctx.translate(x,y);ctx.rotate(ang);ctx.scale(f,1);ctx.fillText(ch,-wch/2,0);ctx.restore();}
+    }
+    s+=wch;
+  }
+  return s-inizio;
+}
+function frontaleCentrale(h,tc){ // il mezzo giro davanti che contiene tc, da sinistra a destra
+  const tr=tratti(h).find(r=>r.davanti&&r.pts[0].t<=tc&&r.pts[r.pts.length-1].t>=tc);
+  return tr?tr.pts.slice().reverse():null;
+}
+function lunghezza(pts){let l=0;for(let i=1;i<pts.length;i++)l+=Math.hypot(pts[i].p[0]-pts[i-1].p[0],pts[i].p[1]-pts[i-1].p[1]);return l;}
+function frutto(img,sx,alfa){
+  if(!img.complete||!img.naturalWidth||alfa<=0)return;
+  ctx.save();ctx.globalAlpha=alfa;ctx.translate(CX,0);ctx.scale(sx,1);ctx.drawImage(img,IMG.x-CX,IMG.y,IMG.s,IMG.s);ctx.restore();
+}
+
+/* ---------- versione 1: avvolge ---------- */
+const KA=[
   {p:0,   R:1100,N:1.0,passo:0,  w:150,e:.28,off:-250,rot:-10},
   {p:.12, R:1000,N:1.2,passo:120,w:150,e:.26,off:-200,rot:-9},
-  {p:.46, R:262, N:5.5,passo:122,w:150,e:.18,off:30,  rot:-4},
-  {p:.62, R:262, N:5.5,passo:122,w:150,e:.18,off:30,  rot:-4},
-  {p:1,   R:470, N:2.5,passo:22, w:78, e:.30,off:40,  rot:-9}
+  {p:.46, R:262, N:5.5,passo:122,w:128,e:.18,off:30,  rot:-4},
+  {p:.62, R:262, N:5.5,passo:122,w:128,e:.18,off:30,  rot:-4},
+  {p:1,   R:470, N:1.0,passo:0,  w:78, e:.30,off:40,  rot:-9}
 ];
-const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; // morbido in entrata e in uscita
-const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
-function stato(p){
-  let i=0; while(i<K.length-2&&p>K[i+1].p)i++;
-  const a=K[i],b=K[i+1],t=io(Math.min(1,Math.max(0,(p-a.p)/(b.p-a.p)))),o={};
-  for(const k in a) o[k]=a[k]+(b[k]-a[k])*t;
-  return o;
+function avvolge(p){
+  const s=chiavi(KA,p), mid=Math.PI/2, span=Math.PI*s.N;
+  const h={cx:CX,R:s.R,e:s.e,passo:s.passo,w:s.w,t0:mid-span,t1:mid+span+(p>.95?.002:0)};
+  h.y0=CY+s.off-(mid-h.t0)/(2*Math.PI)*s.passo;
+  ctx.save(); ctx.translate(CX,CY); ctx.rotate(s.rot*Math.PI/180); ctx.translate(-CX,-CY);
+  elica(h,'dietro');
+  ctx.restore();
+  const pulito=sm(.44,.62,p);
+  frutto(senza,1,1); frutto(con,1,pulito);
+  ctx.save(); ctx.translate(CX,CY); ctx.rotate(s.rot*Math.PI/180); ctx.translate(-CX,-CY);
+  elica(h,'davanti');
+  const c=frontaleCentrale(h,mid);
+  if(c){
+    const a1=1-sm(.1,.24,p), a2=sm(.78,.92,p);
+    if(a1>0){const size=30; ctx.font=FONT.replace('{s}',size); const lt=ctx.measureText(FRASE).width; scriviLungo(c,FRASE,size,(lunghezza(c)-lt)/2+(.05-p)*1400,a1,true);}
+    if(a2>0){const size=s.w*.27; ctx.font=FONT.replace('{s}',size); const lt=ctx.measureText(FINE).width; scriviLungo(c,FINE,size,(lunghezza(c)-lt)/2,a2,true);}
+  }
+  ctx.restore();
 }
 
-const poolD=[],poolV=[]; let lt=0;
-function pezzo(pool,g,i,grad){
-  if(!pool[i]){const p=document.createElementNS(NS,'path');p.setAttribute('stroke',`url(#${grad})`);g.appendChild(p);pool[i]=p;}
-  pool[i].style.display=''; return pool[i];
+/* ---------- versione 2: fa girare ----------
+   il nastro è avvolto in vita come la corda di una trottola; la coda esce dal centro davanti e va a destra.
+   tirando la coda i giri si srotolano e il frutto gira: angolo = nastro tirato / raggio */
+const RW=232, NW=3, YW=CY+120, WW=58;
+function gira(p){
+  const tiro=io(sm(.1,.8,p));               // quanto nastro è stato tirato, da 0 a 1
+  const N=NW*(1-tiro), phi=2*Math.PI*NW*tiro; // tre giri tirati = tre giri del frutto
+  const fine=sm(.8,.97,p);                    // il nastro torna come anello
+  const sx=Math.cos(phi), img=phi<3.5*Math.PI?senza:con;
+  const h={cx:CX,R:RW,e:.18,passo:-WW,w:WW,t0:Math.PI/2,t1:Math.PI/2+2*Math.PI*N,y0:YW};
+  const A={cx:CX,R:mix(RW,470,fine),e:.30,passo:0,w:mix(WW,78,fine),t0:-Math.PI/2,t1:1.5*Math.PI+.002,y0:mix(YW,CY+40,fine)};
+  ctx.save(); ctx.translate(CX,CY); ctx.rotate(-6*Math.PI/180); ctx.translate(-CX,-CY);
+  if(N>.002) elica(h,'dietro');
+  if(fine>0){ctx.globalAlpha=fine;elica(A,'dietro');ctx.globalAlpha=1;}
+  ctx.restore();
+  frutto(img,sx,1);
+  ctx.save(); ctx.translate(CX,CY); ctx.rotate(-6*Math.PI/180); ctx.translate(-CX,-CY);
+  if(N>.002) elica(h,'davanti');
+  if(fine<1){ // coda: dal centro davanti verso destra, si porta via la frase
+    const ax=CX, ay=YW+.18*RW, len=1300, pts=[];
+    const uscita=tiro*2*Math.PI*RW*NW;
+    for(let i=0;i<=60;i++){const u=i/60, x=ax+u*len, y=ay-Math.pow(u,1.6)*260;pts.push({t:Math.PI/2,p:[x,y]});}
+    ctx.globalAlpha=1-fine; riempiFascia(pts,WW,true,false);
+    const size=22, unita=FRASE+'   ·   '; ctx.font=FONT.replace('{s}',size); const lt=ctx.measureText(unita).width;
+    const base=60+(uscita%lt);
+    for(let k=-2;k<4;k++) scriviLungo(pts,unita,size,base+k*lt,1-fine,false);
+    ctx.globalAlpha=1;
+  }
+  if(fine>0){
+    ctx.globalAlpha=fine; elica(A,'davanti'); ctx.globalAlpha=1;
+    const c=frontaleCentrale(A,Math.PI/2);
+    if(c){const size=A.w*.27; ctx.font=FONT.replace('{s}',size); const lt=ctx.measureText(FINE).width; scriviLungo(c,FINE,size,(lunghezza(c)-lt)/2,sm(.88,.98,p),true);}
+  }
+  ctx.restore();
+}
+
+/* ---------- tela, vista e scorrimento ---------- */
+let vista={x:0,y:0,w:1440,h:900}, sc=1, ox=0, oy=0, dpr=1;
+function misura(){
+  dpr=Math.min(2,devicePixelRatio||1);
+  const W=tela.clientWidth, H=tela.clientHeight;
+  tela.width=Math.round(W*dpr); tela.height=Math.round(H*dpr);
+  vista = W<760 ? {x:300,y:-40,w:840,h:980} : {x:0,y:0,w:1440,h:900};
+  sc=Math.min(W/vista.w,H/vista.h); ox=(W-vista.w*sc)/2-vista.x*sc; oy=(H-vista.h*sc)/2-vista.y*sc;
 }
 function disegna(p){
-  const s=stato(p), mid=Math.PI/2, span=Math.PI*s.N, passi=Math.ceil(span*2/.035);
-  const rot=s.rot*Math.PI/180, cr=Math.cos(rot), sr=Math.sin(rot);
-  const segs=[]; let cur=null, centrale=null;
-  for(let k=0;k<=passi;k++){
-    const th=mid-span+2*span*k/passi;
-    const x0=s.R*Math.cos(th), y0=s.off+(th-mid)/(2*Math.PI)*s.passo+s.e*s.R*Math.sin(th);
-    const x=CX+x0*cr-y0*sr, y=CY+x0*sr+y0*cr, fr=Math.sin(th)>0;
-    if(!cur||cur.fr!==fr){ if(cur)cur.pts.push([x,y]); cur={fr,pts:[],th0:th}; segs.push(cur); }
-    cur.pts.push([x,y]); cur.th1=th;
-    if(fr&&Math.abs(th-mid)<.04) centrale=cur;
-  }
-  let nd=0,nv=0;
-  for(const sg of segs){
-    const d='M'+sg.pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
-    const el=sg.fr?pezzo(poolV,davanti,nv++,'g-davanti'):pezzo(poolD,dietro,nd++,'g-dietro');
-    el.setAttribute('d',d); el.setAttribute('stroke-width',s.w.toFixed(1));
-  }
-  for(let i=nd;i<poolD.length;i++)poolD[i].style.display='none';
-  for(let i=nv;i<poolV.length;i++)poolV[i].style.display='none';
-  // la frase corre sul tratto davanti al centro, da sinistra a destra
-  if(centrale){
-    const r=centrale.pts.slice().reverse(), dy=s.w*.07;
-    const d='M'+r.map(q=>q[0].toFixed(1)+' '+(q[1]+dy).toFixed(1)).join('L');
-    $('filo-testo').setAttribute('d',d); $('filo-fine').setAttribute('d',d);
-  }
-  tIn.setAttribute('opacity',(1-sm(.1,.24,p)).toFixed(3));
-  if(centrale){const L=$('filo-testo').getTotalLength(); if(!lt) lt=tpIn.getComputedTextLength()||900;
-    tpIn.setAttribute('startOffset',((L-lt)/2+(.05-p)*1400).toFixed(1));}
-  tFi.setAttribute('opacity',sm(.78,.92,p).toFixed(3));
-  tFi.setAttribute('font-size',(s.w*.27).toFixed(1));
-  imgCon.setAttribute('opacity',sm(.44,.62,p).toFixed(3));
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,tela.width,tela.height);
+  ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+  (MODO==='gira'?gira:avvolge)(p);
   scorri.style.opacity=p>.02?0:.6;
 }
-
-/* lo scorrimento muove un bersaglio; il disegno lo raggiunge con una piccola inerzia */
 let bersaglio=0, ora=0, giro=0;
 function leggi(){
   const b=sez.getBoundingClientRect(), corsa=b.height-innerHeight;
-  bersaglio=Math.min(1,Math.max(0,-b.top/corsa));
+  bersaglio=cl(-b.top/corsa);
   if(!giro) giro=requestAnimationFrame(passo);
 }
 function passo(){
-  ora+= (bersaglio-ora)*.14;
-  if(Math.abs(bersaglio-ora)<.0005) ora=bersaglio;
+  ora+=(bersaglio-ora)*.14;
+  if(Math.abs(bersaglio-ora)<.0004) ora=bersaglio;
   disegna(ora);
   giro= ora!==bersaglio ? requestAnimationFrame(passo) : 0;
 }
-function vista(){ // da telefono si inquadra solo il frutto
-  const tel=innerWidth<760; scena.setAttribute('viewBox', tel ? '300 -40 840 980' : '0 0 1440 900'); tIn.setAttribute('font-size',tel?24:30); lt=0;
-}
-vista();
-if(riduci.matches){ disegna(1); sez.style.height='100vh'; scorri.remove(); }
-else{ addEventListener('scroll',leggi,{passive:true}); addEventListener('resize',()=>{vista();leggi();}); leggi(); disegna(0); }
+misura();
+const ridisegna=()=>disegna(riduci.matches?1:ora);
+senza.onload=con.onload=ridisegna;
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ridisegna);
+addEventListener('resize',()=>{misura();ridisegna();});
+if(riduci.matches){ sez.style.height='100vh'; scorri.remove(); ridisegna(); }
+else { addEventListener('scroll',leggi,{passive:true}); leggi(); ridisegna(); }
 })();
 </script>
 </body>
