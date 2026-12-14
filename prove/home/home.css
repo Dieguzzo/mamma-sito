@@ -223,17 +223,3 @@ body.con-griglia .griglia{display:block}
 }
 @media (prefers-reduced-motion:reduce){.f-vai{transition:none}}
 
-/* prove della pillola Menu (?menu=anelli, ?menu=scende); uscita sempre più rapida dell'entrata */
-.eco{position:fixed;inset:0;width:100vw;height:100vh;z-index:45;pointer-events:none;overflow:visible}
-body[data-menu="anelli"] .menu-btn{transform:scale(.7);transform-origin:right center;transition:transform 160ms var(--e-out),opacity 160ms ease,padding 240ms var(--e-out),gap 240ms var(--e-out)}
-body[data-menu="anelli"] .menu-btn.on{transform:none;transition:transform 420ms var(--e-out) 480ms,opacity 260ms ease 480ms,padding 240ms var(--e-out),gap 240ms var(--e-out)}
-body[data-menu="scende"] .menu-btn{transform:translateY(calc(-100% - 24px));transition:transform 200ms var(--e-out),opacity 160ms ease,padding 240ms var(--e-out),gap 240ms var(--e-out)}
-body[data-menu="scende"] .menu-btn.on{transform:none;transition:transform 380ms var(--e-out),opacity 240ms ease,padding 240ms var(--e-out),gap 240ms var(--e-out)}
-body[data-menu] .menu-btn.on:active{transform:scale(.96)}
-@media (max-width:760px){body[data-menu] .menu-btn{transform:none;transition:none}}
-/* pannello per confrontare le prove (si vede con ?prova) */
-.prova{position:fixed;left:16px;bottom:16px;z-index:60;display:grid;gap:8px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(13,31,61,.18);font:400 14px/1.2 semplicitapro,system-ui,sans-serif;color:var(--notte)}
-.prova p{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.prova b{min-width:62px}
-.prova a{padding:6px 10px;border-radius:999px;border:1.5px solid var(--notte);color:var(--notte);text-decoration:none}
-.prova a[aria-current="true"]{background:var(--notte);color:#fff}
