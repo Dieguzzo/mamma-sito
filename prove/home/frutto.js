@@ -105,10 +105,9 @@ function frutto(img,alfa){
 
 const KA=[
   // una fascia sola, sempre dello stesso spessore (solo l'anello finale è più sottile, è più lontano)
-  // entrata inclinata con la sinistra in alto: attraversa i cerchi di netto e a destra resta lontana dalla scheda di oggi
-  {p:-.32,R:1250,N:1.0,passo:0,  w:108,e:.30,off:-330,rot:13},
-  {p:0,   R:1100,N:1.0,passo:0,  w:108,e:.28,off:-230,rot:6},
-  {p:.12, R:1000,N:1.2,passo:100,w:108,e:.26,off:-190,rot:3},
+  {p:-.32,R:1250,N:1.0,passo:0,  w:108,e:.30,off:-430,rot:-17}, // entrata: il nastro scende dai cerchi
+  {p:0,   R:1100,N:1.0,passo:0,  w:108,e:.28,off:-250,rot:-10},
+  {p:.12, R:1000,N:1.0,passo:0,  w:108,e:.26,off:-200,rot:-9},
   {p:.46, R:312, N:6.5,passo:104,w:108,e:.18,off:20,  rot:-4}, // la mela è tonda: giri larghi, accostati senza fessure
   {p:.62, R:312, N:6.5,passo:104,w:108,e:.18,off:20,  rot:-4},
   {p:1,   R:470, N:1.0,passo:0,  w:84, e:.30,off:40,  rot:-9}
@@ -138,11 +137,12 @@ function scena(p){
 let vista, sc=1, ox=0, oy=0, dpr=1, stretto=false, P0=-.32;
 function misura(){
   dpr=Math.min(2,devicePixelRatio||1);
-  const W=teleF.clientWidth, H=teleF.clientHeight;
+  // le tele salgono sopra lo strato (top negativo in CSS), così il nastro che entra dall'alto non viene tagliato
+  const W=teleF.clientWidth, H=teleF.clientHeight, E=-teleF.offsetTop, Hs=H-E;
   for(const t of [teleD,teleF]){t.width=Math.round(W*dpr); t.height=Math.round(H*dpr);}
-  stretto=W<760||H>W*1.1; // telefono e tablet in verticale
+  stretto=W<760||Hs>W*1.1; // telefono e tablet in verticale
   vista = stretto ? {x:390,y:10,w:660,h:880} : {x:0,y:0,w:1440,h:900};
-  sc=Math.min(W/vista.w,H/vista.h); ox=(W-vista.w*sc)/2-vista.x*sc; oy=(H-vista.h*sc)/2-vista.y*sc;
+  sc=Math.min(W/vista.w,Hs/vista.h); ox=(W-vista.w*sc)/2-vista.x*sc; oy=E+(Hs-vista.h*sc)/2-vista.y*sc;
 }
 function disegna(p){
   // la scena è un po' più piccola della vista e, finché entra, sta più in basso: il pomodoro lascia respirare la mappa

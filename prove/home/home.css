@@ -202,10 +202,11 @@ body.con-griglia .griglia{display:block}
    La sezione sale sopra la fine della mappa: i cerchi continuano sotto, la tela "dietro" (z 0) sta sotto i cerchi (z 1),
    la tela "davanti" con il pomodoro (z 2) sopra, e l'isola (z 5) resta sopra a tutto. Così il nastro si intreccia con i cerchi. */
 .frutto{position:relative;height:420vh;margin-top:-4cqw;pointer-events:none}
-.f-strato{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.f-strato{position:sticky;top:0;height:100vh;height:100svh;overflow:visible}
 .f-strato.dietro{z-index:0}
 .f-strato.davanti{z-index:2;margin-top:-100vh;margin-top:-100svh}
-.f-strato canvas{display:block;width:100%;height:100%}
+/* la tela sale di mezzo schermo sopra lo strato: il nastro che entra dall'alto non ha bordo */
+.f-strato canvas{position:absolute;left:0;top:-50vh;display:block;width:100%;height:150vh}
 .frutto.fermo{height:auto}
 .frutto.fermo .f-strato{position:relative}
 .f-vai{position:absolute;left:50%;bottom:clamp(24px,6vh,56px);transform:translate(-50%,8px);opacity:0;pointer-events:none;
