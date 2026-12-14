@@ -103,12 +103,13 @@ function frutto(img,alfa){
 }
 
 const KA=[
-  // una fascia sola, sempre dello stesso spessore (solo l'anello finale è più sottile, è più lontano)
+  // larga e sottile quando passa, più larga quando avvolge la mela, l'anello finale più sottile perché è più lontano
   {p:-.32,R:1250,N:1.0,passo:0,  w:108,e:.30,off:-430,rot:-17}, // entrata: il nastro scende dai cerchi
   {p:0,   R:1100,N:1.0,passo:0,  w:108,e:.28,off:-250,rot:-10},
   {p:.12, R:1000,N:1.0,passo:0,  w:108,e:.26,off:-200,rot:-9},
-  {p:.46, R:312, N:6.5,passo:104,w:108,e:.18,off:20,  rot:-4}, // la mela è tonda: giri larghi, accostati senza fessure
-  {p:.62, R:312, N:6.5,passo:104,w:108,e:.18,off:20,  rot:-4},
+  // sulla mela la fascia si allarga (Diego, 14 dicembre): meno giri, più larghi, sempre accostati senza fessure
+  {p:.46, R:312, N:5.5,passo:142,w:146,e:.18,off:20,  rot:-4},
+  {p:.62, R:312, N:5.5,passo:142,w:146,e:.18,off:20,  rot:-4},
   {p:1,   R:470, N:1.0,passo:0,  w:84, e:.30,off:40,  rot:-9}
 ];
 /* da telefono l'anello finale è più stretto, così resta dentro lo schermo */
