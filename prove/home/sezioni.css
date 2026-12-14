@@ -1,0 +1,132 @@
+/* MAMMA · prova della home, sezioni dopo la mela (14 dicembre 2026 sera).
+   I contenuti sono quelli della home finita, rifatti nel linguaggio della prova: cerchi, sovrapposizioni,
+   grana, filo notte, testo lungo orizzontale e parole corte sugli anelli. */
+.sz{padding:clamp(72px,10vw,140px) 0 0}
+.sz-in{max-width:1312px;margin:0 auto;padding:0 clamp(20px,4.4vw,64px)}
+.sz-h{margin:0;font-weight:700;font-size:clamp(30px,3.4vw,48px);line-height:1.1;letter-spacing:-.01em;color:var(--notte)}
+.sz-sotto,.sz-nota,.bo-testo p,.app-testo p{font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:#3A4A5E;max-width:60ch}
+.sz-sotto{margin:16px 0 0}
+@media (max-width:600px){.sz-sotto .fine{display:none}}
+.nw{white-space:nowrap}
+.sz-vai{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:#2A4199;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;transition:border-color 160ms ease}
+.sz-vai [data-icon]{display:inline-flex;width:20px;height:20px;transition:transform 200ms var(--e-out)}
+.sz-vai [data-icon] svg,.riga-s .fr svg,.cella [data-icon] svg{width:100%;height:100%}
+@media (hover:hover) and (pointer:fine){.sz-vai:hover{border-color:currentColor}.sz-vai:hover [data-icon]{transform:translateX(3px)}}
+.sz a:focus-visible,.piede a:focus-visible{outline:3px solid var(--giallo);outline-offset:3px;border-radius:6px}
+
+/* Cosa protegge MAMMA: cinque cerchi che si toccano appena, come anelli di una catena */
+.pr-fila{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.pr{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--notte)}
+.pr-foto{position:relative;display:block;width:calc(100% + 24px);margin:0 -12px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#F0F0F0;box-shadow:0 0 0 6px #fff}
+.pr-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 220ms ease}
+.pr-foto .senza{opacity:0}
+@media (hover:hover) and (pointer:fine){.pr:hover .senza,.pr:focus-visible .senza{opacity:1}}
+.pr-nome{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;font-size:clamp(15px,1.25vw,18px);line-height:1.25}
+.pr-nome .ue{width:26px;height:26px;flex:none}
+.pr-luogo{margin-top:4px;font-size:14px;color:#3A4A5E}
+
+/* Pachino e Terralba: la stessa settimana, cerchi pieni da una parte e diagonali dall'altra */
+.settimana{display:grid;gap:14px;margin-top:40px}
+.riga-z{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:24px;padding:22px 0;border-top:1.5px solid var(--notte);text-decoration:none;color:var(--notte)}
+.riga-z .z{display:flex;flex-direction:column;gap:4px;font-size:15px;color:#3A4A5E}
+.riga-z .z b{font-size:22px;color:var(--notte)}
+.riga-z .cl{align-self:flex-start;margin-top:6px;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;color:#fff}
+.cl-a{background:#00964E}.cl-f{background:#C62017}
+.riga-z ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.riga-z li{display:flex;flex-direction:column;align-items:center;gap:10px}
+.gg{font-size:13px;color:#3A4A5E}.gg b{color:var(--notte)}
+.oggi-g .gg{font-weight:700;color:var(--notte)}
+.cella{display:grid;place-items:center;width:clamp(44px,5.4vw,76px);aspect-ratio:1;border-radius:50%}
+.cella [data-icon]{display:block;width:44%;height:44%}
+.cella.sole{background:var(--grana-scura),var(--giallo);background-size:180px,auto;color:var(--notte)}
+.cella.bagnata{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0 6px,transparent 6px 14px),#2A4199;color:#fff}
+.cella.asciutta{border:1.5px solid rgba(13,31,61,.25);color:rgba(13,31,61,.45)}
+.oggi-g .cella{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--notte)}
+@media (hover:hover) and (pointer:fine){.riga-z{transition:background-color 160ms ease}.riga-z:hover{background:#F4F6FB}}
+.sz-nota{margin:22px 0 0;font-size:15px}
+.sz-nota a{color:#2A4199;font-weight:700}
+
+/* Bollino: la scala A–F come anelli, la A al centro */
+.bo-griglia{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.bo-testo p{margin:18px 0 20px}
+.bo-anelli{display:block;width:100%;max-width:560px;justify-self:end;font:16px semplicitapro,system-ui,sans-serif}
+
+/* Numeri: una riga sola, separata dal filo */
+.numeri{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--notte)}
+.numeri li{display:flex;flex-direction:column;gap:6px;padding:24px 24px 0 0}
+.numeri li+li{padding-left:24px;border-left:1px solid rgba(13,31,61,.15)}
+.numeri b{font-size:clamp(28px,2.8vw,40px);line-height:1;color:var(--notte)}
+.numeri span{font-size:15px;line-height:1.4;color:#3A4A5E}
+
+/* App: due telefoni sovrapposti su un disco blu */
+.app-griglia{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.app-testo p{margin:18px 0 20px}
+.app-tel{position:relative;height:clamp(420px,42vw,600px)}
+.app-disco{position:absolute;left:50%;top:50%;width:94%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--grana-chiara),#156AFF;background-size:180px,auto}
+.tel-live{position:absolute;top:50%;width:clamp(170px,17vw,240px);aspect-ratio:390/844;border-radius:28px;overflow:hidden;background:#0D1F3D;border:6px solid #0D1F3D;box-shadow:0 18px 40px rgba(13,31,61,.3)}
+.tel-live iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none}
+.tel-live.t1{left:22%;transform:translateY(-54%) rotate(-4deg)}
+.tel-live.t2{left:50%;transform:translateY(-46%) rotate(4deg)}
+
+/* Servizi: righe con il filo notte, il giallo entra al passaggio */
+.righe-s{margin-top:36px;border-bottom:1.5px solid var(--notte)}
+.riga-s{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 32px;gap:24px;align-items:center;padding:26px 12px;border-top:1.5px solid var(--notte);text-decoration:none;color:var(--notte);isolation:isolate}
+.riga-s::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--giallo);transform:scaleX(0);transform-origin:left;transition:transform 240ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){.riga-s:hover::before{transform:none}}
+.riga-s:focus-visible::before{transform:none}
+.riga-s .t{font-weight:700;font-size:clamp(19px,1.6vw,24px)}
+.riga-s .d{font-size:16px;line-height:1.45;color:#3A4A5E}
+.riga-s .fr{width:28px;height:28px}
+
+/* Notizie */
+.nw-testa{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.nw-colonne{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.nw-colonne article{border-top:1.5px solid var(--notte);padding-top:18px}
+.nw-colonne time{font-size:14px;color:#3A4A5E}
+.nw-colonne h3{margin:8px 0 10px;font-size:clamp(19px,1.5vw,22px);line-height:1.25}
+.nw-colonne h3 a{color:var(--notte);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.nw-colonne h3 a:hover{text-decoration:underline;text-underline-offset:4px}}
+.nw-colonne p{margin:0;font-size:16px;line-height:1.5;color:#3A4A5E}
+
+/* Piede notte */
+.piede{margin-top:clamp(96px,12vw,160px);background:var(--grana-chiara),var(--notte);background-size:180px,auto;color:#fff;padding:64px 0 28px}
+.piede-griglia{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.piede .marchio{display:inline-flex;align-items:center;gap:12px}
+.piede .marchio .lt{height:18px;width:auto}
+.piede p{margin:16px 0;font-size:15px;line-height:1.45;color:#DCE4FD}
+.piede small{font-size:13px;color:#9FB0CC}
+.piede nav{display:flex;flex-direction:column;gap:12px}
+.piede .etichetta{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--giallo);margin-bottom:4px}
+.piede nav a{color:#fff;text-decoration:none;font-size:16px}
+@media (hover:hover) and (pointer:fine){.piede nav a:hover{text-decoration:underline;text-underline-offset:4px}}
+.piede .scenario{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#9FB0CC}
+
+@media (max-width:900px){
+  .pr-fila{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+  .bo-griglia,.app-griglia{grid-template-columns:minmax(0,1fr)}
+  .bo-anelli{justify-self:center}
+  .numeri{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .numeri li:nth-child(3){padding-left:0;border-left:0}
+  .riga-s{grid-template-columns:minmax(0,1fr) 28px}
+  .riga-s .d{grid-column:1;grid-row:2}
+  .riga-s .fr{grid-row:1/3;grid-column:2}
+  .nw-colonne{grid-template-columns:minmax(0,1fr)}
+  .piede-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .piede .ente{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .pr-fila{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px calc(-1*clamp(20px,4.4vw,64px)) 0;padding:6px clamp(20px,4.4vw,64px) 8px;scrollbar-width:none}
+  .pr-fila::-webkit-scrollbar{display:none}
+  .pr-fila li{flex:0 0 64%;scroll-snap-align:center}
+  .pr-foto{width:100%;margin:0}
+  .riga-z{grid-template-columns:minmax(0,1fr);gap:14px}
+  .riga-z .z{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .riga-z .cl{margin-top:0}
+  .riga-z ol{gap:4px}
+  .cella{width:100%}
+  .gg{font-size:11px}
+  .app-tel{height:400px}
+  .tel-live{width:150px}
+  .tel-live.t1{left:12%}.tel-live.t2{left:46%}
+}
+@media (prefers-reduced-motion:reduce){.pr-foto img,.riga-s::before,.sz-vai [data-icon]{transition:none}}
