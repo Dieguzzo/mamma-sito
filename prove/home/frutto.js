@@ -11,6 +11,8 @@ const teleD=sez.querySelector('.dietro canvas'), teleF=sez.querySelector('.davan
 const cD=teleD.getContext('2d'), cF=teleF.getContext('2d');
 let ctx=cF;
 const riduci=matchMedia('(prefers-reduced-motion: reduce)');
+/* prove dell'entrata (14 dicembre): ?entrata=scende (predefinita), srotola, lato */
+const ENTRATA=(new URLSearchParams(location.search).get('entrata')||'scende');
 
 /* mondo disegnato: 1440 x 900, frutto al centro */
 const CX=720, CY=450, IMG={x:236,y:-14,s:968}; // la mela è larga circa 600 nel mondo, centrata a 470
@@ -115,10 +117,16 @@ const KA=[
 /* da telefono l'anello finale è più stretto, così resta dentro lo schermo */
 const KM=KA.map((k,i)=>i===KA.length-1?Object.assign({},k,{R:340,w:66}):k);
 function scena(p){
-  const s=chiavi(stretto?KM:KA,p), mid=Math.PI/2, span=Math.PI*s.N;
+  const s=chiavi(stretto?KM:KA,ENTRATA==='scende'?p:Math.max(p,0)), mid=Math.PI/2, span=Math.PI*s.N;
   const h={cx:CX,R:s.R,e:s.e,passo:s.passo,w:s.w,t0:mid-span,t1:mid+span+(p>.95?.002:0)};
   h.y0=CY+s.off-(mid-h.t0)/(2*Math.PI)*s.passo;
-  const ruota=()=>{ctx.translate(CX,CY);ctx.rotate(s.rot*Math.PI/180);ctx.translate(-CX,-CY);};
+  // entrata: "srotola" fa uscire il nastro dai cerchi, dal retro in alto a sinistra, poi davanti e a destra;
+  // "lato" lo fa arrivare da destra già chiuso; "scende" lo fa scendere intero dai cerchi
+  let f=1, dx=0;
+  if(ENTRATA==='srotola'){ f=sm(P0,-.03,p); h.t0=h.t1-Math.max(.02,f)*(h.t1-h.t0); }
+  if(ENTRATA==='lato'){ dx=(1-sm(P0,-.03,p))*1700; }
+  if(f<=.01){ ctx=cF; return frutto(senza,1); } // all'inizio dello srotolamento c'è solo la mela
+  const ruota=()=>{ctx.translate(dx,0);ctx.translate(CX,CY);ctx.rotate(s.rot*Math.PI/180);ctx.translate(-CX,-CY);};
   ctx=cD; ctx.save(); ruota(); elica(h,'dietro'); ctx.restore();
   ctx=cF;
   // la mela rovinata se ne va mentre è coperta, così non resta il suo picciolo sotto quella sana
@@ -126,7 +134,7 @@ function scena(p){
   ctx.save(); ruota(); elica(h,'davanti');
   const c=frontaleCentrale(h,mid);
   if(c){
-    centrata(c,INIZIO,stretto?20:28,1-sm(.1,.24,p),-p*1400);
+    centrata(c,INIZIO,stretto?20:28,(1-sm(.1,.24,p))*sm(.75,1,f),-p*1400);
     centrata(c,FINE,s.w*.27,sm(.78,.92,p));
   }
   ctx.restore();
@@ -160,7 +168,7 @@ function leggi(){
   if(visibile&&!giro) giro=requestAnimationFrame(passo);
 }
 function passo(){
-  ora+=(bersaglio-ora)*.14;
+  ora+=(bersaglio-ora)*.1; // un po' di inerzia in più: movimento calmo
   if(Math.abs(bersaglio-ora)<.0004) ora=bersaglio;
   disegna(ora);
   giro= ora!==bersaglio ? requestAnimationFrame(passo) : 0;

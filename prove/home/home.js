@@ -94,7 +94,27 @@ addEventListener('pageshow',()=>{velo.getAnimations().forEach(a=>a.cancel());vel
 
 /* la pillola Menu compare quando gli anelli escono dallo schermo */
 let fuori=false;
-new IntersectionObserver(([e])=>{fuori=!e.isIntersecting;$('#menu-btn').classList.toggle('on',fuori||mAperto);},{rootMargin:'-60px 0px 0px 0px'}).observe($('.anelli'));
+/* prove della pillola (14 dicembre): ?menu=anelli (gli anelli della home si stringono nell'angolo e diventano la pillola),
+   ?menu=scende (la pillola scivola giù dall'alto); senza parametro resta come prima */
+const MENU=new URLSearchParams(location.search).get('menu')||'';
+if(MENU) document.body.dataset.menu=MENU;
+function eco(){ // gli anelli tornano nell'angolo in alto a destra, uno dopo l'altro, e lì nasce la pillola
+  if(MENU!=='anelli'||riduci.matches||innerWidth<=760) return;
+  const box=$('.anelli').getBoundingClientRect(), s=box.width/1862, W=document.documentElement.clientWidth;
+  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','eco'); svg.setAttribute('aria-hidden','true');
+  ANELLI.forEach((a,i)=>{
+    const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',W); c.setAttribute('cy',box.top); c.setAttribute('r',a.r*s); // parte da dove sono gli anelli veri, appena usciti in alto
+    c.setAttribute('fill',a.disco?a.c:'none'); c.setAttribute('stroke',a.c); c.setAttribute('stroke-width',a.disco?0:248.25*s+1);
+    c.style.transformOrigin=W+'px '+box.top+'px'; svg.appendChild(c);
+    const giu='translate(0px,'+(-box.top)+'px)';
+    c.animate([{transform:'translate(0px,0px) scale(1)',opacity:1},{transform:giu+' scale(.05)',opacity:1,offset:.85},{transform:giu+' scale(.02)',opacity:0}],
+      {duration:620,delay:(ANELLI.length-1-i)*45,easing:'cubic-bezier(.77,0,.175,1)',fill:'both'});
+  });
+  document.body.appendChild(svg); setTimeout(()=>svg.remove(),620+ANELLI.length*45+60);
+}
+new IntersectionObserver(([e])=>{const prima=fuori;fuori=!e.isIntersecting;if(fuori&&!prima&&!mAperto)eco();$('#menu-btn').classList.toggle('on',fuori||mAperto);},{rootMargin:'-60px 0px 0px 0px'}).observe($('.anelli'));
 
 /* menu: gli anelli si allargano dalla pillola, ognuno è una pagina (come js/anelli.js) */
 const mBtn=$('#menu-btn'), mMenu=$('#menu-anelli'), mSvg=mMenu.querySelector('svg');
