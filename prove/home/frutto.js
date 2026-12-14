@@ -70,7 +70,7 @@ const tessera=document.createElement('canvas'); tessera.width=tessera.height=160
   for(let i=0;i<im.data.length;i+=4){const v=r(),a=r();const c=v<.5?[13,31,61]:[255,255,255];im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=Math.round(a*a*(v<.5?70:90));}
   t.putImageData(im,0,0);})();
 const grane=new Map();
-function grana(){let g=grane.get(ctx);if(!g){g=ctx.createPattern(tessera,'repeat');grane.set(ctx,g);}g.setTransform(new DOMMatrix().scale(1/sc));return g;}
+function grana(){let g=grane.get(ctx);if(!g){g=ctx.createPattern(tessera,'repeat');grane.set(ctx,g);}g.setTransform(new DOMMatrix().scale(1/(sc*(stretto?.9:.84))));return g;}
 function elica(h,lato){for(const tr of tratti(h)) if(tr.davanti===(lato==='davanti')) riempiFascia(tr.pts,h.w,tr.davanti);}
 /* lettere una per una lungo il nastro, strette dove il nastro gira */
 function scriviLungo(pts,testo,size,inizio,alfa){
@@ -142,7 +142,10 @@ function misura(){
   sc=Math.min(W/vista.w,H/vista.h); ox=(W-vista.w*sc)/2-vista.x*sc; oy=(H-vista.h*sc)/2-vista.y*sc;
 }
 function disegna(p){
-  for(const c of [cD,cF]){c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,teleF.width,teleF.height); c.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);}
+  // la scena è un po' più piccola della vista e, finché entra, sta più in basso: il pomodoro lascia respirare la mappa
+  const k=stretto?.9:.84, dy=sm(.08,P0,p)*(stretto?260:340);
+  for(const c of [cD,cF]){c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,teleF.width,teleF.height); c.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+    c.translate(CX,CY+dy); c.scale(k,k); c.translate(-CX,-CY);}
   scena(p);
   sez.classList.toggle('finito',p>.9);
 }

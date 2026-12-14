@@ -201,7 +201,7 @@ body.con-griglia .griglia{display:block}
 /* sezione del frutto: il nastro avvolge il pomodoro (frutto.js)
    La sezione sale sopra la fine della mappa: i cerchi continuano sotto, la tela "dietro" (z 0) sta sotto i cerchi (z 1),
    la tela "davanti" con il pomodoro (z 2) sopra, e l'isola (z 5) resta sopra a tutto. Così il nastro si intreccia con i cerchi. */
-.frutto{position:relative;height:420vh;margin-top:-20cqw;pointer-events:none}
+.frutto{position:relative;height:420vh;margin-top:-4cqw;pointer-events:none}
 .f-strato{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .f-strato.dietro{z-index:0}
 .f-strato.davanti{z-index:2;margin-top:-100vh;margin-top:-100svh}
@@ -218,6 +218,6 @@ body.con-griglia .griglia{display:block}
 @media (max-width:760px){
   /* i cerchi restano tagliati sopra (sotto c'è il campo), ma sotto continuano dietro l'isola */
   .palco{overflow:visible;clip-path:inset(0 0 -200cqw 0)}
-  .frutto{margin-top:-72cqw}
+  .frutto{margin-top:-14cqw}
 }
 @media (prefers-reduced-motion:reduce){.f-vai{transition:none}}
