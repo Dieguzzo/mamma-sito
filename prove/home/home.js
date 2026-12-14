@@ -81,6 +81,26 @@ ANELLI.forEach((a,i)=>{
     passa(a.h,a.c,b.right,b.top,(a.r+124)*s);
   });
 });
+/* all'apertura gli anelli si tracciano, come con un compasso: ogni arco parte dal bordo destro e sale verso l'alto,
+   dal più piccolo al più grande. Il verbo è tracciare e non allargare (allargare vuol dire entrare: pillola, voce, disco).
+   Solo alla prima apertura della visita, mai con il movimento ridotto, e i clic non aspettano l'animazione. */
+(function traccia(){
+  let visto=false; try{visto=sessionStorage.getItem('mamma-anelli')==='1';sessionStorage.setItem('mamma-anelli','1');}catch(e){}
+  if(visto||riduci.matches||scrollY>40) return;
+  const voci=[...fa.children].reverse(); // da Cerca, nell'angolo, all'anello più esterno
+  const DUR=760, PASSO=60, CURVA='cubic-bezier(.65,0,.35,1)';
+  voci.forEach((v,i)=>{
+    const banda=v.querySelector('.banda'), testo=v.querySelector('text'), pieno=v.querySelector('.pieno');
+    const da=i*PASSO;
+    // il cerchio parte a destra (fuori dallo schermo): il primo quarto è nascosto, il secondo è l'arco che si vede
+    banda.setAttribute('pathLength','4');
+    const an=banda.animate([{strokeDasharray:'1 3'},{strokeDasharray:'2 2'}],{duration:DUR,delay:da,easing:CURVA,fill:'backwards'});
+    an.onfinish=()=>banda.removeAttribute('pathLength');
+    testo.animate([{opacity:0},{opacity:1}],{duration:240,delay:da+DUR*.75,easing:'ease',fill:'backwards'});
+    if(pieno) pieno.animate([{opacity:0},{opacity:1}],{duration:240,delay:da+DUR*.5,easing:'ease',fill:'backwards'});
+  });
+})();
+
 /* passaggio verso un'altra pagina: un cerchio del colore della voce si allarga da (x, y) */
 const velo=$('#passaggio');
 function passa(href,col,x,y,r0){
