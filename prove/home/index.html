@@ -8,10 +8,15 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
-<link rel="stylesheet" href="home.css?v=12">
+<link rel="stylesheet" href="home.css?v=14">
 </head>
 <body>
 <a class="salta" href="#cerca">Vai alla ricerca</a>
+<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-anelli" aria-label="Apri il menu">
+  <span class="et">Menu</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-a"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.4"/></g><path class="ic-x" d="M7 7l10 10M17 7L7 17"/></svg>
+</button>
+<div class="menu-anelli" id="menu-anelli" hidden><svg aria-label="Menu"></svg></div>
 <main class="contenitore">
 <section class="cielo" aria-labelledby="slogan">
 
@@ -104,17 +109,13 @@
   <div class="f-strato dietro" aria-hidden="true"><canvas></canvas></div>
   <div class="f-strato davanti">
     <canvas aria-hidden="true"></canvas>
-    <a class="f-vai" href="../../bollino/">Cosa vuol dire classe A</a>
+    <a class="f-vai" href="../../bollino/" tabindex="-1">Cosa vuol dire classe A</a>
   </div>
 </section>
 </main>
 
 
-<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-anelli" aria-label="Apri il menu">
-  <span class="et">Menu</span>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-a"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.4"/></g><path class="ic-x" d="M7 7l10 10M17 7L7 17"/></svg>
-</button>
-<div class="menu-anelli" id="menu-anelli" hidden><svg aria-label="Menu"></svg></div>
+
 
 <div class="passaggio" id="passaggio" aria-hidden="true"></div>
 
@@ -144,6 +145,6 @@
 </div>
 
 <script src="home.js?v=9"></script>
-<script src="frutto.js?v=18"></script>
+<script src="frutto.js?v=20"></script>
 </body>
 </html>

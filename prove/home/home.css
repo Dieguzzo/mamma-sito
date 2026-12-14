@@ -48,7 +48,7 @@ body.aperto{overflow:hidden}
 .cerchi{position:absolute;left:calc(-773.46 * var(--u));top:calc(1708.25 * var(--u));width:calc(3062 * var(--u));aspect-ratio:1;z-index:1}
 .cerchi svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
 .coppie{font-family:semplicitapro,sans-serif;font-weight:700;font-size:80px;fill:var(--notte)}
-.invito{font-family:semplicitapro,sans-serif;font-weight:700;font-size:56px;letter-spacing:.06em;fill:#fff;animation:respiro 2.6s ease-in-out infinite alternate}
+.invito{font-family:semplicitapro,sans-serif;font-weight:700;font-size:56px;letter-spacing:.06em;fill:#fff;animation:respiro 2.6s ease-in-out 3 alternate both} /* respira due volte e resta piena */
 .gira{transform-box:view-box;transform-origin:1531px 1531px;animation:gira 240s linear infinite}
 .gira-antiorario{animation-duration:200s;animation-direction:reverse}
 @keyframes gira{to{transform:rotate(360deg)}}
@@ -201,7 +201,7 @@ body.con-griglia .griglia{display:block}
 /* sezione del frutto: il nastro avvolge il pomodoro (frutto.js)
    La sezione sale sopra la fine della mappa: i cerchi continuano sotto, la tela "dietro" (z 0) sta sotto i cerchi (z 1),
    la tela "davanti" con il pomodoro (z 2) sopra, e l'isola (z 5) resta sopra a tutto. Così il nastro si intreccia con i cerchi. */
-.frutto{position:relative;height:420vh;margin-top:-4cqw;pointer-events:none}
+.frutto{position:relative;height:280vh;margin-top:-4cqw;pointer-events:none}
 .f-strato{position:sticky;top:0;height:100vh;height:100svh;overflow:visible}
 .f-strato.dietro{z-index:0}
 .f-strato.davanti{z-index:2;margin-top:-100vh;margin-top:-100svh}
@@ -223,3 +223,18 @@ body.con-griglia .griglia{display:block}
 }
 @media (prefers-reduced-motion:reduce){.f-vai{transition:none}}
 
+
+/* equilibrio (14 dicembre sera, revisione con le leggi di UI e UX): meno elementi enormi nel primo schermo,
+   la ricerca sale sotto lo slogan e si vede senza scorrere, gli anelli pesano meno */
+@media (min-width:761px){
+  .lockup{width:calc(1000 * var(--u))}
+  .agenzia{top:calc(330 * var(--u));font-size:calc(46 * var(--u))}
+  .slogan{top:calc(640 * var(--u));font-size:calc(150 * var(--u))}
+  .campo{top:calc(1300 * var(--u));width:calc(1750 * var(--u))}
+  .anelli{width:calc(1500 * var(--u))}
+}
+/* la pillola nascosta non si raggiunge col tab */
+.menu-btn{visibility:hidden}
+.menu-btn.on{visibility:visible}
+@media (max-width:760px){.menu-btn{visibility:visible}}
+.menu-btn:not(.on){transition:transform 300ms var(--e-out),opacity 200ms ease,padding 240ms var(--e-out),gap 240ms var(--e-out),visibility 0s linear 200ms}

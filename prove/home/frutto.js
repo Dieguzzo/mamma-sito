@@ -10,6 +10,7 @@ const sez=document.getElementById('frutto'); if(!sez) return;
 const teleD=sez.querySelector('.dietro canvas'), teleF=sez.querySelector('.davanti canvas');
 const cD=teleD.getContext('2d'), cF=teleF.getContext('2d');
 let ctx=cF;
+const vai=sez.querySelector('.f-vai');
 const riduci=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* mondo disegnato: 1440 x 900, frutto al centro */
@@ -150,7 +151,9 @@ function disegna(p){
   for(const c of [cD,cF]){c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,teleF.width,teleF.height); c.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
     c.translate(CX,CY+dy); c.scale(k,k); c.translate(-CX,-CY);}
   scena(p);
-  sez.classList.toggle('finito',p>.9);
+  const fin=p>.9; sez.classList.toggle('finito',fin);
+  // il pulsante si raggiunge col tab solo quando si vede
+  if(vai) vai.tabIndex=fin?0:-1;
 }
 let bersaglio=-.32, ora=-.32, giro=0, visibile=false;
 function leggi(){
