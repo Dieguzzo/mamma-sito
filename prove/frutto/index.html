@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMMA · sketch del frutto avvolto dal nastro</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
+<style>
+  :root{--fondo:#EFF1F3;--notte:#0D1F3D}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--fondo);color:var(--notte);font-family:semplicitapro,system-ui,sans-serif}
+  .frutto{position:relative;height:460vh}
+  .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .palco svg{display:block;width:100%;height:100%}
+  .nastro path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
+  .scritta{font-family:semplicitapro,sans-serif;font-weight:700;fill:#fff}
+  .scorri{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;transition:opacity 200ms ease}
+  .nota{max-width:640px;margin:0 auto;padding:80px 24px 120px;font-size:17px;line-height:1.5}
+  .nota h2{font-size:28px;margin:0 0 12px}
+  .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<section class="frutto" id="frutto" aria-labelledby="frutto-tit">
+  <h2 class="nascosto" id="frutto-tit">Cosa fa MAMMA per il cibo che arriva sulle nostre tavole</h2>
+  <p class="nascosto">Un nastro avvolge un grappolo di Pomodoro di Pachino rovinato, lo stringe e lo copre. Quando si scioglie in due anelli il pomodoro è sano. Pomodoro di Pachino IGP, classe A, protetto da MAMMA.</p>
+  <div class="palco" aria-hidden="true">
+    <svg id="scena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="g-davanti" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2A4199" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#8A9DEA" stop-opacity=".84"/>
+        </linearGradient>
+        <linearGradient id="g-dietro" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1B2C6E"/>
+          <stop offset="1" stop-color="#3C52A8"/>
+        </linearGradient>
+        <path id="filo-testo"/>
+        <path id="filo-fine"/>
+      </defs>
+      <g id="dietro" class="nastro"></g>
+      <image id="img-senza" href="pachino-senza.webp" x="268.75" y="13" width="950" height="950"/>
+      <image id="img-con" href="pachino-con.webp" x="268.75" y="13" width="950" height="950" opacity="0"/>
+      <g id="davanti" class="nastro"></g>
+      <text class="scritta" id="t-inizio" font-size="30"><textPath href="#filo-testo" id="tp-inizio">Cosa fa MAMMA per il cibo che arriva sulle nostre tavole</textPath></text>
+      <text class="scritta" id="t-fine" font-size="22" opacity="0"><textPath href="#filo-fine" startOffset="50%" text-anchor="middle">Pomodoro di Pachino IGP · classe A · protetto da MAMMA</textPath></text>
+    </svg>
+    <div class="scorri" id="scorri">Scorri</div>
+  </div>
+</section>
+<div class="nota">
+  <h2>Sketch, 14 dicembre 2026</h2>
+  <p>Prova di movimento per la sezione del frutto della nuova home. Le foto sono quelle provvisorie del Pomodoro di Pachino già nel sito; le mele di Figma si mettono al loro posto quando ci sono i file.</p>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const sez=$('frutto'), scena=$('scena'), dietro=$('dietro'), davanti=$('davanti');
+const imgCon=$('img-con'), tIn=$('t-inizio'), tpIn=$('tp-inizio'), tFi=$('t-fine'), scorri=$('scorri');
+const riduci=matchMedia('(prefers-reduced-motion: reduce)');
+const CX=720, CY=450;
+
+/* il nastro è un'elica attorno al frutto vista appena dall'alto:
+   R raggio, N giri, passo tra un giro e l'altro, w larghezza, e schiacciamento, off spostamento, rot inclinazione */
+const K=[
+  {p:0,   R:1100,N:1.0,passo:0,  w:150,e:.28,off:-250,rot:-10},
+  {p:.12, R:1000,N:1.2,passo:120,w:150,e:.26,off:-200,rot:-9},
+  {p:.46, R:262, N:5.5,passo:122,w:150,e:.18,off:30,  rot:-4},
+  {p:.62, R:262, N:5.5,passo:122,w:150,e:.18,off:30,  rot:-4},
+  {p:1,   R:470, N:2.5,passo:22, w:78, e:.30,off:40,  rot:-9}
+];
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; // morbido in entrata e in uscita
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+function stato(p){
+  let i=0; while(i<K.length-2&&p>K[i+1].p)i++;
+  const a=K[i],b=K[i+1],t=io(Math.min(1,Math.max(0,(p-a.p)/(b.p-a.p)))),o={};
+  for(const k in a) o[k]=a[k]+(b[k]-a[k])*t;
+  return o;
+}
+
+const poolD=[],poolV=[]; let lt=0;
+function pezzo(pool,g,i,grad){
+  if(!pool[i]){const p=document.createElementNS(NS,'path');p.setAttribute('stroke',`url(#${grad})`);g.appendChild(p);pool[i]=p;}
+  pool[i].style.display=''; return pool[i];
+}
+function disegna(p){
+  const s=stato(p), mid=Math.PI/2, span=Math.PI*s.N, passi=Math.ceil(span*2/.035);
+  const rot=s.rot*Math.PI/180, cr=Math.cos(rot), sr=Math.sin(rot);
+  const segs=[]; let cur=null, centrale=null;
+  for(let k=0;k<=passi;k++){
+    const th=mid-span+2*span*k/passi;
+    const x0=s.R*Math.cos(th), y0=s.off+(th-mid)/(2*Math.PI)*s.passo+s.e*s.R*Math.sin(th);
+    const x=CX+x0*cr-y0*sr, y=CY+x0*sr+y0*cr, fr=Math.sin(th)>0;
+    if(!cur||cur.fr!==fr){ if(cur)cur.pts.push([x,y]); cur={fr,pts:[],th0:th}; segs.push(cur); }
+    cur.pts.push([x,y]); cur.th1=th;
+    if(fr&&Math.abs(th-mid)<.04) centrale=cur;
+  }
+  let nd=0,nv=0;
+  for(const sg of segs){
+    const d='M'+sg.pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+    const el=sg.fr?pezzo(poolV,davanti,nv++,'g-davanti'):pezzo(poolD,dietro,nd++,'g-dietro');
+    el.setAttribute('d',d); el.setAttribute('stroke-width',s.w.toFixed(1));
+  }
+  for(let i=nd;i<poolD.length;i++)poolD[i].style.display='none';
+  for(let i=nv;i<poolV.length;i++)poolV[i].style.display='none';
+  // la frase corre sul tratto davanti al centro, da sinistra a destra
+  if(centrale){
+    const r=centrale.pts.slice().reverse(), dy=s.w*.07;
+    const d='M'+r.map(q=>q[0].toFixed(1)+' '+(q[1]+dy).toFixed(1)).join('L');
+    $('filo-testo').setAttribute('d',d); $('filo-fine').setAttribute('d',d);
+  }
+  tIn.setAttribute('opacity',(1-sm(.1,.24,p)).toFixed(3));
+  if(centrale){const L=$('filo-testo').getTotalLength(); if(!lt) lt=tpIn.getComputedTextLength()||900;
+    tpIn.setAttribute('startOffset',((L-lt)/2+(.05-p)*1400).toFixed(1));}
+  tFi.setAttribute('opacity',sm(.78,.92,p).toFixed(3));
+  tFi.setAttribute('font-size',(s.w*.27).toFixed(1));
+  imgCon.setAttribute('opacity',sm(.44,.62,p).toFixed(3));
+  scorri.style.opacity=p>.02?0:.6;
+}
+
+/* lo scorrimento muove un bersaglio; il disegno lo raggiunge con una piccola inerzia */
+let bersaglio=0, ora=0, giro=0;
+function leggi(){
+  const b=sez.getBoundingClientRect(), corsa=b.height-innerHeight;
+  bersaglio=Math.min(1,Math.max(0,-b.top/corsa));
+  if(!giro) giro=requestAnimationFrame(passo);
+}
+function passo(){
+  ora+= (bersaglio-ora)*.14;
+  if(Math.abs(bersaglio-ora)<.0005) ora=bersaglio;
+  disegna(ora);
+  giro= ora!==bersaglio ? requestAnimationFrame(passo) : 0;
+}
+function vista(){ // da telefono si inquadra solo il frutto
+  const tel=innerWidth<760; scena.setAttribute('viewBox', tel ? '300 -40 840 980' : '0 0 1440 900'); tIn.setAttribute('font-size',tel?24:30); lt=0;
+}
+vista();
+if(riduci.matches){ disegna(1); sez.style.height='100vh'; scorri.remove(); }
+else{ addEventListener('scroll',leggi,{passive:true}); addEventListener('resize',()=>{vista();leggi();}); leggi(); disegna(0); }
+})();
+</script>
+</body>
+</html>
