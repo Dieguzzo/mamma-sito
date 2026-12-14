@@ -16,9 +16,8 @@ const riduci=matchMedia('(prefers-reduced-motion: reduce)');
 const CX=720, CY=450, IMG={x:236,y:-14,s:968}; // la mela è larga circa 600 nel mondo, centrata a 470
 const senza=new Image(), con=new Image();
 senza.src='../frutto/mela-senza.webp'; con.src='../frutto/mela-con.webp';
-/* tre momenti, una frase ciascuno */
-const INIZIO='Il cibo che arriva sulle nostre tavole dipende dal cielo';
-const STRETTA='Qui non grandina';
+// la domanda sta sulla mela rovinata; la risposta non è scritta, sono i fatti: il nastro la avvolge e la restituisce sana
+const INIZIO='Cosa fa MAMMA per il cibo che arriva sulle nostre tavole?';
 const FINE='Mela Val di Non DOP · classe A · protetta da MAMMA';
 const FONT='700 {s}px semplicitapro, system-ui, sans-serif';
 
@@ -37,7 +36,7 @@ function tratti(h){
     const s=Math.max(a,k*Math.PI), f=Math.min(b,(k+1)*Math.PI);
     if(f-s>1e-4){
       const n=Math.max(2,Math.ceil((f-s)/.03)), pts=[];
-      const s2=Math.max(a,s-.006), f2=Math.min(b,f+.006); // un filo di sovrapposizione, niente riga tra due pezzi
+      const s2=s-.006, f2=f+.006; // anche alle due estremità, che nell'anello chiuso si toccano dietro // un filo di sovrapposizione, niente riga tra due pezzi
       for(let i=0;i<=n;i++){const t=s2+(f2-s2)*i/n;pts.push({t,p:puntoE(h,t)});}
       out.push({davanti:Math.sin((s+f)/2)>0,pts});
     }
@@ -126,8 +125,7 @@ function scena(p){
   ctx.save(); ruota(); elica(h,'davanti');
   const c=frontaleCentrale(h,mid);
   if(c){
-    centrata(c,INIZIO,stretto?22:30,1-sm(.1,.24,p),-p*1400);
-    centrata(c,STRETTA,30,sm(.4,.47,p)*(1-sm(.6,.67,p)));
+    centrata(c,INIZIO,stretto?20:28,1-sm(.1,.24,p),-p*1400);
     centrata(c,FINE,s.w*.27,sm(.78,.92,p));
   }
   ctx.restore();
