@@ -9,17 +9,17 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
-<link rel="stylesheet" href="landing.css?v=1">
+<link rel="stylesheet" href="landing.css?v=3">
 <script>
 /* colori del globo per la mappa 3D, nella linea dell'app di Luca */
-window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255'};
+window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255',pioggia:['#A4C7FF','#6E9DFF','#156AFF'],vista:{tz:140,d:610,p:46,f:66},scia:'255,255,255',vistaMob:{tz:20,d:760,p:54,f:76}};
 </script>
 </head>
 <body>
 <a class="salta" href="#q0">Vai alla ricerca del comune</a>
 
 <header class="head">
-  <a class="marca" href="./" aria-label="MAMMA, vai all'inizio"><svg viewBox="0 0 352 273" aria-hidden="true"><use href="marchio-m.svg#m"/></svg><span>mamma</span></a>
+  <a class="marca" href="./" aria-label="MAMMA, vai all'inizio"><svg viewBox="0 0 352 273" aria-hidden="true"><use href="marchio-m.svg#m"/></svg><svg class="lt" viewBox="0 0 145 23" aria-hidden="true"><use href="logotipo-mamma.svg#l"/></svg></a>
   <nav class="voci" id="voci" aria-label="Principale">
     <a href="../../agenzia/chi-siamo/">L'Agenzia</a>
     <a href="../../#zone-e-interventi">Zone e interventi</a>
@@ -73,7 +73,7 @@ window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255'};
 
     <!-- fermata 3: sud -->
     <div class="tappa" data-tappa="2">
-      <h2>Pachino ha il sole, Terralba la pioggia.</h2>
+      <h2>Sole a Pachino, maltempo a Terralba.</h2>
       <div class="sett" role="group" aria-label="Settimana dal 16 al 22 novembre 2037">
         <a class="riga" href="../../p/PCH-37-1147/"><b>Pachino</b><ol class="giorni" data-tipi="s s s s s s s"></ol></a>
         <a class="riga" href="../../p/TRB-37-0388/"><b>Terralba</b><ol class="giorni" data-tipi="p p - p - g p"></ol></a>
@@ -122,17 +122,17 @@ window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255'};
         </svg>
         <div class="foglio">
           <a class="card gialla" href="../../servizi/preavvisi/"><span><b class="k1"></b><small class="s1"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></a>
-          <a class="card" href="../../servizi/preavvisi/"><span><b class="k2"></b><small class="s2"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+          <a class="card" href="../../app/"><span><b class="k2"></b><small class="s2"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></a>
           <div class="tab" aria-hidden="true"><span class="on">Oggi</span><span>Calendario</span><span>Mappa</span><span>Avvisi</span></div>
         </div>
       </div>
     </figure>
 
     <nav class="indice" aria-label="Fermate della mappa">
-      <button type="button" data-vai="0" aria-label="Oggi in Italia"></button>
-      <button type="button" data-vai="1" aria-label="Nord, Liguria e Lombardia"></button>
-      <button type="button" data-vai="2" aria-label="Sud, Pachino e Terralba"></button>
-      <button type="button" data-vai="3" aria-label="Il tuo comune"></button>
+      <button type="button" data-vai="0" aria-label="Oggi in Italia"><span>Oggi in Italia</span></button>
+      <button type="button" data-vai="1" aria-label="Nord, Liguria e Lombardia"><span>Nord</span></button>
+      <button type="button" data-vai="2" aria-label="Sud, Pachino e Terralba"><span>Sud</span></button>
+      <button type="button" data-vai="3" aria-label="Il tuo comune"><span>Il tuo comune</span></button>
     </nav>
   </div>
   <div class="ancora" id="oggi" aria-hidden="true"></div>
@@ -141,7 +141,7 @@ window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255'};
 
 <footer class="piede">
   <div class="p-ente">
-    <a class="marca" href="./" aria-label="MAMMA, torna all'inizio"><svg viewBox="0 0 352 273" aria-hidden="true"><use href="marchio-m.svg#m"/></svg><span>mamma</span></a>
+    <a class="marca" href="./" aria-label="MAMMA, torna all'inizio"><svg viewBox="0 0 352 273" aria-hidden="true"><use href="marchio-m.svg#m"/></svg><svg class="lt" viewBox="0 0 145 23" aria-hidden="true"><use href="logotipo-mamma.svg#l"/></svg></a>
     <p>Agenzia per il Monitoraggio Atmosferico<br>e la Modifica Meteorologica Ambientale</p>
   </div>
   <nav aria-label="Agenzia"><b>Agenzia</b><a href="../../agenzia/chi-siamo/">Chi siamo</a><a href="../../agenzia/come-interveniamo/">Come interveniamo</a><a href="../../#zone-e-interventi">Zone e interventi</a><a href="../../bollino/">Bollino e prodotti</a><a href="../../notizie/">Notizie e comunicati</a></nav>
@@ -152,7 +152,7 @@ window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255'};
 
 <script src="../../js/icone.js"></script>
 <script src="../../js/mappa.js"></script>
-<script src="../../js/mappa3d.js?v=tema"></script>
-<script src="landing.js?v=1"></script>
+<script src="../../js/mappa3d.js?v=tema3"></script>
+<script src="landing.js?v=3"></script>
 </body>
 </html>

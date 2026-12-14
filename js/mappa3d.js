@@ -10,7 +10,7 @@
   let ZONA=false;
   const rid=()=>ridMq.matches;
   /* colori del globo, sostituibili da una pagina con window.M3D_TEMA (la home usa questi) */
-  const T=Object.assign({mare:'226,232,244',bordo:'#E2E8F4',orizzonte:'70,111,246'},window.M3D_TEMA||{});
+  const T=Object.assign({mare:'226,232,244',bordo:'#E2E8F4',orizzonte:'70,111,246',scia:'42,65,153'},window.M3D_TEMA||{});
 
   const cv=document.createElement('canvas'); cv.className='m3d-cv'; cv.setAttribute('aria-hidden','true');
   const pinL=document.createElement('div'); pinL.className='m3d-pins';
@@ -144,7 +144,7 @@
     const LS=.5*DPR, lw=Math.max(1,Math.round(W*LS)), lh=Math.max(1,Math.round(H*LS));
     if(layer.width!==lw||layer.height!==lh){layer.width=lw; layer.height=lh;}
     const sdPx=Math.max(1.5,Math.min(ZONA?40:17,ST*S*F/cam.d*.28))*LS*2; /* in pixel della tela piccola, come lo stdDeviation del vecchio filtro */
-    const LV=[[.16,8,'#C3D1FD'],[.42,22,'#8DA7FA'],[.7,36,'#466FF6']];
+    const PC=T.pioggia||['#C3D1FD','#8DA7FA','#466FF6'], LV=[[.16,8,PC[0]],[.42,22,PC[1]],[.7,36,PC[2]]];
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.86; ctx.imageSmoothingEnabled=true;
     for(const [th,h,col] of LV){
       lc.setTransform(1,0,0,1,0,0); lc.filter='none'; lc.clearRect(0,0,lw,lh); lc.setTransform(LS,0,0,LS,0,0); const sfuma=META&&!LQ; if(sfuma) lc.filter=`blur(${sdPx.toFixed(1)}px)`; lc.fillStyle=col; lc.beginPath(); let any=false;
@@ -158,12 +158,19 @@
     /* scia tratteggiata del percorso della pioggia, cresce con lo spostamento e resta quando è fermo */
     if(k>.02){ctx.save(); ctx.setLineDash([5,6]); ctx.lineCap='round'; ctx.lineWidth=2;
       const evid=caldo||sel;
-      for(const q of PAIRS){const dim=evid&&evid!==q.f, forte=caldo===q.f; ctx.strokeStyle=dim?'rgba(42,65,153,.18)':(forte?'#2A4199':'rgba(42,65,153,.75)'); ctx.lineWidth=forte?3.2:2;
+      for(const q of PAIRS){const dim=evid&&evid!==q.f, forte=caldo===q.f; ctx.strokeStyle=dim?`rgba(${T.scia},.18)`:(forte?`rgb(${T.scia})`:`rgba(${T.scia},.75)`); ctx.lineWidth=forte?3.2:2;
         const dx=q.e[0]-q.s[0],dy=q.e[1]-q.s[1],L=Math.hypot(dx,dy); const pt=t=>{const ar=Math.sin(Math.PI*t)*22; W3(q.s[0]+dx*t-dy/L*ar,q.s[1]+dy*t+dx/L*ar,3,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); return [o[0],o[1]];};
         ctx.beginPath(); for(let t=0;t<=k+1e-6;t+=.05){const p=pt(Math.min(t,k)); t?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);} ctx.stroke();
         if(k>.85){const a1=pt(k),a0=pt(k-.06),an=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]); ctx.setLineDash([]); ctx.fillStyle=ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(a1[0]+Math.cos(an)*7,a1[1]+Math.sin(an)*7); ctx.lineTo(a1[0]+Math.cos(an+2.5)*7,a1[1]+Math.sin(an+2.5)*7); ctx.lineTo(a1[0]+Math.cos(an-2.5)*7,a1[1]+Math.sin(an-2.5)*7); ctx.closePath(); ctx.fill(); ctx.setLineDash([5,6]);}}
       ctx.restore();
-      if(k>.9){const ART={Lazio:'dal',Veneto:'dal',Piemonte:'dal','Trentino-Alto Adige':'dal'}, lista=caldo?PAIRS.filter(q=>q.f===caldo):sel?[]:[...PAIRS].sort((a,b)=>b.f.pct-a.f.pct).slice(0,3), fa=Math.min(1,(k-.9)/.1);
+    }
+    /* i confini restano visibili anche sotto la pioggia */
+    ctx.strokeStyle='rgba(13,31,61,.42)'; ctx.lineWidth=1; for(const sh of SHAPES){regPath(sh); ctx.stroke();}
+    /* contorni della coppia scelta e della regione sotto il puntatore, sopra la pioggia */
+    if(sel){ctx.strokeStyle='#0D1F3D'; ctx.lineWidth=2; for(const n of [sel.from,sel.to]){regPath(SHAPES[NAMES.indexOf(n)]); ctx.stroke();}}
+    if(hov>=0){ctx.strokeStyle='rgba(13,31,61,.8)'; ctx.lineWidth=1.6; regPath(SHAPES[hov]); ctx.stroke();}
+    /* etichette delle percentuali sopra i confini, così le linee non le attraversano */
+    if(k>.9){const ART={Lazio:'dal',Veneto:'dal',Piemonte:'dal','Trentino-Alto Adige':'dal'}, lista=caldo?PAIRS.filter(q=>q.f===caldo):sel?[]:[...PAIRS].sort((a,b)=>b.f.pct-a.f.pct).slice(0,3), fa=Math.min(1,(k-.9)/.1);
         ctx.save(); ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; ctx.textBaseline='middle';
         for(const q of lista){W3(q.e[0],q.e[1],3,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); const x=o[0], y=o[1]-22, m=velo(x,y)*fa; if(m<.05) continue;
           const t1=`${q.f.pct}%`, t2=` ${ART[q.f.from]||'dalla'} ${q.f.from}`, w1=ctx.measureText(t1).width; ctx.font='400 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; const w2=ctx.measureText(t2).width; ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif';
@@ -172,12 +179,6 @@
           ctx.beginPath(); ctx.moveTo(x-5,by+bh); ctx.lineTo(x+5,by+bh); ctx.lineTo(x,by+bh+6); ctx.closePath(); ctx.fill();
           ctx.fillStyle='#2A4199'; ctx.fillText(t1,bx+10,y+.5); ctx.fillStyle='#0D1F3D'; ctx.font='400 13px semplicitapro, "Helvetica Neue", Arial, sans-serif'; ctx.fillText(t2,bx+10+w1,y+.5); ctx.font='700 13px semplicitapro, "Helvetica Neue", Arial, sans-serif';}
         ctx.restore();}
-    }
-    /* i confini restano visibili anche sotto la pioggia */
-    ctx.strokeStyle='rgba(13,31,61,.42)'; ctx.lineWidth=1; for(const sh of SHAPES){regPath(sh); ctx.stroke();}
-    /* contorni della coppia scelta e della regione sotto il puntatore, sopra la pioggia */
-    if(sel){ctx.strokeStyle='#0D1F3D'; ctx.lineWidth=2; for(const n of [sel.from,sel.to]){regPath(SHAPES[NAMES.indexOf(n)]); ctx.stroke();}}
-    if(hov>=0){ctx.strokeStyle='rgba(13,31,61,.8)'; ctx.lineWidth=1.6; regPath(SHAPES[hov]); ctx.stroke();}
 
     /* pin */
     const all=document.body.classList.contains('show-all');
@@ -187,12 +188,16 @@
       else {b.style.opacity=''; b.style.pointerEvents='';}}
     com.classList.toggle('vis',!!comP);
     if(comP){W3(comP[0],comP[1],0,tmp); proj(tmp[0],tmp[1],tmp[2],o,0); com.style.transform=`translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;}
+    if(window.M3D_DOPO) window.M3D_DOPO();
   }
 
 
   /* quanto si vede un punto sotto la sfumatura della tela (stessa maschera del CSS di .m3d-cv) */
   function velo(x,y){if(ZONA) return 1; const mob=innerWidth<=760, vw=innerWidth/100, rx=(mob?90:52)*vw, ry=(mob?80:46)*vw;
     const d=Math.hypot((x-OX)/rx,(y-OY)/ry), ar=d<=.38?1:Math.max(0,1-(d-.38)/.62), yy=y/H, al=mob?1:(yy<=.72?1:Math.max(0,1-(yy-.72)/.28)); return ar*al;}
+
+  /* un punto della mappa (coordinate di regions.json) sullo schermo, rispetto alla tela; a = quanto si vede sotto la sfumatura */
+  window.m3dPunto=(mx,my)=>{const t=[0,0,0], q=[0,0,0]; W3(mx,my,0,t); proj(t[0],t[1],t[2],q,0); return {x:q[0],y:q[1],z:q[2],a:q[2]>2?velo(q[0],q[1]):0};};
 
   /* ---------- ciclo ---------- */
   let raf=0;
@@ -210,11 +215,11 @@
   function size(){const rs=fondo.getBoundingClientRect(), rv=viewer.getBoundingClientRect();
     W=Math.max(1,rs.width); H=Math.max(1,rs.height); VW=Math.max(1,rv.width); VH=Math.max(1,rv.height); OX=rv.left-rs.left+VW/2; OY=rv.top-rs.top+VH/2;
     fondo.style.setProperty('--ox',OX+'px'); fondo.style.setProperty('--oy',OY+'px');
-    DPR=Math.min(1.5,window.devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    DPR=Math.min(1.5,window.devicePixelRatio||1); const nw=Math.round(W*DPR), nh=Math.round(H*DPR); if(cv.width!==nw||cv.height!==nh){cv.width=nw; cv.height=nh;}
     const mob=VW<600;
     if(ZONA){const f=24*deg, a=VW/VH, h=Math.max(560*1.16,528*1.1/a)*S/2; Object.assign(VIEW0,{tx:0,tz:0,d:h/Math.tan(f/2),p:90*deg,f});}
-    else Object.assign(VIEW0,{tx:0},mob?{tz:20,d:820,p:56*deg,f:78*deg}:{tz:140,d:600,p:46*deg,f:66*deg});
-    if(!sel&&!tw) Object.assign(cam,VIEW0); kick();}
+    else {const v=mob?(T.vistaMob||{tz:20,d:820,p:56,f:78}):(T.vista||{tz:140,d:600,p:46,f:66}); Object.assign(VIEW0,{tx:0,tz:v.tz,d:v.d,p:v.p*deg,f:v.f*deg});}
+    if(!sel&&!tw) Object.assign(cam,VIEW0); kick(); if(visible) draw(performance.now());}
   const ro=new ResizeObserver(size); ro.observe(viewer); ro.observe(fondo); size();
   /* nella pagina Zone e interventi la tela passa dentro il riquadro della mappa, vista dall'alto e senza sfumature */
   const rotta=()=>{ZONA=location.hash==='#zone-e-interventi'; viewer.classList.toggle('m3d-zona',ZONA); if(ZONA) viewer.prepend(fondo); else sez.prepend(fondo); tw=null; size(); if(!sel) Object.assign(cam,VIEW0);};

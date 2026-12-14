@@ -73,7 +73,7 @@
     interno=true;
     if(i===0){scalda(null); window.reset();}
     else if(i===1){window.focusPair(LIG,[LIG.from,LIG.to]); scalda(LIG);}
-    else if(i===2){window.focusPair(SIC,[SIC.from,SIC.to]); scalda(SIC);}
+    else if(i===2){window.focusPair(SIC,[SIC.from,SIC.to]); scalda(null);}
     else {scalda(null); window.select(scelto);}
     interno=false;
   }
@@ -81,7 +81,7 @@
     if(i===tappa) return; tappa=i; scena.dataset.tappa=i;
     tappe.forEach(t=>{const on=+t.dataset.tappa===i; t.classList.toggle('on',on); t.inert=!on;});
     punti.forEach(p=>p.toggleAttribute('aria-current',false)); punti[i].setAttribute('aria-current','step');
-    tel.inert=i!==3;
+    tel.inert=i!==3; strato.classList.toggle('on',i===2);
     if(!primo) camera(i);
   }
   const vh=()=>innerHeight;
@@ -101,6 +101,18 @@
     else vaiA(3);
   };
   $$('.scelte button').forEach(b=>b.addEventListener('click',()=>window.select(COMUNI.find(c=>c.n===b.dataset.c))));
+
+  /* Pachino e Terralba segnati sulla mappa nella fermata Sud */
+  const fondo=$('.m3d-fondo'), strato=document.createElement('div'); strato.className='comuni'; strato.setAttribute('aria-hidden','true');
+  const SEGNI=[['Pachino','var(--giallo)'],['Terralba','var(--vivo)']].map(([n,c])=>{const s=document.createElement('span'); s.textContent=n; s.style.setProperty('--c',c); strato.appendChild(s); return {c:COMUNI.find(x=>x.n===n),s};});
+  if(fondo) fondo.appendChild(strato);
+  window.M3D_DOPO=function(){ if(tappa!==2||!window.m3dPunto) return;
+    for(const {c,s} of SEGNI){const p=window.m3dPunto(c.p[0],c.p[1]); s.style.transform=`translate(${(p.x-s.offsetWidth/2).toFixed(1)}px,${(p.y-s.offsetHeight-12).toFixed(1)}px)`; s.style.setProperty('--a',p.a.toFixed(2));}};
+
+  /* al telefono la fermata 3 si appoggia sul risultato: servono le due altezze */
+  const t3=$('.tappa[data-tappa="3"]');
+  function misura(){ scena.style.setProperty('--tel-h',tel.offsetHeight+'px'); scena.style.setProperty('--t3-h',t3.offsetHeight+'px'); }
+  new ResizeObserver(misura).observe(tel); new ResizeObserver(misura).observe(t3);
 
   /* menu sotto i 1080 px */
   const head=$('.head'), apri=$('.apri');
