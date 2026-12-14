@@ -104,12 +104,14 @@ function frutto(img,alfa){
 }
 
 const KA=[
-  {p:-.32,R:1250,N:1.0,passo:0,  w:150,e:.30,off:-430,rot:-17}, // entrata: il nastro scende dai cerchi
-  {p:0,   R:1100,N:1.0,passo:0,  w:150,e:.28,off:-250,rot:-10},
-  {p:.12, R:1000,N:1.2,passo:120,w:150,e:.26,off:-200,rot:-9},
-  {p:.46, R:312, N:4.5,passo:134,w:138,e:.18,off:20,  rot:-4}, // la mela è tonda: giri più larghi e meno numerosi
-  {p:.62, R:312, N:4.5,passo:134,w:138,e:.18,off:20,  rot:-4},
-  {p:1,   R:470, N:1.0,passo:0,  w:78, e:.30,off:40,  rot:-9}
+  // una fascia sola, sempre dello stesso spessore (solo l'anello finale è più sottile, è più lontano)
+  // entrata inclinata con la sinistra in alto: attraversa i cerchi di netto e a destra resta lontana dalla scheda di oggi
+  {p:-.32,R:1250,N:1.0,passo:0,  w:108,e:.30,off:-330,rot:13},
+  {p:0,   R:1100,N:1.0,passo:0,  w:108,e:.28,off:-230,rot:6},
+  {p:.12, R:1000,N:1.2,passo:100,w:108,e:.26,off:-190,rot:3},
+  {p:.46, R:312, N:6.5,passo:104,w:108,e:.18,off:20,  rot:-4}, // la mela è tonda: giri larghi, accostati senza fessure
+  {p:.62, R:312, N:6.5,passo:104,w:108,e:.18,off:20,  rot:-4},
+  {p:1,   R:470, N:1.0,passo:0,  w:84, e:.30,off:40,  rot:-9}
 ];
 /* da telefono l'anello finale è più stretto, così resta dentro lo schermo */
 const KM=KA.map((k,i)=>i===KA.length-1?Object.assign({},k,{R:340,w:66}):k);
@@ -126,7 +128,7 @@ function scena(p){
   const c=frontaleCentrale(h,mid);
   if(c){
     centrata(c,INIZIO,stretto?22:30,1-sm(.1,.24,p),-p*1400);
-    centrata(c,STRETTA,34,sm(.4,.47,p)*(1-sm(.6,.67,p)));
+    centrata(c,STRETTA,30,sm(.4,.47,p)*(1-sm(.6,.67,p)));
     centrata(c,FINE,s.w*.27,sm(.78,.92,p));
   }
   ctx.restore();
