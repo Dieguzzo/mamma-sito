@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMMA · Il clima cambia, MAMMA ti informa.</title>
+<meta name="description" content="MAMMA programma il meteo per proteggere il Made in Italy agroalimentare. Guarda dove ha spostato la pioggia oggi e cerca il tuo comune.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/vpn6nes.css">
+<link rel="stylesheet" href="landing.css?v=1">
+<script>
+/* colori del globo per la mappa 3D, nella linea dell'app di Luca */
+window.M3D_TEMA={mare:'36,87,201',bordo:'#2457C9',orizzonte:'164,199,255'};
+</script>
+</head>
+<body>
+<a class="salta" href="#q0">Vai alla ricerca del comune</a>
+
+<header class="head">
+  <a class="marca" href="./" aria-label="MAMMA, vai all'inizio"><svg viewBox="0 0 352 273" aria-hidden="true"><use href="marchio-m.svg#m"/></svg><span>mamma</span></a>
+  <nav class="voci" id="voci" aria-label="Principale">
+    <a href="../../agenzia/chi-siamo/">L'Agenzia</a>
+    <a href="../../#zone-e-interventi">Zone e interventi</a>
+    <a href="../../bollino/">Bollino e prodotti</a>
+    <a href="../../servizi/preavvisi/">Servizi</a>
+    <a href="../../trasparenza/">Trasparenza</a>
+  </nav>
+  <a class="riservata" href="../../area-riservata/">Area riservata</a>
+  <button class="apri" type="button" aria-expanded="false" aria-controls="voci">Menu</button>
+</header>
+
+<main>
+<section class="viaggio" aria-label="Dove MAMMA ha spostato la pioggia oggi">
+  <div class="page scena n-oggi" data-page="home">
+    <div class="slot">
+      <div class="viewer" id="viewer">
+        <svg class="waves" aria-hidden="true"></svg>
+        <svg id="map" aria-hidden="true">
+          <defs id="defs"></defs>
+          <g id="ambient"></g><g id="regions"></g><g id="patterns"></g><g id="masses"></g><g id="borders"></g><g id="flows"></g><g id="pins"></g>
+        </svg>
+        <div class="ui zoom"><button id="zin" type="button" aria-label="Avvicina la mappa">+</button><button id="zout" type="button" aria-label="Allontana la mappa">−</button></div>
+        <button id="all" type="button" hidden aria-pressed="false">Tutti gli interventi</button>
+        <div id="intens" hidden></div>
+        <div class="tip-r" id="tip"></div>
+        <div class="zhint" id="zhint" hidden></div>
+      </div>
+    </div>
+
+    <!-- fermata 1: tutta l'Italia -->
+    <div class="tappa" data-tappa="0">
+      <h1>Il clima cambia,<br>MAMMA ti informa.</h1>
+      <div class="cerca">
+        <label for="q0" class="vh">Il tuo comune</label>
+        <div class="campo">
+          <input class="q" id="q0" type="text" placeholder="Il tuo comune" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="s0" aria-autocomplete="list">
+          <button class="go" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></button>
+        </div>
+        <ul class="sugg" id="s0" role="listbox" hidden></ul>
+        <p class="hint" aria-live="polite"></p>
+      </div>
+      <span class="statoTxt vh"></span>
+      <div class="detail" hidden></div>
+    </div>
+
+    <!-- fermata 2: nord -->
+    <div class="tappa" data-tappa="1">
+      <h2>La pioggia della Liguria cade in Lombardia.</h2>
+      <p>Così il Basilico Genovese DOP resta all’asciutto.</p>
+    </div>
+
+    <!-- fermata 3: sud -->
+    <div class="tappa" data-tappa="2">
+      <h2>Pachino ha il sole, Terralba la pioggia.</h2>
+      <div class="sett" role="group" aria-label="Settimana dal 16 al 22 novembre 2037">
+        <a class="riga" href="../../p/PCH-37-1147/"><b>Pachino</b><ol class="giorni" data-tipi="s s s s s s s"></ol></a>
+        <a class="riga" href="../../p/TRB-37-0388/"><b>Terralba</b><ol class="giorni" data-tipi="p p - p - g p"></ol></a>
+        <ol class="lettere" aria-hidden="true"><li>L</li><li>M</li><li class="oggi">M</li><li>G</li><li>V</li><li>S</li><li>D</li></ol>
+      </div>
+    </div>
+
+    <!-- fermata 4: il tuo comune -->
+    <div class="tappa page" data-tappa="3" data-page="fine">
+      <h2>Che tempo è programmato da te?</h2>
+      <div class="cerca">
+        <label for="q3" class="vh">Il tuo comune</label>
+        <div class="campo">
+          <input class="q" id="q3" type="text" placeholder="Il tuo comune" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="s3" aria-autocomplete="list">
+          <button class="go" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></button>
+        </div>
+        <ul class="sugg" id="s3" role="listbox" hidden></ul>
+        <p class="hint" aria-live="polite"></p>
+      </div>
+      <div class="scelte" role="group" aria-label="Comuni di esempio">
+        <button type="button" data-c="Milano">Milano</button><button type="button" data-c="Pachino">Pachino</button><button type="button" data-c="Genova">Genova</button><button type="button" data-c="Terralba">Terralba</button>
+      </div>
+      <span class="statoTxt vh"></span>
+    </div>
+
+    <figure class="tel" id="tel" aria-live="polite" aria-label="L'app MAMMA, schermata di oggi">
+      <div class="schermo">
+        <div class="stato-tel" aria-hidden="true"><span>10:40</span><i></i><span class="ic"><b></b><b></b><b></b></span></div>
+        <p class="t-comune"></p>
+        <h3 class="t-titolo"></h3>
+        <svg class="t-arco" viewBox="0 0 340 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-arco" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#156AFF" stop-opacity=".15"/><stop offset=".55" stop-color="#156AFF"/><stop offset="1" stop-color="#3B82FF"/></linearGradient>
+            <linearGradient id="g-seg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A4C7FF"/></linearGradient>
+            <filter id="grana" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
+            <path id="p-arco" d="M46 330V170A124 124 0 0 1 294 170V330"/>
+          </defs>
+          <use href="#p-arco" class="pista" stroke="url(#g-arco)" filter="url(#grana)"/>
+          <use href="#p-arco" class="seg" stroke="url(#g-seg)"/>
+          <text class="seg-t" dy="1"><textPath href="#p-arco" startOffset="50%" text-anchor="middle"></textPath></text>
+          <g class="sole"><circle r="17"/><path d="M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0ZM0-12V-9M0 9V12M-12 0H-9M9 0H12M-8.5-8.5-6.4-6.4M6.4 6.4 8.5 8.5M8.5-8.5 6.4-6.4M-6.4 6.4-8.5 8.5"/></g>
+          <text class="ora a" text-anchor="end"></text><text class="ora b"></text>
+          <text class="c1" x="170" y="208" text-anchor="middle"></text>
+          <text class="c2" x="170" y="262" text-anchor="middle"></text>
+          <text class="c3" x="170" y="290" text-anchor="middle"></text>
+        </svg>
+        <div class="foglio">
+          <a class="card gialla" href="../../servizi/preavvisi/"><span><b class="k1"></b><small class="s1"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+          <a class="card" href="../../servizi/preavvisi/"><span><b class="k2"></b><small class="s2"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+          <div class="tab" aria-hidden="true"><span class="on">Oggi</span><span>Calendario</span><span>Mappa</span><span>Avvisi</span></div>
+        </div>
+      </div>
+    </figure>
+
+    <nav class="indice" aria-label="Fermate della mappa">
+      <button type="button" data-vai="0" aria-label="Oggi in Italia"></button>
+      <button type="button" data-vai="1" aria-label="Nord, Liguria e Lombardia"></button>
+      <button type="button" data-vai="2" aria-label="Sud, Pachino e Terralba"></button>
+      <button type="button" data-vai="3" aria-label="Il tuo comune"></button>
+    </nav>
+  </div>
+  <div class="ancora" id="oggi" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="p-ente">
+    <a class="marca" href="./" aria-label="MAMMA, torna all'inizio"><svg viewBox="0 0 352 273" aria-hidden="true"><use href="marchio-m.svg#m"/></svg><span>mamma</span></a>
+    <p>Agenzia per il Monitoraggio Atmosferico<br>e la Modifica Meteorologica Ambientale</p>
+  </div>
+  <nav aria-label="Agenzia"><b>Agenzia</b><a href="../../agenzia/chi-siamo/">Chi siamo</a><a href="../../agenzia/come-interveniamo/">Come interveniamo</a><a href="../../#zone-e-interventi">Zone e interventi</a><a href="../../bollino/">Bollino e prodotti</a><a href="../../notizie/">Notizie e comunicati</a></nav>
+  <nav aria-label="Servizi"><b>Servizi</b><a href="../../servizi/preavvisi/">Preavvisi</a><a href="../../servizi/segnalazioni/">Segnalazioni e reclami</a><a href="../../area-riservata/">Area riservata</a><a href="../../app/">App MAMMA</a><a href="../../domande-frequenti/">Domande frequenti</a><a href="../../contatti/">Contatti</a></nav>
+  <nav aria-label="Note"><b>Note</b><a href="../../trasparenza/">Amministrazione trasparente</a><a href="../../note/accessibilita/">Accessibilità</a><a href="../../note/privacy/">Privacy</a><a href="../../note/cookie/">Cookie</a><a href="../../note/note-legali/">Note legali</a><a href="../../mappa-del-sito/">Mappa del sito</a></nav>
+  <p class="p-nota">© 2037 MAMMA · Società a servizio della Repubblica Italiana · Progetto di speculative design, Politecnico di Milano · i dati sono di scenario</p>
+</footer>
+
+<script src="../../js/icone.js"></script>
+<script src="../../js/mappa.js"></script>
+<script src="../../js/mappa3d.js?v=tema"></script>
+<script src="landing.js?v=1"></script>
+</body>
+</html>

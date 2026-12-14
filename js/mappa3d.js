@@ -9,6 +9,8 @@
   /* nella pagina Zone e interventi la stessa mappa sta dentro il riquadro, piatta e vista dall'alto */
   let ZONA=false;
   const rid=()=>ridMq.matches;
+  /* colori del globo, sostituibili da una pagina con window.M3D_TEMA (la home usa questi) */
+  const T=Object.assign({mare:'226,232,244',bordo:'#E2E8F4',orizzonte:'70,111,246'},window.M3D_TEMA||{});
 
   const cv=document.createElement('canvas'); cv.className='m3d-cv'; cv.setAttribute('aria-hidden','true');
   const pinL=document.createElement('div'); pinL.className='m3d-pins';
@@ -111,12 +113,12 @@
     if(arc.length>1&&arc[0][0]>arc[arc.length-1][0]) arc.reverse();
     const top=arc.length?Math.min(...arc.map(a=>a[1])):-10;
     const gr=ctx.createLinearGradient(0,Math.max(-H,top),0,Math.max(-H,top)+H*.32);
-    gr.addColorStop(0,'rgba(226,232,244,0)'); gr.addColorStop(1,'rgba(226,232,244,1)');
+    gr.addColorStop(0,`rgba(${T.mare},0)`); gr.addColorStop(1,`rgba(${T.mare},1)`);
     ctx.fillStyle=gr; ctx.beginPath();
     if(arc.length>1){ctx.moveTo(arc[0][0],arc[0][1]); for(const a of arc) ctx.lineTo(a[0],a[1]); ctx.lineTo(arc[arc.length-1][0],H*3); ctx.lineTo(arc[0][0],H*3);}
     else ctx.rect(0,0,W,H);
     ctx.fill();
-    if(arc.length>1){ctx.lineJoin='round'; [[10,.06],[4,.12],[1.2,.55]].forEach(([w,a])=>{ctx.strokeStyle=`rgba(70,111,246,${a})`; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(arc[0][0],arc[0][1]); for(const p of arc) ctx.lineTo(p[0],p[1]); ctx.stroke();});}
+    if(arc.length>1){ctx.lineJoin='round'; [[10,.06],[4,.12],[1.2,.55]].forEach(([w,a])=>{ctx.strokeStyle=`rgba(${T.orizzonte},${a})`; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(arc[0][0],arc[0][1]); for(const p of arc) ctx.lineTo(p[0],p[1]); ctx.stroke();});}
     }
     const o=o0;
 
@@ -131,7 +133,7 @@
     if(!LQ){ctx.save(); ctx.translate(0,Math.max(2,4*Math.sin(cam.p))); ctx.fillStyle='rgba(13,31,61,.09)';
     for(const sh of SHAPES){regPath(sh); ctx.fill();} ctx.restore();}
     ctx.lineJoin='round'; ctx.lineCap='round';
-    for(const sh of SHAPES){ctx.globalAlpha=alphaOf(sh); regPath(sh); ctx.fillStyle=dimmed(sh)?(isP[sh.ri]?'#FBF2B8':'#F6F8FC'):(isP[sh.ri]?'#F7E469':'#FFFFFF'); ctx.fill(); ctx.strokeStyle='#E2E8F4'; ctx.lineWidth=2.4; ctx.stroke();}
+    for(const sh of SHAPES){ctx.globalAlpha=alphaOf(sh); regPath(sh); ctx.fillStyle=dimmed(sh)?(isP[sh.ri]?'#FBF2B8':'#F6F8FC'):(isP[sh.ri]?'#F7E469':'#FFFFFF'); ctx.fill(); ctx.strokeStyle=T.bordo; ctx.lineWidth=2.4; ctx.stroke();}
     ctx.globalAlpha=1;
     /* grana leggera delle celle */
     if(!LQ){ctx.fillStyle='rgba(13,31,61,.09)'; ctx.beginPath();
